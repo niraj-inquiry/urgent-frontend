@@ -14,6 +14,10 @@ import StaffDashboard from "./pages/staff/StaffDashboard";
 import DoctorDashboard from "./pages/doctor/DoctorDashboard";
 import PatientDashboard from "./pages/patient/PatientDashboard";
 import Login from "./pages/Login";
+import AdminAppointment from "./pages/Admin/AdminAppointment";
+import AdminBilling from "./pages/Admin/AdminBilling";
+import AdminComminucation from "./pages/Admin/AdminComminucation";
+import AdminDiagnosisManagement from "./pages/Admin/AdminDiagnosisManagement";
 // import { HashRouter as Router, Routes, Route } from "react-router-dom";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   const role = localStorage.getItem("role");
@@ -38,6 +42,21 @@ const App = () => {
           }
         >
           <Route index element={<AdminDashboard />} />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="billing" element={<AdminBilling />} />
+          <Route path="communication" element={<AdminComminucation />} />
+          <Route
+            path="diagonosis-management~"
+            element={<AdminDiagnosisManagement />}
+          />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="appointment" element={<AdminAppointment />} />
         </Route>
         <Route
           path="/staff/*"
