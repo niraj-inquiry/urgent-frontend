@@ -27,7 +27,11 @@ const drawerWidth = 280;
 
 const menuItems = [
   { text: "Dashboard", icon: <DashboardIcon />, path: "/admin" },
-  { text: "Staff Management", icon: <GroupIcon />, path: "" },
+  {
+    text: "Staff Management",
+    icon: <GroupIcon />,
+    path: "/admin/staff-management",
+  },
   {
     text: "Patient Management",
     icon: <PetsIcon />,
@@ -43,11 +47,31 @@ const menuItems = [
     icon: <CalendarMonthIcon />,
     path: "/admin/appointment",
   },
-  { text: "Surgery Management", icon: <LocalHospitalIcon />, path: "" },
-  { text: "Doctor's Management", icon: <MedicalInformationIcon />, path: "" },
-  { text: "Laboratory Management", icon: <ScienceIcon />, path: "" },
-  { text: "Inventory Management", icon: <InventoryIcon />, path: "" },
-  { text: "Reporting Analytics", icon: <AnalyticsIcon />, path: "" },
+  {
+    text: "Surgery Management",
+    icon: <LocalHospitalIcon />,
+    path: "/admin/surgery-management",
+  },
+  {
+    text: "Doctor's Management",
+    icon: <MedicalInformationIcon />,
+    path: "/admin/doctor-management",
+  },
+  {
+    text: "Laboratory Management",
+    icon: <ScienceIcon />,
+    path: "/admin/laboratory-management",
+  },
+  {
+    text: "Inventory Management",
+    icon: <InventoryIcon />,
+    path: "/admin/inventory-management",
+  },
+  {
+    text: "Reporting Analytics",
+    icon: <AnalyticsIcon />,
+    path: "/admin/report-analytics",
+  },
 ];
 
 const Sidebar = () => {
