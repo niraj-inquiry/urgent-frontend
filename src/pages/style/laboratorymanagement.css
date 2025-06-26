@@ -1,0 +1,10 @@
+        .pet-details-nav {
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .pet-details-nav .nav-pills .nav-link.active {
+            background-color: transparent;
+            color: black !important;
+            border-bottom: 3px solid #f3ff47;
+            font-weight: 500;
+        }
