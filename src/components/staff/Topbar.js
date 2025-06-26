@@ -74,6 +74,8 @@ const Topbar = () => {
               elevation: 0,
               sx: {
                 overflow: "visible",
+                boxShadow: 3,
+
                 mt: 1.5,
                 "&:before": {
                   content: '""',

@@ -25,16 +25,20 @@ import { useSelector } from "react-redux";
 const drawerWidth = 280;
 
 const menuItems = [
-  { text: "Dashboard", icon: <DashboardIcon /> },
-  { text: "Staff Management", icon: <GroupIcon /> },
-  { text: "Patient Management", icon: <PetsIcon /> },
-  { text: "Diagnosis Management", icon: <HealingIcon /> },
-  { text: "Appointment", icon: <CalendarMonthIcon /> },
-  { text: "Surgery Management", icon: <LocalHospitalIcon /> },
-  { text: "Doctor's Management", icon: <MedicalInformationIcon /> },
-  { text: "Laboratory Management", icon: <ScienceIcon /> },
-  { text: "Inventory Management", icon: <InventoryIcon /> },
-  { text: "Reporting Analytics", icon: <AnalyticsIcon /> },
+  { text: "Dashboard", icon: <DashboardIcon />, path: "" },
+  { text: "Staff Management", icon: <GroupIcon />, path: "" },
+  { text: "Patient Management", icon: <PetsIcon />, path: "" },
+  { text: "Diagnosis Management", icon: <HealingIcon />, path: "" },
+  {
+    text: "Appointment",
+    icon: <CalendarMonthIcon />,
+    path: "/admin/appointment",
+  },
+  { text: "Surgery Management", icon: <LocalHospitalIcon />, path: "" },
+  { text: "Doctor's Management", icon: <MedicalInformationIcon />, path: "" },
+  { text: "Laboratory Management", icon: <ScienceIcon />, path: "" },
+  { text: "Inventory Management", icon: <InventoryIcon />, path: "" },
+  { text: "Reporting Analytics", icon: <AnalyticsIcon />, path: "" },
 ];
 
 const Sidebar = () => {

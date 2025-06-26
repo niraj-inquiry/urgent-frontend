@@ -79,6 +79,7 @@ const Topbar = () => {
                   content: '""',
                   display: "block",
                   position: "absolute",
+                  boxShadow: 3,
                   top: 0,
                   right: 14,
                   width: 10,

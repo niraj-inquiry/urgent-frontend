@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Grid } from "@mui/material";
-import Sidebar from "../admin/Sidebar";
-import Topbar from "../admin/Topbar";
+import Sidebar from "../doctor/Sidebar";
+import Topbar from "../doctor/Topbar";
 import { Outlet } from "react-router-dom";
 
 const drawerWidth = 280; // Keep this consistent with Sidebar and Topbar
