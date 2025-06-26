@@ -36,6 +36,8 @@ import StaffPatientManagement from "./pages/staff/StaffPatientManagement";
 import StaffReportingAnalytics from "./pages/staff/StaffReportingAnalytics";
 import StaffSurgeryManagement from "./pages/staff/StaffSurgeryManagement";
 import DoctorAppointment from "./pages/doctor/DoctorAppointment";
+import Diagnosis from "./pages/Admin/diagnosismanagement/Diagnosis";
+import Overview from "./pages/Admin/patientmanagement/Overview";
 // import { HashRouter as Router, Routes, Route } from "react-router-dom";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   const role = localStorage.getItem("role");
@@ -92,7 +94,8 @@ const App = () => {
             path="surgery-management"
             element={<AdminSurgeryManagement />}
           />
-          {/* <Route path="appointment" element={<AdminAppointment />} /> */}
+          <Route path="diagnosis-details" element={<Diagnosis />} />
+          <Route path="patient-details" element={<Overview />} />
         </Route>
         <Route
           path="/staff/*"
