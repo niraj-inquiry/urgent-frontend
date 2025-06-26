@@ -18,6 +18,14 @@ import AdminAppointment from "./pages/Admin/AdminAppointment";
 import AdminBilling from "./pages/Admin/AdminBilling";
 import AdminComminucation from "./pages/Admin/AdminComminucation";
 import AdminDiagnosisManagement from "./pages/Admin/AdminDiagnosisManagement";
+import AdminDoctorsManagement from "./pages/Admin/AdminDoctorsManagement";
+import AdminInventoryManagement from "./pages/Admin/AdminInventoryManagement";
+import AdminLaboratoryManagement from "./pages/Admin/AdminLaboratoryManagement";
+import AdminPatientManagement from "./pages/Admin/AdminPatientManagement";
+import AdminReportingAnalytics from "./pages/Admin/AdminReportingAnalytics";
+import AdminStaffManagement from "./pages/Admin/AdminStaffManagement";
+import AdminSurgeryManagement from "./pages/Admin/AdminSurgeryManagement";
+import Diagnosis from "./pages/Admin/diagnosismanagement/Diagnosis";
 // import { HashRouter as Router, Routes, Route } from "react-router-dom";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   const role = localStorage.getItem("role");
@@ -49,14 +57,32 @@ const App = () => {
             path="diagonosis-management~"
             element={<AdminDiagnosisManagement />}
           />
-          <Route path="appointment" element={<AdminAppointment />} />
-          <Route path="appointment" element={<AdminAppointment />} />
-          <Route path="appointment" element={<AdminAppointment />} />
-          <Route path="appointment" element={<AdminAppointment />} />
-          <Route path="appointment" element={<AdminAppointment />} />
-          <Route path="appointment" element={<AdminAppointment />} />
-          <Route path="appointment" element={<AdminAppointment />} />
-          <Route path="appointment" element={<AdminAppointment />} />
+          <Route
+            path="doctor-management"
+            element={<AdminDoctorsManagement />}
+          />
+          <Route
+            path="inventory-management"
+            element={<AdminInventoryManagement />}
+          />
+          <Route
+            path="laboratory-management"
+            element={<AdminLaboratoryManagement />}
+          />
+          <Route
+            path="patient-management"
+            element={<AdminPatientManagement />}
+          />
+          <Route
+            path="report-analytics"
+            element={<AdminReportingAnalytics />}
+          />
+          <Route path="staff-management" element={<AdminStaffManagement />} />
+          <Route
+            path="surgery-management"
+            element={<AdminSurgeryManagement />}
+          />
+          <Route path="diagnosis-details" element={<Diagnosis />} />
         </Route>
         <Route
           path="/staff/*"

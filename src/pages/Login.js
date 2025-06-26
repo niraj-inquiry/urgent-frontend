@@ -5,7 +5,7 @@ import "../pages/style/login.css"
 const Login = () => {
 	const navigate = useNavigate()
 	useEffect(() => {
-		localStorage.setItem('role', 'staff')
+		localStorage.setItem("role", "admin");
 		localStorage.setItem('token', 'jhtg7tvu6568f764765etcbvfytr')
 	}, [])
 	useEffect(() => {
@@ -17,7 +17,7 @@ const Login = () => {
 	}, [])
 	return (
 		<>
-			<div class="login-container shadow-sm">
+			<div class="login-container shadow-sm">``
 				<div class="tab-section">
 					<a href="/" class="text-decoration-none">
 						<div class="tab-item active">

@@ -1,10 +1,11 @@
+// Stafflayout.js
 import React from "react";
-import { Box, Grid } from "@mui/material";
-import Sidebar from "../admin/Sidebar";
-import Topbar from "../admin/Topbar";
+import { Box } from "@mui/material";
+import Sidebar from "../patient/Sidebar";
+import Topbar from "../patient/Topbar";
 import { Outlet } from "react-router-dom";
 
-const drawerWidth = 280; // Keep this consistent with Sidebar and Topbar
+const drawerWidth = 280;
 
 const Patientlayout = () => {
   return (
