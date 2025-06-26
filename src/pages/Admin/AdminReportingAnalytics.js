@@ -123,7 +123,7 @@ const AdminReportingAnalytics = () => {
 							Treatment Success Rate by Service
 						</div>
 						<div style={{ position: "relative", height: 300, width: "100%" }}>
-							<canvas id="treatmentChart" />
+							{/* <canvas id="treatmentChart" /> */}
 						</div>
 					</div>
 				</div>

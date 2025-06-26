@@ -385,7 +385,9 @@ const Overview = () => {
           </div>
 
           {/* Pet Information Tab Content */}
-          <div className="tab-pane fade" id="information"></div>
+          <div className="tab-pane fade" id="information">
+            
+          </div>
 
           {/* Recheck Recommendations Tab Content */}
           <div className="tab-pane fade" id="recommendations"></div>
