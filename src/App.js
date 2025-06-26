@@ -25,6 +25,17 @@ import AdminPatientManagement from "./pages/Admin/AdminPatientManagement";
 import AdminReportingAnalytics from "./pages/Admin/AdminReportingAnalytics";
 import AdminStaffManagement from "./pages/Admin/AdminStaffManagement";
 import AdminSurgeryManagement from "./pages/Admin/AdminSurgeryManagement";
+import StaffAppointment from "./pages/staff/StaffAppointment";
+import StaffBilling from "./pages/staff/StaffBilling";
+import StaffComminucation from "./pages/staff/StaffComminucation";
+import StaffDiagnosisManagement from "./pages/staff/StaffDiagnosisManagement";
+import StaffDoctorsManagement from "./pages/staff/StaffDoctorsManagement";
+import StaffInventoryManagement from "./pages/staff/StaffInventoryManagement";
+import StaffLaboratoryManagement from "./pages/staff/StaffLaboratoryManagement";
+import StaffPatientManagement from "./pages/staff/StaffPatientManagement";
+import StaffReportingAnalytics from "./pages/staff/StaffReportingAnalytics";
+import StaffSurgeryManagement from "./pages/staff/StaffSurgeryManagement";
+import DoctorAppointment from "./pages/doctor/DoctorAppointment";
 // import { HashRouter as Router, Routes, Route } from "react-router-dom";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   const role = localStorage.getItem("role");
@@ -93,6 +104,37 @@ const App = () => {
           }
         >
           <Route index element={<StaffDashboard />} />
+          <Route path="appointment" element={<StaffAppointment />} />
+          <Route path="billing" element={<StaffBilling />} />
+          <Route path="communication" element={<StaffComminucation />} />
+          <Route
+            path="diagonosis-management"
+            element={<StaffDiagnosisManagement />}
+          />
+          <Route
+            path="doctor-management"
+            element={<StaffDoctorsManagement />}
+          />
+          <Route
+            path="inventory-management"
+            element={<StaffInventoryManagement />}
+          />
+          <Route
+            path="laboratory-management"
+            element={<StaffLaboratoryManagement />}
+          />
+          <Route
+            path="patient-management"
+            element={<StaffPatientManagement />}
+          />
+          <Route
+            path="report-analytics"
+            element={<StaffReportingAnalytics />}
+          />
+          <Route
+            path="surgery-management"
+            element={<StaffSurgeryManagement />}
+          />
         </Route>
         <Route
           path="/doctor/*"
@@ -104,6 +146,17 @@ const App = () => {
           }
         >
           <Route index element={<DoctorDashboard />} />
+          <Route path="appointment" element={<DoctorAppointment />} />
+          <Route path="billing" element={<AdminAppointment />} />
+          <Route path="communication" element={<AdminAppointment />} />
+          <Route path="diagonosis-management" element={<AdminAppointment />} />
+          <Route path="doctor-management" element={<AdminAppointment />} />
+          <Route path="inventory-management" element={<AdminAppointment />} />
+          <Route path="laboratory-management" element={<AdminAppointment />} />
+          <Route path="patient-management" element={<AdminAppointment />} />
+          <Route path="report-analytics" element={<AdminAppointment />} />
+          <Route path="surgery-management" element={<AdminAppointment />} />
+          {/* <Route path="appointment" element={<AdminAppointment />} /> */}
         </Route>
         <Route
           path="/patient/*"
@@ -115,6 +168,8 @@ const App = () => {
           }
         >
           <Route index element={<PatientDashboard />} />
+          <Route path="appointment" element={<AdminAppointment />} />
+          <Route path="appointment" element={<AdminAppointment />} />
         </Route>
       </Routes>
     </Router>

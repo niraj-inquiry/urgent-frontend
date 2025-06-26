@@ -21,6 +21,7 @@ import ScienceIcon from "@mui/icons-material/Science";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import AnalyticsIcon from "@mui/icons-material/Analytics";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const drawerWidth = 280;
 
@@ -38,8 +39,14 @@ const menuItems = [
 ];
 
 const Sidebar = () => {
+  const navigate = useNavigate();
+
   const common = useSelector((state) => state.common);
   const [activeIndex, setActiveIndex] = useState(0);
+  const handleNavigate = (item, index) => {
+    setActiveIndex(index);
+    navigate(item.path);
+  };
   return (
     <Drawer
       variant="permanent"
@@ -76,7 +83,7 @@ const Sidebar = () => {
               <ListItem
                 button
                 key={item.text}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => handleNavigate(item, index)}
                 sx={{
                   py: 1.5,
                   px: 3,

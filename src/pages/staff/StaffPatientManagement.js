@@ -1,5 +1,5 @@
 import React from 'react'
-import "../style/patientmanage"
+import "../style/patientmanagement.css";
 
 const StaffPatientManagement = () => {
 	return (
