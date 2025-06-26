@@ -45,10 +45,12 @@ const Sidebar = () => {
       variant="permanent"
       sx={{
         width: common.menu ? 280 : 80,
+        transition: "width 0.3s ease",
         boxShadow: 2,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
           width: common.menu ? 280 : 80,
+          transition: "width 0.3s ease",
           boxSizing: "border-box",
           backgroundColor: "#fff",
           borderRight: "1px solid #e0e0e0",
