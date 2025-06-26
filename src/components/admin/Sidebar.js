@@ -28,7 +28,11 @@ const drawerWidth = 280;
 const menuItems = [
   { text: "Dashboard", icon: <DashboardIcon />, path: "/admin" },
   { text: "Staff Management", icon: <GroupIcon />, path: "" },
-  { text: "Patient Management", icon: <PetsIcon />, path: "" },
+  {
+    text: "Patient Management",
+    icon: <PetsIcon />,
+    path: "/admin/patient-management",
+  },
   {
     text: "Diagnosis Management",
     icon: <HealingIcon />,

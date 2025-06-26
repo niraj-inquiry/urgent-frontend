@@ -23,7 +23,7 @@ const Medications = () => {
               </button>
               {/* Add New Medication Modal */}
               <div className="modal fade" id="addMedicationModal" role="dialog">
-                <div className="modal-dialog modal-lg" role="document">
+                <div className="modal-dialog modal-lg modal-dialog-centered" role="document">
                   <div className="modal-content">
                     <div className="modal-header">
                       <h4>Add Medication</h4>

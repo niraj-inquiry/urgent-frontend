@@ -9,14 +9,14 @@ import "./diagnosistabs.css"
 const Diagnosis = () => {
   return (
     <>
-      <div className="mt-5">
+      <div style={{ marginTop: "70px" }}>
         {/* Navigation */}
         <div className="d-flex justify-content-between">
           <h4>Diagnosis Management</h4>
-          <a href="/admin/diagnosis_mangement">
+          <a href="/admin/diagonosis-management">
             <button
-              className="btn btn-outline-dark"
-              style={{ height: "fit-content" }}
+              className="btn text-white"
+              style={{ height: "fit-content",backgroundColor: "#b8b9b9" }}
             >
               <i className="fa-solid fa-arrow-left me-2" />
               Back
@@ -26,7 +26,7 @@ const Diagnosis = () => {
         <div className="row my-4">
           <div className="col-md-8 d-flex align-items-center">
             <img
-              src="https://via.placeholder.com/100"
+              src="https://i.ibb.co/yFYxCzRM/download.jpg"
               alt="Max"
               className="pet-avatar1 border"
             />

@@ -209,8 +209,8 @@ const DoctorNotes = () => {
                     <i className="fa-solid fa-share-nodes me-1" /> Share
                   </button>
                   <button
-                    className="submit btn fw-bold"
-                    style={{ backgroundColor: "#faff00" }}
+                    className="submit btn fw-bold text-white"
+                    style={{ backgroundColor: "#4a90a4" }}
                   >
                     <i className="fa-solid fa-floppy-disk me-1" /> Save &amp;
                     Submit to Invoice
