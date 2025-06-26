@@ -53,7 +53,7 @@ const App = () => {
           <Route path="billing" element={<AdminBilling />} />
           <Route path="communication" element={<AdminComminucation />} />
           <Route
-            path="diagonosis-management~"
+            path="diagonosis-management"
             element={<AdminDiagnosisManagement />}
           />
           <Route
