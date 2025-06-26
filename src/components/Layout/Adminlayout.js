@@ -8,24 +8,17 @@ const drawerWidth = 280; // Keep this consistent with Sidebar and Topbar
 
 const Adminlayout = () => {
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      {/* Topbar positioned at the top of the layout */}
-      <Topbar />
+    <Box sx={{ display: "flex" }}>
+      {/* Sidebar - fixed width */}
+      <Sidebar />
 
-      {/* Grid layout: Sidebar and Main Content */}
-      <Grid container>
-        {/* Sidebar Grid (fixed width) */}
-        <Grid item sx={{ width: drawerWidth }}>
-          <Sidebar />
-        </Grid>
-
-        {/* Main Content Grid */}
-        <Grid item xs sx={{ ml: `${drawerWidth}px` }}>
-          <Box sx={{ p: 3 }}>
-            <Outlet />
-          </Box>
-        </Grid>
-      </Grid>
+      {/* Main Content */}
+      <Box sx={{ flexGrow: 1 }}>
+        <Topbar />
+        <Box sx={{ p: 3 }}>
+          <Outlet />
+        </Box>
+      </Box>
     </Box>
   );
 };
