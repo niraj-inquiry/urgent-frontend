@@ -1,0 +1,27 @@
+.dashboard-container {
+    background-color: #f8f9fa;
+}
+
+.stat-card {
+    border: 1px solid #e3e6f0;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+}
+
+.chart-container {
+    border: 1px solid #e3e6f0;
+}
+
+.records-container {
+    border: 1px solid #e3e6f0;
+}
+
+.export-btn {
+    background-color: #4a90a4 !important;
+}
+
+.filter-dropdown {
+    border-color: #b8b9b9;
+}

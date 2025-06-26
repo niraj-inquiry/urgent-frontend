@@ -4,7 +4,7 @@ import "../style/laboratorymanagement.css"
 const AdminLaboratoryManagement = () => {
 	return (
 		<>
-			<div className="container p-3">
+			<div className="container p-3 mt-5">
 				{/* Navigation */}
 				<div className="pet-details-nav mb-4">
 					<div className="d-flex flex-wrap">

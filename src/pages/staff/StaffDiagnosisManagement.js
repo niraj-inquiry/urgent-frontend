@@ -1,9 +1,116 @@
 import React from 'react'
 
 const StaffDiagnosisManagement = () => {
-		return (
-				<div>StaffDiagnosisManagement</div>
-		)
+	return (
+		<div className="mt-5">
+			<h4>Diagnosis Management</h4>
+			<div className="row mt-4">
+				<div className="col-md-12 col-sm-12 mb-4">
+					<div className="card p-3">
+						<div
+							className="d-flex justify-content-between mb-4"
+							style={{ alignItems: "baseline" }}
+						>
+							<h5>Patient List</h5>
+							<input
+								type="text"
+								className="form-control mb-3 w-50"
+								placeholder="Search pet, owner, phone..."
+							/>
+						</div>
+						<div className="card p-3">
+							<div className="table-responsive">
+								<table className="table">
+									<thead>
+										<tr>
+											<th>Pet Name</th>
+											<th>Owner</th>
+											<th>Phone</th>
+											<th>Gender</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+										{/* Static Row 1 */}
+										<tr>
+											<td>
+												<img
+													src="https://via.placeholder.com/40"
+													alt="pet"
+													className="img-fluid me-2"
+													style={{ width: 40, height: 40, borderRadius: "50%" }}
+												/>
+												<span>Max</span>
+											</td>
+											<td>John Smith</td>
+											<td>9876543210</td>
+											<td>Male</td>
+											<td style={{ cursor: "pointer" }}>
+												<a href="/admin/diagnosis_details/1">
+													<i
+														className="fa-solid fa-eye"
+														style={{ color: "#4a90a4" }}
+													/>
+												</a>
+											</td>
+										</tr>
+										{/* Static Row 2 */}
+										<tr>
+											<td>
+												<img
+													src="https://via.placeholder.com/40"
+													alt="pet"
+													className="img-fluid me-2"
+													style={{ width: 40, height: 40, borderRadius: "50%" }}
+												/>
+												<span>Bella</span>
+											</td>
+											<td>Emily Davis</td>
+											<td>8765432109</td>
+											<td>Female</td>
+											<td style={{ cursor: "pointer" }}>
+												<a href="/admin/diagnosis_details/2">
+													<i
+														className="fa-solid fa-eye"
+														style={{ color: "#4a90a4" }}
+													/>
+												</a>
+											</td>
+										</tr>
+										{/* Static Row 3 */}
+										<tr>
+											<td>
+												<img
+													src="https://via.placeholder.com/40"
+													alt="pet"
+													className="img-fluid me-2"
+													style={{ width: 40, height: 40, borderRadius: "50%" }}
+												/>
+												<span>Charlie</span>
+											</td>
+											<td>Michael Johnson</td>
+											<td>7654321098</td>
+											<td>Male</td>
+											<td style={{ cursor: "pointer" }}>
+												<a href="/admin/diagnosis_details/3">
+													<i
+														className="fa-solid fa-eye"
+														style={{ color: "#4a90a4" }}
+													/>
+												</a>
+											</td>
+										</tr>
+										{/* Add more static rows if needed */}
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	)
 }
 
 export default StaffDiagnosisManagement

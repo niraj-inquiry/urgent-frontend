@@ -75,9 +75,34 @@
 }
 
 .fa-pen-to-square:hover {
-    color: #007bff !important;
+    color: #d9a440 !important;
 }
 
 .fa-trash:hover {
     color: #dc3545 !important;
+}
+
+.fc-col-header-cell-cushion {
+    color: black !important;
+}
+
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+}
+
+.popup-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 500px;
 }
