@@ -392,10 +392,11 @@
 // };
 
 // export default AdminDashboard;
-import React from 'react'
-import "../style/adminDashboard.css"
-import { Link } from "react-router-dom"
-import { useGetAllStaffQuery } from '../../store/services/stffApi';
+import React, { useState } from "react";
+import "../style/adminDashboard.css";
+import { Link } from "react-router-dom";
+import { useGetAllStaffQuery } from "../../store/services/stffApi";
+import CommonModal from "../../components/common/modal";
 
 const AdminDashboard = () => {
   const [open, setOpen] = useState(false);
