@@ -7,9 +7,11 @@ export const store = configureStore({
     admin: adminReducer,
     common: commonReducer,
     [authApi.reducerPath]: authApi.reducer,
+    [slotApi.reducerPath]: slotApi.reducer,
+    [patientApi.reducerPath]: patientApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: false,
-    }).concat([authApi.middleware]),
+    }).concat([authApi.middleware, slotApi.middleware, patientApi.middleware]),
 });
