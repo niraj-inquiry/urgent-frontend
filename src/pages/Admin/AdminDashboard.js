@@ -224,7 +224,7 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      <CommonModal open={open} setOpen={setOpen} width={500}>
+      <CommonModal open={open} setOpen={setOpen} width={700}>
         <h1>kjeskhgkjs</h1>
       </CommonModal>
     </>
