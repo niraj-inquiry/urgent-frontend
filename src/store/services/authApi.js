@@ -14,17 +14,98 @@ export const authApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["User"],
+  tagTypes: ["Auth"],
   endpoints: (builder) => ({
-    userLogin: builder.mutation({
+    patientAuth: builder.mutation({
       query: (User) => ({
-        url: "/login",
+        url: "/auth/patients",
         method: "POST",
         body: User,
       }),
-      invalidatesTags: ["User"],
+      invalidatesTags: ["Auth"],
+    }),
+    updatePatient: builder.mutation({
+      query: ({ data, patientId }) => ({
+        url: `/auth/patients/${patientId}`,
+        method: "PUT",
+        body: body,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+    userLogin: builder.mutation({
+      query: (data) => ({
+        url: `/auth/login`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+    createStaff: builder.mutation({
+      query: (data) => ({
+        url: "/auth/staff",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+    editStaff: builder.mutation({
+      query: ({ data, staffId }) => ({
+        url: `/auth/staff/${staffId}`,
+        method: "PUT",
+        body: data,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+    createDoctor: builder.mutation({
+      query: (data) => ({
+        url: `/auth/doctor`,
+        method: "POST",
+        body: data,
+      }),
+
+      invalidatesTags: ["Auth"],
+    }),
+    deletePatient: builder.mutation({
+      query: (id) => ({
+        url: `/auth/patients/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+    deleteStaff: builder.mutation({
+      query: (id) => ({
+        url: `/auth/staff/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+    deleteDoctor: builder.mutation({
+      query: (id) => ({
+        url: `/auth/doctor/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+    createAdmin: builder.mutation({
+      query: (data) => ({
+        url: `/auth/register/admin`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Auth"],
     }),
   }),
 });
 
-export const { useUserLoginMutation } = authApi;
+export const {
+  usePatientAuthMutation,
+  useCreateAdminMutation,
+  useCreateDoctorMutation,
+  useCreateStaffMutation,
+  useDeleteDoctorMutation,
+  useDeletePatientMutation,
+  useDeleteStaffMutation,
+  useEditStaffMutation,
+  useUpdatePatientMutation,
+  useUserLoginMutation,
+} = authApi;
