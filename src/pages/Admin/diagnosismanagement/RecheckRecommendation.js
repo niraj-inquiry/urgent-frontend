@@ -16,14 +16,11 @@ const RecheckRecommendation = () => {
               </p>
             </div>
             <div className="d-flex gap-2">
-              <button className="btn btn-outline-dark">
+              <button className="btn" style={{backgroundColor: "#b8b9b9", color: "white"}}>
                 <i className="fa-solid fa-print me-1" /> Print
               </button>
-              <button className="btn btn-outline-dark mx-1">
+              <button className="btn mx-1" style={{backgroundColor: "#b8b9b9", color: "white"}}>
                 <i className="fa-solid fa-download me-1" /> Download
-              </button>
-              <button className="btn btn-dark">
-                <i className="fa-solid fa-pen-to-square me-1" /> Edit
               </button>
             </div>
           </div>

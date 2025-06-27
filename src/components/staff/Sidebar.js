@@ -30,15 +30,15 @@ const menuItems = [
   {
     text: "Patient Management",
     icon: <PetsIcon />,
-    path: "/staff/Patient Management",
+    path: "/staff/patient-management",
   },
-  { text: "Diagnosis Management", icon: <HealingIcon />, path: "" },
-  { text: "Appointment", icon: <CalendarMonthIcon />, path: "" },
-  { text: "Surgery Management", icon: <LocalHospitalIcon />, path: "" },
-  { text: "Doctor's Management", icon: <MedicalInformationIcon />, path: "" },
-  { text: "Laboratory Management", icon: <ScienceIcon />, path: "" },
-  { text: "Inventory Management", icon: <InventoryIcon />, path: "" },
-  { text: "Reporting Analytics", icon: <AnalyticsIcon />, path: "" },
+  { text: "Diagnosis Management", icon: <HealingIcon />, path: "/staff/diagonosis-management" },
+  { text: "Appointment", icon: <CalendarMonthIcon />, path: "/staff/appointment" },
+  { text: "Surgery Management", icon: <LocalHospitalIcon />, path: "/staff/surgery-management" },
+  { text: "Doctor's Management", icon: <MedicalInformationIcon />, path: "/staff/doctor-management" },
+  { text: "Laboratory Management", icon: <ScienceIcon />, path: "/staff/laboratory-management" },
+  { text: "Inventory Management", icon: <InventoryIcon />, path: "/staff/inventory-management" },
+  { text: "Reporting Analytics", icon: <AnalyticsIcon />, path: "/staff/report-analytics" },
 ];
 
 const Sidebar = () => {

@@ -84,11 +84,13 @@ const AdminAppointment = () => {
                         data-bs-toggle="modal"
                         data-bs-target="#editInventoryModal"
                         className="fa-solid fa-pen-to-square text-warning"
+                        style={{cursor: "pointer"}}
                       />
                       <i
                         data-bs-toggle="modal"
                         data-bs-target="#deleteModal"
                         className="fa-solid fa-trash text-danger ms-3"
+                        style={{cursor: "pointer"}}
                       />
                     </td>
                   </tr>
@@ -102,11 +104,13 @@ const AdminAppointment = () => {
                         data-bs-toggle="modal"
                         data-bs-target="#editInventoryModal"
                         className="fa-solid fa-pen-to-square text-warning"
+                        style={{cursor: "pointer"}}
                       />
                       <i
                         data-bs-toggle="modal"
                         data-bs-target="#deleteModal"
                         className="fa-solid fa-trash text-danger ms-3"
+                        style={{cursor: "pointer"}}
                       />
                     </td>
                   </tr>
@@ -285,7 +289,7 @@ const AdminAppointment = () => {
       </div>
       {/* Edit Slot Modal */}
       <div className="modal fade" id="editInventoryModal" tabIndex={-1}>
-        <div className="modal-dialog">
+        <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content">
             <div className="modal-header">
               <h5 className="modal-title">Edit Slot</h5>
@@ -330,7 +334,7 @@ const AdminAppointment = () => {
       </div>
       {/* Delete Modal */}
       <div className="modal fade" id="deleteModal" tabIndex={-1}>
-        <div className="modal-dialog">
+        <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content">
             <div className="modal-header">
               <h5 className="modal-title">Delete Slot</h5>

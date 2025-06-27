@@ -6,7 +6,7 @@ const Login = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    localStorage.setItem("role", "admin");
+    localStorage.setItem("role", "staff");
     localStorage.setItem("token", "jhtg7tvu6568f764765etcbvfytr");
   }, []);
   useEffect(() => {
