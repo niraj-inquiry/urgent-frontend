@@ -28,7 +28,7 @@ export const authApi = createApi({
       query: ({ data, patientId }) => ({
         url: `/auth/patients/${patientId}`,
         method: "PUT",
-        body: body,
+        body: data,
       }),
       invalidatesTags: ["Auth"],
     }),
