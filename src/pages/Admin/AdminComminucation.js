@@ -2,7 +2,7 @@ import React from 'react'
 
 const AdminComminucation = () => {
 	return (
-		<div className="my-5">
+		<div style={{ marginTop: "70px" }}>
 			{/* Header Section */}
 			<div className="d-flex justify-content-between mb-3">
 				<h4 className="mb-3">Communication</h4>
@@ -26,15 +26,17 @@ const AdminComminucation = () => {
 				<div className="col-md-8">
 					{/* Staff Directory Card */}
 					<div className="card p-3 bg-white mb-4">
-						<h5 className="fw-bold">Staff Directory</h5>
-						<div className="container my-2">
-							<div className="row g-2 align-items-center">
-								<div className="col-12 col-md-8">
-									<input
-										type="text"
-										className="form-control"
-										placeholder="Search doctor or department..."
-									/>
+						<div className='d-flex justify-content-between mb-3'>
+							<h5 className="fw-bold">Staff Directory</h5>
+							<div>
+								<div className="row g-2 align-items-center">
+									<div className="col-12 col-md-8">
+										<input
+											type="text"
+											className="form-control"
+											placeholder="Search doctor..."
+										/>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -42,7 +44,7 @@ const AdminComminucation = () => {
 						<div className="py-2 bg-light p-3 d-flex">
 							<div>
 								<img
-									src="https://via.placeholder.com/50"
+									src="https://i.ibb.co/JR7n0MMg/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-cro.jpg"
 									alt="Profile"
 									className="rounded-circle me-2"
 									style={{ width: 50, height: 50, marginTop: 10 }}
@@ -57,7 +59,7 @@ const AdminComminucation = () => {
 						<div className="py-2 bg-light p-3 d-flex">
 							<div>
 								<img
-									src="https://via.placeholder.com/50"
+									src="https://i.ibb.co/JR7n0MMg/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-cro.jpg"
 									alt="Profile"
 									className="rounded-circle me-2"
 									style={{ width: 50, height: 50, marginTop: 10 }}

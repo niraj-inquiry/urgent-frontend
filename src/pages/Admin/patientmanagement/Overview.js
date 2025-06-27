@@ -2,6 +2,9 @@ import React from "react";
 import History from "./History";
 import Medication from "./Medication";
 import OcularExamFinding from "./OcularExamFinding";
+import AdditionalDiagnosis from "./AdditionalDiagnosis";
+import Refferals from "./Refferals";
+import { Link } from "react-router-dom";
 
 const Overview = () => {
   return (
@@ -22,12 +25,14 @@ const Overview = () => {
                 New Visit
               </button>
               {/* Back Button */}
-              <button
-                className="btn"
-                style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
-              >
-                <i className="fa-solid fa-arrow-left" /> Back
-              </button>
+              <Link to="/admin/patient-management">
+                <button
+                  className="btn"
+                  style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
+                >
+                  <i className="fa-solid fa-arrow-left" /> Back
+                </button>
+              </Link>
             </div>
           </div>
           {/* Tab Navigation */}
@@ -73,7 +78,7 @@ const Overview = () => {
                 <a
                   className="nav-link text-secondary"
                   data-bs-toggle="pill"
-                  href="#imaging-scan"
+                  href="#additionaldiagnosis"
                 >
                   Additional Diagnostics
                 </a>
@@ -82,7 +87,7 @@ const Overview = () => {
                 <a
                   className="nav-link text-secondary"
                   data-bs-toggle="pill"
-                  href="#referrals-data"
+                  href="#referrals"
                 >
                   Referrals
                 </a>
@@ -184,7 +189,7 @@ const Overview = () => {
                 <div className="card">
                   <div className="pet-details-profile mt-5 text-center">
                     <img
-                      src="https://via.placeholder.com/150"
+                      src="https://i.ibb.co/dYW4rvc/51-Vx-Ll-Jsf6-L.jpg"
                       alt="Pet Image"
                       className="pet-details-avatar border"
                     />
@@ -291,46 +296,83 @@ const Overview = () => {
                 <div className="card mb-4">
                   <div className="card-body">
                     <h6 className="card-title mb-4">Quick Actions</h6>
-                    <div className="row g-2">
-                      <div className="col-6 col-md-4">
-                        <button className="btn btn-primary w-100">
-                          <i className="bi bi-calendar-plus-fill me-2" />
-                          Appointment
-                        </button>
-                      </div>
-                      <div className="col-6 col-md-4">
-                        <button className="btn btn-success w-100">
-                          <i className="bi bi-journal-plus me-2" />
-                          Medical Note
-                        </button>
-                      </div>
-                      <div className="col-6 col-md-4">
-                        <button className="btn btn-secondary w-100">
-                          <i className="bi bi-file-medical me-2" />
-                          Prescription
-                        </button>
-                      </div>
-                      <div className="col-6 col-md-4">
-                        <button className="btn btn-warning w-100">
-                          <i className="bi bi-file-earmark-text me-2" />
-                          Lab Test
-                        </button>
-                      </div>
-                      <div className="col-6 col-md-4">
-                        <button className="btn btn-danger w-100">
-                          <i className="fa-solid fa-truck-medical me-2" />
-                          Emergency
-                        </button>
-                      </div>
-                      <div className="col-6 col-md-4">
-                        <button className="btn btn-info w-100">
-                          <i className="fa-solid fa-print me-2" />
-                          Print
-                        </button>
-                      </div>
+                    <div className="pet-details-action-grid">
+                      <a
+                        routerlink="/admin/appointment"
+                        className="pet-details-action-card pet-details-action-blue"
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="bi bi-calendar-plus-fill" />
+                        </div>
+                        <div>Schedule Appointment</div>
+                      </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-green"
+                        style={{ cursor: "pointer" }}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="bi bi-journal-plus" />
+                        </div>
+                        <div>Add Medical Note</div>
+                      </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-purple"
+                        style={{ cursor: "pointer" }}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="bi bi-file-medical" />
+                        </div>
+                        <div>Prescription</div>
+                      </a>
+                      <a
+                        routerlink="/admin/laboratory_mangement"
+                        className="pet-details-action-card pet-details-action-yellow"
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="bi bi-file-earmark-text" />
+                        </div>
+                        <div>Request Lab Test</div>
+                      </a>
+                      <a
+                        routerlink="/admin/comminucation"
+                        className="pet-details-action-card pet-details-action-red"
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="fa-solid fa-truck-medical" />
+                        </div>
+                        <div>Emergency Contact</div>
+                      </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-history"
+                        style={{ cursor: "pointer" }}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="fa-solid fa-clock-rotate-left" />
+                        </div>
+                        <div>View History</div>
+                      </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-records"
+                        style={{ cursor: "pointer" }}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="fa-solid fa-share-nodes" />
+                        </div>
+                        <div>Share Records</div>
+                      </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-cyan"
+                        style={{ cursor: "pointer" }}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="fa-solid fa-print" />
+                        </div>
+                        <div>Print Report</div>
+                      </a>
                     </div>
                   </div>
                 </div>
+
                 {/* Medical History */}
                 <div className="card p-3">
                   <h6 className="fw-bold mb-3">Medical History</h6>
@@ -385,12 +427,14 @@ const Overview = () => {
           </div>
 
           {/* Pet Information Tab Content */}
-          <div className="tab-pane fade" id="information">
-            
+          <div className="tab-pane fade" id="additionaldiagnosis">
+            <AdditionalDiagnosis />
           </div>
 
           {/* Recheck Recommendations Tab Content */}
-          <div className="tab-pane fade" id="recommendations"></div>
+          <div className="tab-pane fade" id="referrals">
+            <Refferals />
+          </div>
         </div>
       </div>
     </>

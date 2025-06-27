@@ -20,6 +20,7 @@ import MedicalInformationIcon from "@mui/icons-material/MedicalInformation";
 import ScienceIcon from "@mui/icons-material/Science";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import AnalyticsIcon from "@mui/icons-material/Analytics";
+import SmsIcon from '@mui/icons-material/Sms';
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -71,6 +72,11 @@ const menuItems = [
     text: "Reporting Analytics",
     icon: <AnalyticsIcon />,
     path: "/admin/report-analytics",
+  },
+  {
+    text: "Communication",
+    icon: <SmsIcon />,
+    path: "/admin/communication",
   },
 ];
 
