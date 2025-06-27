@@ -1,6 +1,5 @@
 import React from 'react'
 import "../style/adminDashboard.css"
-
 const StaffDashboard = () => {
 	return (
 		<>

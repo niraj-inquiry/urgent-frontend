@@ -1,7 +1,7 @@
 import { Box, Modal } from "@mui/material";
 import React from "react";
 
-const CommonModal = ({ children, open, setOpen, width }) => {
+const CommonModal = ({ children, open, setOpen, width, height }) => {
   const handleClose = () => setOpen(false);
   const style = {
     position: "absolute",
@@ -10,10 +10,13 @@ const CommonModal = ({ children, open, setOpen, width }) => {
     transform: "translate(-50%, -50%)",
     width: width || 300,
     bgcolor: "background.paper",
-    // border: '5px solid green',
+     maxHeight: height || "95vh",
     boxShadow: 24,
     borderRadius: 3,
+    scrollbarWidth: "none",        
+    msOverflowStyle: "none", 
     p: 2,
+    overflowY: "auto",
   };
   return (
     <Modal
