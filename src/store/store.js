@@ -2,6 +2,8 @@ import { configureStore } from "@reduxjs/toolkit";
 import adminReducer from './features/adminSlice'
 import commonReducer from './features/commonSlice'
 import { authApi } from "./services/authApi";
+import { slotApi } from "./services/slotApi";
+import { patientApi } from "./services/patientApi";
 export const store = configureStore({
   reducer: {
     admin: adminReducer,
