@@ -1,13 +1,15 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from "react-router-dom"
 import { useGetAllStaffQuery } from '../../store/services/stffApi'
-import { useCreateStaffMutation, useDeleteStaffMutation } from '../../store/services/authApi'
+import { useCreateStaffMutation, useDeleteStaffMutation, useEditStaffMutation } from '../../store/services/authApi'
 import Modal from '@mui/material/Modal'
 
 const AdminStaffManagement = () => {
-	const { data, isLoading: isStaffLoading } = useGetAllStaffQuery()
+	const { data, isLoading: isStaffLoading, refetch: staffRefetch } = useGetAllStaffQuery()
 	const [createStaff, { isLoading: isCreatingStaff }] = useCreateStaffMutation();
 	const [deleteStaff, { isLoading: isDeleting }] = useDeleteStaffMutation();
+	const [selectedStaff, setSelectedStaff] = useState(null)
+	const [editStaff] = useEditStaffMutation();
 	const handleDeleteStaff = async (id) => {
 		const confirmDelete = window.confirm("Are you sure you want to delete this staff?");
 		if (!confirmDelete) return;
@@ -15,6 +17,7 @@ const AdminStaffManagement = () => {
 		try {
 			await deleteStaff(id).unwrap();
 			console.log("Staff deleted successfully");
+			staffRefetch()
 		} catch (err) {
 			console.error("Failed to delete staff:", err);
 		}
@@ -34,8 +37,10 @@ const AdminStaffManagement = () => {
 		formData.append("password", form.password.value);
 		formData.append("staff_image", photoFile);
 		formData.append("documents", documentFile);
+
 		try {
 			const res = await createStaff(formData).unwrap();
+			staffRefetch()
 			console.log("Success:", res);
 			form.reset();
 		} catch (error) {
@@ -43,6 +48,25 @@ const AdminStaffManagement = () => {
 		}
 	};
 
+	const handleEditSubmit = async (e) => {
+		e.preventDefault();
+
+		const data = {
+			name: document.getElementById("edit-staff-name").value,
+			email: document.getElementById("edit-staff-email").value,
+			phone_Number: document.getElementById("edit-staff-phone").value,
+			gender: document.getElementById("edit-staff-gender").value,
+		};
+
+		try {
+			const res = await editStaff({ data, staffId: selectedStaff?.id }).unwrap();
+			console.log("Staff updated:", res);
+			
+		} catch (error) {
+			console.error("Update failed:", error);
+		}
+
+	};
 
 	return (
 		<>
@@ -115,6 +139,7 @@ const AdminStaffManagement = () => {
 															data-bs-toggle="modal"
 															data-bs-target="#editStaffModal"
 															style={{ color: "#d9a440" }}
+															onClick={() => setSelectedStaff(item)}
 														/>
 														<i
 															className="fa-solid fa-trash text-danger ms-3"
@@ -198,6 +223,7 @@ const AdminStaffManagement = () => {
 													className="form-control"
 													name="email"
 													required=""
+
 												/>
 											</div>
 										</div>
@@ -475,7 +501,7 @@ const AdminStaffManagement = () => {
 								/>
 							</div>
 							<div className="modal-body">
-								<form>
+								{/* <form onSubmit={handleEditSubmit}>
 									<div className="row">
 										<div className="col mb-3">
 											<label htmlFor="edit-staff-name" className="form-label">
@@ -523,7 +549,62 @@ const AdminStaffManagement = () => {
 											</select>
 										</div>
 									</div>
+								</form> */}
+								<form >
+									<div className="row">
+										<div className="col mb-3">
+											<label htmlFor="edit-staff-name" className="form-label">Staff Name</label>
+											<input
+												type="text"
+												className="form-control"
+												id="edit-staff-name"
+												placeholder="Enter Staff Name"
+												value={selectedStaff?.name || ""}
+												onChange={(e) => setSelectedStaff({ ...selectedStaff, name: e.target.value })}
+											/>
+										</div>
+										<div className="col mb-3">
+											<label htmlFor="edit-staff-email" className="form-label">Email</label>
+											<input
+												type="email"
+												className="form-control"
+												id="edit-staff-email"
+												readOnly
+												placeholder="Enter Email"
+												value={selectedStaff?.email || ""}
+												onChange={(e) => setSelectedStaff({ ...selectedStaff, email: e.target.value })}
+											/>
+										</div>
+									</div>
+
+									<div className="row">
+										<div className="col mb-3">
+											<label htmlFor="edit-staff-phone" className="form-label">Phone Number</label>
+											<input
+												type="tel"
+												className="form-control"
+												id="edit-staff-phone"
+												placeholder="Enter Phone Number"
+												value={selectedStaff?.phone_number || ""}
+												onChange={(e) => setSelectedStaff({ ...selectedStaff, phone_number: e.target.value })}
+											/>
+										</div>
+										<div className="col mb-3">
+											<label htmlFor="edit-staff-gender" className="form-label">Gender</label>
+											<select
+												className="form-select"
+												id="edit-staff-gender"
+												value={selectedStaff?.gender || ""}
+												onChange={(e) => setSelectedStaff({ ...selectedStaff, gender: e.target.value })}
+											>
+												<option value="">Select Gender</option>
+												<option value="Male">Male</option>
+												<option value="Female">Female</option>
+											</select>
+										</div>
+									</div>
 								</form>
+
 							</div>
 							<div className="modal-footer">
 								<button
@@ -535,9 +616,10 @@ const AdminStaffManagement = () => {
 									Close
 								</button>
 								<button
-									type="button"
+									type="submit"
 									className="btn text-white"
 									style={{ backgroundColor: "#4a90a4" }}
+									onClick={handleEditSubmit}
 								>
 									Save changes
 								</button>

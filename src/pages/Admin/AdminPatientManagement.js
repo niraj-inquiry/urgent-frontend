@@ -1,8 +1,14 @@
 import React from 'react'
 import "../style/patientmanagement.css"
 import { Link } from 'react-router-dom'
+import { useGetAllPatientsQuery } from '../../store/services/patientApi'
 
 const AdminPatientManagement = () => {
+	const {data:patientsList} = useGetAllPatientsQuery()
+
+	console.log(patientsList.data.data)
+
+
 	return (
 		<>
 			<div className="container py-4 mt-5">
@@ -51,32 +57,35 @@ const AdminPatientManagement = () => {
 								</tr>
 							</thead>
 							<tbody>
+
+								{patientsList?.data?.data.map((item)=>{
+									return (
 								<tr>
-									<td>P-01</td>
+									<td>P-{item.pet_id}</td>
 									<td>
 										<div className="d-flex align-items-center">
 											<img
-												src="https://placedog.net/40/40"
+												src={item?.pet_image}
 												className="pet-mgmt-pet-img me-3"
 												alt="Max"
 												width={40}
 												height={40}
 											/>
 											<div>
-												<div className="fw-semibold">Max (Dog)</div>
-												<small className="text-muted">Golden Retriever</small>
+												<div className="fw-semibold">{item?.pet_name} ({item?.pet_species})</div>
+												<small className="text-muted">{item?.pet_breed}</small>
 											</div>
 										</div>
 									</td>
-									<td>John Smith</td>
+									<td>{item?.name}</td>
 									<td>
-										<div>+1 (555) 123-4567</div>
-										<small className="text-muted">john.smith@email.com</small>
+										<div>{item?.phone_number}</div>
+										<small className="text-muted">{item?.email}</small>
 									</td>
 									<td>March 15, 2024</td>
 									<td>
 										<span className="pet-mgmt-status pet-mgmt-status-active">
-											Active
+											{item?.status}
 										</span>
 									</td>
 									<td className="text-end">
@@ -95,7 +104,10 @@ const AdminPatientManagement = () => {
 										</button>
 									</td>
 								</tr>
-								<tr>
+
+									)
+								})}
+								{/* <tr>
 									<td>P-02</td>
 									<td>
 										<div className="d-flex align-items-center">
@@ -220,7 +232,7 @@ const AdminPatientManagement = () => {
 											<i className="fa-solid fa-trash text-danger" />
 										</button>
 									</td>
-								</tr>
+								</tr> */}
 							</tbody>
 						</table>
 					</div>
