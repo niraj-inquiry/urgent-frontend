@@ -15,7 +15,7 @@ const PetInformation = () => {
                 </p>
               </div>
               <div className="d-flex gap-2">
-                <button className="btn btn-outline-dark">
+                <button className="btn" style={{backgroundColor: "#b8b9b9", color: "white"}}>
                   <i className="fa-solid fa-print me-1" /> Print
                 </button>
               </div>

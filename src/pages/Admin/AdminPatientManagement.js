@@ -41,6 +41,7 @@ const AdminPatientManagement = () => {
 						<table className="table table-hover mb-0">
 							<thead>
 								<tr>
+									<th>Pet ID</th>
 									<th>Pet Type and Name</th>
 									<th>Owner</th>
 									<th>Contact</th>
@@ -51,6 +52,7 @@ const AdminPatientManagement = () => {
 							</thead>
 							<tbody>
 								<tr>
+									<td>P-01</td>
 									<td>
 										<div className="d-flex align-items-center">
 											<img
@@ -94,6 +96,7 @@ const AdminPatientManagement = () => {
 									</td>
 								</tr>
 								<tr>
+									<td>P-02</td>
 									<td>
 										<div className="d-flex align-items-center">
 											<img
@@ -135,6 +138,7 @@ const AdminPatientManagement = () => {
 									</td>
 								</tr>
 								<tr>
+									<td>P-03</td>
 									<td>
 										<div className="d-flex align-items-center">
 											<img
@@ -176,6 +180,7 @@ const AdminPatientManagement = () => {
 									</td>
 								</tr>
 								<tr>
+									<td>P-04</td>
 									<td>
 										<div className="d-flex align-items-center">
 											<img

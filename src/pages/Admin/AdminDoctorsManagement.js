@@ -1,14 +1,15 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const AdminDoctorsManagement = () => {
 	return (
 		<>
-			<div className="container p-3">
+			<div style={{marginTop: "70px"}}>
 				<h4 className="mb-3 mt-3">Doctor Management</h4>
 				{/* Statistics Cards */}
 				<div className="row">
 					<div className="col-md-4 col-sm-6 col-12 mb-4">
-						<div className="card p-3 d-flex flex-row align-items-center text-center shadow-sm">
+						<div className="card border p-3 d-flex flex-row align-items-center text-center shadow-sm">
 							<div className="mr-3 me-3">
 								<i
 									className="fa-solid fa-user"
@@ -29,7 +30,7 @@ const AdminDoctorsManagement = () => {
 						</div>
 					</div>
 					<div className="col-md-4 col-sm-6 col-12 mb-4">
-						<div className="card p-3 d-flex flex-row align-items-center text-center shadow-sm">
+						<div className="card border p-3 d-flex flex-row align-items-center text-center shadow-sm">
 							<div className="mr-3 me-3">
 								<i
 									className="fa-solid fa-calendar"
@@ -50,7 +51,7 @@ const AdminDoctorsManagement = () => {
 						</div>
 					</div>
 					<div className="col-md-4 col-sm-6 col-12 mb-4">
-						<div className="card p-3 d-flex flex-row align-items-center text-center shadow-sm">
+						<div className="card border p-3 d-flex flex-row align-items-center text-center shadow-sm">
 							<div className="mr-3 me-3">
 								<i
 									className="fa-solid fa-clock"
@@ -74,12 +75,13 @@ const AdminDoctorsManagement = () => {
 				{/* Doctors List and Inventory */}
 				<div className="row">
 					<div className="col-md-12 col-sm-12 mb-4">
-						<div className="card p-3">
+						<div className="card border p-3">
 							<div
 								className="d-flex justify-content-between mb-4"
 								style={{ alignItems: "baseline" }}
 							>
 								<h5>Doctors List</h5>
+								<Link to="/admin/newdoctor">
 								<button
 									className="btn"
 									style={{
@@ -87,12 +89,11 @@ const AdminDoctorsManagement = () => {
 										color: "#fff",
 										fontWeight: "bold"
 									}}
-									data-bs-toggle="modal"
-									data-bs-target="#addDoctorModal"
 								>
 									<i className="fa-solid fa-plus me-2" />
 									New Doctor
 								</button>
+								</Link>
 							</div>
 							<div>
 								<input
@@ -101,7 +102,7 @@ const AdminDoctorsManagement = () => {
 									placeholder="Search doctor by name or experience..."
 								/>
 							</div>
-							<div className="card p-3">
+							<div className="card border p-3">
 								<table className="table">
 									<thead>
 										<tr>
@@ -117,7 +118,7 @@ const AdminDoctorsManagement = () => {
 											<td>D-101</td>
 											<td>
 												<img
-													src="https://via.placeholder.com/40"
+													src="https://i.ibb.co/SDQZ37pS/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-cro.jpg"
 													alt="profile"
 													className="img-fluid me-2"
 													style={{ width: 40, height: 40, borderRadius: "50%" }}
@@ -141,7 +142,7 @@ const AdminDoctorsManagement = () => {
 											<td>D-102</td>
 											<td>
 												<img
-													src="https://via.placeholder.com/40"
+													src="https://i.ibb.co/SDQZ37pS/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-cro.jpg"
 													alt="profile"
 													className="img-fluid me-2"
 													style={{ width: 40, height: 40, borderRadius: "50%" }}
@@ -165,7 +166,7 @@ const AdminDoctorsManagement = () => {
 											<td>D-103</td>
 											<td>
 												<img
-													src="https://via.placeholder.com/40"
+													src="https://i.ibb.co/SDQZ37pS/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-cro.jpg"
 													alt="profile"
 													className="img-fluid me-2"
 													style={{ width: 40, height: 40, borderRadius: "50%" }}
@@ -188,82 +189,6 @@ const AdminDoctorsManagement = () => {
 									</tbody>
 								</table>
 							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			{/* Bootstrap 5 Add Doctor Modal */}
-			<div
-				className="modal fade"
-				id="addDoctorModal"
-				tabIndex={-1}
-				aria-labelledby="addDoctorModalLabel"
-				aria-hidden="true"
-			>
-				<div className="modal-dialog">
-					<div className="modal-content">
-						<div className="modal-header">
-							<h5 className="modal-title" id="addDoctorModalLabel">
-								Add New Doctor
-							</h5>
-							<button
-								type="button"
-								className="btn-close"
-								data-bs-dismiss="modal"
-								aria-label="Close"
-							/>
-						</div>
-						<div className="modal-body">
-							<form>
-								<div className="mb-3">
-									<label className="form-label">Doctor Name</label>
-									<input
-										type="text"
-										className="form-control"
-										placeholder="Enter name"
-									/>
-								</div>
-								<div className="mb-3">
-									<label className="form-label">Department</label>
-									<input
-										type="text"
-										className="form-control"
-										placeholder="Enter department"
-									/>
-								</div>
-								<div className="mb-3">
-									<label className="form-label">Experience (Years)</label>
-									<input
-										type="number"
-										className="form-control"
-										placeholder="Enter experience"
-									/>
-								</div>
-								<div className="mb-3">
-									<label className="form-label">Status</label>
-									<select className="form-select">
-										<option selected="">Select status</option>
-										<option>Available</option>
-										<option>On Leave</option>
-									</select>
-								</div>
-								<div className="modal-footer px-0">
-									<button
-										type="button"
-										className="btn btn-secondary"
-										data-bs-dismiss="modal"
-									>
-										Cancel
-									</button>
-									<button
-										type="button"
-										className="btn"
-										style={{ background: "#4a90a4", color: "#fff" }}
-									>
-										Add Doctor
-									</button>
-								</div>
-							</form>
 						</div>
 					</div>
 				</div>

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const AdminComminucation = () => {
 	return (
@@ -184,8 +185,8 @@ const AdminComminucation = () => {
 								Start Meeting
 							</button>
 						</a>
-						<a
-							href="/admin/communication_calendar"
+						<Link
+							to="/admin/appointment"
 							className="text-decoration-none"
 						>
 							<button
@@ -195,7 +196,7 @@ const AdminComminucation = () => {
 								<i className="fa-solid fa-calendar-days" style={{ fontSize: 30 }} />
 								Schedule
 							</button>
-						</a>
+						</Link>
 					</div>
 					{/* Emergency Protocols */}
 					<div className="card p-3 mb-4">

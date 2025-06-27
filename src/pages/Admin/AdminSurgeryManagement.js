@@ -1,5 +1,6 @@
 import React from 'react'
 import "../style/surgerymanagement.css"
+import { Link } from 'react-router-dom'
 
 const AdminSurgeryManagement = () => {
 	return (
@@ -35,7 +36,7 @@ const AdminSurgeryManagement = () => {
 										<tr>
 											<td>
 												<img
-													src="https://via.placeholder.com/40"
+													src="https://i.ibb.co/fz1LDwL2/images.jpg"
 													alt="pet1"
 													className="img-fluid me-2"
 													style={{ width: 40, height: 40, borderRadius: "50%" }}
@@ -46,18 +47,18 @@ const AdminSurgeryManagement = () => {
 											<td>9876543210</td>
 											<td>Male</td>
 											<td style={{ cursor: "pointer" }}>
-												<a href="/admin/surgery_details/1">
+												<Link to="/admin/surgery-details">
 													<i
 														className="fa-solid fa-eye"
 														style={{ color: "#4a90a4" }}
 													/>
-												</a>
+												</Link>
 											</td>
 										</tr>
 										<tr>
 											<td>
 												<img
-													src="https://via.placeholder.com/40"
+													src="https://i.ibb.co/6cZVBTwQ/istockphoto-508030340-612x612.jpg"
 													alt="pet2"
 													className="img-fluid me-2"
 													style={{ width: 40, height: 40, borderRadius: "50%" }}
@@ -68,18 +69,18 @@ const AdminSurgeryManagement = () => {
 											<td>9123456780</td>
 											<td>Female</td>
 											<td style={{ cursor: "pointer" }}>
-												<a href="/admin/surgery_details/2">
+												<Link to="/admin/surgery-details">
 													<i
 														className="fa-solid fa-eye"
 														style={{ color: "#4a90a4" }}
 													/>
-												</a>
+												</Link>
 											</td>
 										</tr>
 										<tr>
 											<td>
 												<img
-													src="https://via.placeholder.com/40"
+													src="https://i.ibb.co/fz1LDwL2/images.jpg"
 													alt="pet3"
 													className="img-fluid me-2"
 													style={{ width: 40, height: 40, borderRadius: "50%" }}
@@ -90,12 +91,12 @@ const AdminSurgeryManagement = () => {
 											<td>9988776655</td>
 											<td>Male</td>
 											<td style={{ cursor: "pointer" }}>
-												<a href="/admin/surgery_details/3">
+												<Link to="/admin/surgery-details">
 													<i
 														className="fa-solid fa-eye"
 														style={{ color: "#4a90a4" }}
 													/>
-												</a>
+												</Link>
 											</td>
 										</tr>
 									</tbody>

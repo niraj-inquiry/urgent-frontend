@@ -1,0 +1,201 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+import Objective from './Objective'
+import Assessment from './Assessment'
+import Plan from './Plan'
+import SurgeryReport from './SurgeryReport'
+import DischargeSummary from './DischargeSummary'
+
+const Subjective = () => {
+    return (
+        <>
+            <div style={{ marginTop: "70px" }}>
+                <div className="d-flex justify-content-between">
+                    <h4>Surgery Management</h4>
+                    <Link to="/admin/surgery-management">
+                        <button
+                            className="btn"
+                            style={{
+                                height: "fit-content",
+                                backgroundColor: "#b8b9b9",
+                                color: "#fff"
+                            }}
+                        >
+                            <i className="fa-solid fa-arrow-left me-2" />
+                            Back
+                        </button>
+                    </Link>
+                </div>
+                {/* Navigation */}
+                <div className="row my-4">
+                    <div className="col-md-8 d-flex align-items-center">
+                        <img
+                            src="https://i.ibb.co/kgTXVmpz/download.jpg"
+                            alt="Max"
+                            className="pet-avatar1 border"
+                        />
+                        <div className="info ms-3">
+                            <h5 className="mb-1">Max</h5>
+                            <p className="text-muted mb-2">ID: PT-101 • Male • Dog • 4 years</p>
+                        </div>
+                    </div>
+                    <div className="col-md-4 d-flex align-items-end justify-content-end">
+                        <Link to="/admin/communication">
+                            <button
+                                type="button"
+                                className="btn"
+                                style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+                            >
+                                <i className="fa-solid fa-phone-flip me-1" />
+                                <span className="fw-semibold">Contact</span>
+                            </button>
+                        </Link>
+                    </div>
+                </div>
+                <div className="pet-details-nav mb-4">
+                    <div className="d-flex flex-wrap">
+                        <ul className="nav nav-pills">
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link text-secondary active"
+                                    id="diagnosis-tab"
+                                    data-bs-toggle="pill"
+                                    href="#subjective"
+                                >
+                                    Subjective
+                                </a>
+                            </li>
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link text-secondary"
+                                    id="historic-tab"
+                                    data-bs-toggle="pill"
+                                    href="#objective"
+                                >
+                                    Objective
+                                </a>
+                            </li>
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link text-secondary"
+                                    id="medications-tab"
+                                    data-bs-toggle="pill"
+                                    href="#assessment"
+                                >
+                                    Assessment
+                                </a>
+                            </li>
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link text-secondary"
+                                    id="notes-tab"
+                                    data-bs-toggle="pill"
+                                    href="#plan"
+                                >
+                                    Plan
+                                </a>
+                            </li>
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link text-secondary"
+                                    id="information-tab"
+                                    data-bs-toggle="pill"
+                                    href="#surgeryreport"
+                                >
+                                    Surgery Report
+                                </a>
+                            </li>
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link text-secondary"
+                                    id="recommendations-tab"
+                                    data-bs-toggle="pill"
+                                    href="#dischargesummary"
+                                >
+                                    Discharge Summary
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    {/* Subjective Tab Content */}
+                    <div className="tab-pane fade show active" id="subjective">
+                        <div className="container my-4">
+                            <div className="card p-4 shadow-sm border-0">
+                                <div className="row mb-3">
+                                    <div className="col-md-3">
+                                        <small className="text-muted">Pet Name</small>
+                                        <p className="mb-2 fw-semibold">Max</p>
+                                        <small className="text-muted">Vaccine Status</small>
+                                        <p className="mb-2 fw-semibold text-success">Up to Date</p>
+                                    </div>
+                                    <div className="col-md-3">
+                                        <small className="text-muted">Species / Breed</small>
+                                        <p className="mb-2 fw-semibold">Dog / Labrador</p>
+                                        <small className="text-muted">Owner</small>
+                                        <p className="mb-2 fw-semibold">Jane Smith</p>
+                                    </div>
+                                    <div className="col-md-3">
+                                        <small className="text-muted">Age / Gender</small>
+                                        <p className="mb-2 fw-semibold">4 years / Male (Neutered)</p>
+                                        <small className="text-muted">Patient ID</small>
+                                        <p className="mb-2 fw-semibold">PT-101</p>
+                                    </div>
+                                    <div className="col-md-3">
+                                        <small className="text-muted">Weight</small>
+                                        <p className="mb-2 fw-semibold">22 kg</p>
+                                        <small className="text-muted">Last Visit</small>
+                                        <p className="mb-2 fw-semibold">2025-03-15</p>
+                                    </div>
+                                </div>
+                                <div className="mb-4">
+                                    <label className="form-label fw-semibold">Reason for Visit</label>
+                                    <textarea
+                                        className="form-control"
+                                    />
+                                </div>
+                                <div className="d-flex justify-content-end">
+                                    <button
+                                        className="btn fw-semibold"
+                                        style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+                                    >
+                                        Next <i className="fa-solid fa-arrow-right ms-1" />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Objective Tab Content */}
+                    <div class="tab-pane fade" id="objective">
+                        <Objective />
+                    </div>
+
+
+                    {/* Assessment Tab Content */}
+                    <div class="tab-pane fade" id="assessment">
+                        <Assessment />
+                    </div>
+
+                    {/* Plan Tab Content */}
+                    <div class="tab-pane fade" id="plan">
+                        <Plan />
+                    </div>
+
+                    {/* Surgeryreport Tab Content */}
+                    <div class="tab-pane fade" id="surgeryreport">
+                        <SurgeryReport />
+                    </div>
+
+                    {/* Dischargesummary Tab Content */}
+                    <div class="tab-pane fade" id="dischargesummary">
+                        <DischargeSummary />
+                    </div>
+                </div>
+            </div>
+        </>
+    )
+}
+
+export default Subjective

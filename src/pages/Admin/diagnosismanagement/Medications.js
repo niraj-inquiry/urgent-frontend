@@ -10,7 +10,7 @@ const Medications = () => {
           <div className="d-flex justify-content-between align-items-center mb-3">
             <h4>Current Medications</h4>
             <div>
-              <button className="btn btn-outline-dark me-2">
+              <button className="btn me-2" style={{backgroundColor: "#b8b9b9", color: "white"}}>
                 Print Options
               </button>
               <button

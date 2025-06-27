@@ -1,4 +1,5 @@
 import React from "react";
+import {Link} from "react-router-dom"
 
 const AdminDiagnosisManagement = () => {
   return (
@@ -6,7 +7,7 @@ const AdminDiagnosisManagement = () => {
       <h4>Diagnosis Management</h4>
       <div className="row mt-4">
         <div className="col-md-12 col-sm-12 mb-4">
-          <div className="card p-3">
+          <div className="card p-3 border">
             <div
               className="d-flex justify-content-between mb-4"
               style={{ alignItems: "baseline" }}
@@ -18,7 +19,7 @@ const AdminDiagnosisManagement = () => {
                 placeholder="Search pet, owner, phone..."
               />
             </div>
-            <div className="card p-3">
+            <div className="card p-3 border">
               <div className="table-responsive">
                 <table className="table">
                   <thead>
@@ -46,12 +47,12 @@ const AdminDiagnosisManagement = () => {
                       <td>9876543210</td>
                       <td>Male</td>
                       <td style={{ cursor: "pointer" }}>
-                        <a href="/admin/diagnosis-details">
+                        <Link to="/admin/diagnosis-details">
                           <i
                             className="fa-solid fa-eye"
                             style={{ color: "#4a90a4" }}
                           />
-                        </a>
+                        </Link>
                       </td>
                     </tr>
                     {/* Static Row 2 */}
@@ -69,12 +70,12 @@ const AdminDiagnosisManagement = () => {
                       <td>8765432109</td>
                       <td>Female</td>
                       <td style={{ cursor: "pointer" }}>
-                        <a href="/admin/diagnosis-details">
+                         <Link to="/admin/diagnosis-details">
                           <i
                             className="fa-solid fa-eye"
                             style={{ color: "#4a90a4" }}
                           />
-                        </a>
+                        </Link>
                       </td>
                     </tr>
                     {/* Static Row 3 */}
@@ -92,12 +93,12 @@ const AdminDiagnosisManagement = () => {
                       <td>7654321098</td>
                       <td>Male</td>
                       <td style={{ cursor: "pointer" }}>
-                        <a href="/admin/diagnosis-details">
+                         <Link to="/admin/diagnosis-details">
                           <i
                             className="fa-solid fa-eye"
                             style={{ color: "#4a90a4" }}
                           />
-                        </a>
+                        </Link>
                       </td>
                     </tr>
                     {/* Add more static rows if needed */}
