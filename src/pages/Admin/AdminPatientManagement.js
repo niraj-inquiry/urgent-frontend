@@ -1,13 +1,30 @@
-import React from 'react'
+import React, { useState } from 'react'
 import "../style/patientmanagement.css"
 import { Link } from 'react-router-dom'
 import { useGetAllPatientsQuery } from '../../store/services/patientApi'
+import CommonModal from '../../components/common/modal'
+import { useDeletePatientMutation, usePatientAuthMutation } from '../../store/services/authApi'
 
 const AdminPatientManagement = () => {
-	const {data:patientsList} = useGetAllPatientsQuery()
+	const { data: patientsList, refetch: patientRefetch, isLoading:loadingPatients } = useGetAllPatientsQuery()
+	const [deleteModal, setDeleteModal] = useState(false)
+	const [addPatientModal, setaddPatientModal] = useState(false)
+	const [deletePatient, { isLoading: isDeleting }] = useDeletePatientMutation();
+	const [did, setDid] = useState(null)
+	// const { patientAuth } = usePatientAuthMutation()
 
-	console.log(patientsList.data.data)
-
+	const handleDelete = async () => {
+		if (did != null) {
+			try {
+				await deletePatient(did).unwrap();
+				console.log("patient deleted successfully");
+				patientRefetch()
+				setDeleteModal(false)
+			} catch (err) {
+				console.error("Failed to delete patient:", err);
+			}
+		}
+	};
 
 	return (
 		<>
@@ -36,8 +53,8 @@ const AdminPatientManagement = () => {
 							</select>
 						</div>
 						<div className="col-md-2 my-2">
-							<button data-bs-toggle="modal"
-								data-bs-target="#addModal" className="pet-mgmt-add-btn w-100">
+							<button onClick={() => setaddPatientModal(true)}
+								className="pet-mgmt-add-btn w-100">
 								<i className="bi bi-plus-lg me-1" />
 								Add New Patient
 							</button>
@@ -57,182 +74,59 @@ const AdminPatientManagement = () => {
 								</tr>
 							</thead>
 							<tbody>
+{loadingPatients ? <>Loading...</> : <>
 
-								{patientsList?.data?.data.map((item)=>{
+								{patientsList?.data?.data?.map((item) => {
 									return (
-								<tr>
-									<td>P-{item.pet_id}</td>
-									<td>
-										<div className="d-flex align-items-center">
-											<img
-												src={item?.pet_image}
-												className="pet-mgmt-pet-img me-3"
-												alt="Max"
-												width={40}
-												height={40}
-											/>
-											<div>
-												<div className="fw-semibold">{item?.pet_name} ({item?.pet_species})</div>
-												<small className="text-muted">{item?.pet_breed}</small>
-											</div>
-										</div>
-									</td>
-									<td>{item?.name}</td>
-									<td>
-										<div>{item?.phone_number}</div>
-										<small className="text-muted">{item?.email}</small>
-									</td>
-									<td>March 15, 2024</td>
-									<td>
-										<span className="pet-mgmt-status pet-mgmt-status-active">
-											{item?.status}
-										</span>
-									</td>
-									<td className="text-end">
-										<button className="pet-mgmt-action-btn">
-											<Link to="/admin/patient-details" >
-												<i className="fa-solid fa-eye" style={{color: "#4a90a4"}}/>
-											</Link>
-										</button>
-										<button data-bs-toggle="modal"
-											data-bs-target="#editModal" className="pet-mgmt-action-btn">
-											<i className="fa-solid fa-pen-to-square mx-2" style={{color: "#d9a440"}} />
-										</button>
-										<button data-bs-toggle="modal"
-											data-bs-target="#deleteModal" className="pet-mgmt-action-btn">
-											<i className="fa-solid fa-trash text-danger" />
-										</button>
-									</td>
-								</tr>
+										<tr>
+											<td>P-{item.pet_id}</td>
+											<td>
+												<div className="d-flex align-items-center">
+													<img
+														src={item?.pet_image}
+														className="pet-mgmt-pet-img me-3"
+														alt="Max"
+														width={40}
+														height={40}
+													/>
+													<div>
+														<div className="fw-semibold">{item?.pet_name} ({item?.pet_species})</div>
+														<small className="text-muted">{item?.pet_breed}</small>
+													</div>
+												</div>
+											</td>
+											<td>{item?.name}</td>
+											<td>
+												<div>{item?.phone_number}</div>
+												<small className="text-muted">{item?.email}</small>
+											</td>
+											<td>March 15, 2024</td>
+											<td>
+												<span className="pet-mgmt-status pet-mgmt-status-active">
+													{item?.status}
+												</span>
+											</td>
+											<td className="text-end">
+												<button className="pet-mgmt-action-btn">
+													<Link to="/admin/patient-details" >
+														<i className="fa-solid fa-eye" style={{ color: "#4a90a4" }} />
+													</Link>
+												</button>
+												<button data-bs-toggle="modal"
+													data-bs-target="#editModal" className="pet-mgmt-action-btn">
+													<i className="fa-solid fa-pen-to-square mx-2" style={{ color: "#d9a440" }} />
+												</button>
+												<button onClick={() => (setDeleteModal(true), setDid(item?.id))}
+													className="pet-mgmt-action-btn">
+													<i className="fa-solid fa-trash text-danger" />
+												</button>
+											</td>
+										</tr>
 
 									)
 								})}
-								{/* <tr>
-									<td>P-02</td>
-									<td>
-										<div className="d-flex align-items-center">
-											<img
-												src="https://i.ibb.co/vryZvdv/download.jpg"
-												className="pet-mgmt-pet-img me-3"
-												alt="Luna"
-												width={40}
-												height={40}
-											/>
-											<div>
-												<div className="fw-semibold">Luna (Cat)</div>
-												<small className="text-muted">Siamese</small>
-											</div>
-										</div>
-									</td>
-									<td>Emily Johnson</td>
-									<td>
-										<div>+1 (555) 234-5678</div>
-										<small className="text-muted">emily.j@email.com</small>
-									</td>
-									<td>March 18, 2024</td>
-									<td>
-										<span className="pet-mgmt-status pet-mgmt-status-deceased">
-											Deceased
-										</span>
-									</td>
-									<td className="text-end">
-										<button className="pet-mgmt-action-btn">
-											<Link to="/admin/patient-details" >
-												<i className="fa-solid fa-eye" style={{color: "#4a90a4"}}/>
-											</Link>
-										</button>
-										<button className="pet-mgmt-action-btn">
-											<i className="fa-solid fa-pen-to-square mx-2" style={{color: "#d9a440"}} />
-										</button>
-										<button className="pet-mgmt-action-btn">
-											<i className="fa-solid fa-trash text-danger" />
-										</button>
-									</td>
-								</tr>
-								<tr>
-									<td>P-03</td>
-									<td>
-										<div className="d-flex align-items-center">
-											<img
-												src="https://placedog.net/41/41"
-												className="pet-mgmt-pet-img me-3"
-												alt="Rocky"
-												width={40}
-												height={40}
-											/>
-											<div>
-												<div className="fw-semibold">Rocky (Dog)</div>
-												<small className="text-muted">German Shepherd</small>
-											</div>
-										</div>
-									</td>
-									<td>Michael Brown</td>
-									<td>
-										<div>+1 (555) 345-6789</div>
-										<small className="text-muted">michael.b@email.com</small>
-									</td>
-									<td>March 20, 2024</td>
-									<td>
-										<span className="pet-mgmt-status pet-mgmt-status-pending">
-											Pending
-										</span>
-									</td>
-									<td className="text-end">
-										<button className="pet-mgmt-action-btn">
-											<Link to="/admin/patient-details" >
-												<i className="fa-solid fa-eye" style={{color: "#4a90a4"}}/>
-											</Link>
-										</button>
-										<button className="pet-mgmt-action-btn">
-											<i className="fa-solid fa-pen-to-square mx-2" style={{color: "#d9a440"}} />
-										</button>
-										<button className="pet-mgmt-action-btn">
-											<i className="fa-solid fa-trash text-danger" />
-										</button>
-									</td>
-								</tr>
-								<tr>
-									<td>P-04</td>
-									<td>
-										<div className="d-flex align-items-center">
-											<img
-												src="https://i.ibb.co/WpRcm72C/images.jpg"
-												className="pet-mgmt-pet-img me-3"
-												alt="Bella"
-												width={40}
-												height={40}
-											/>
-											<div>
-												<div className="fw-semibold">Bella (Cat)</div>
-												<small className="text-muted">Persian</small>
-											</div>
-										</div>
-									</td>
-									<td>Sarah Wilson</td>
-									<td>
-										<div>+1 (555) 456-7890</div>
-										<small className="text-muted">sarah.w@email.com</small>
-									</td>
-									<td>March 22, 2024</td>
-									<td>
-										<span className="pet-mgmt-status pet-mgmt-status-inactive">
-											Inactive
-										</span>
-									</td>
-									<td className="text-end">
-										<button className="pet-mgmt-action-btn">
-											<Link to="/admin/patient-details" >
-												<i className="fa-solid fa-eye" style={{color: "#4a90a4"}}/>
-											</Link>
-										</button>
-										<button className="pet-mgmt-action-btn">
-											<i className="fa-solid fa-pen-to-square mx-2" style={{color: "#d9a440"}}/>
-										</button>
-										<button className="pet-mgmt-action-btn">
-											<i className="fa-solid fa-trash text-danger" />
-										</button>
-									</td>
-								</tr> */}
+
+</> }
 							</tbody>
 						</table>
 					</div>
@@ -266,39 +160,37 @@ const AdminPatientManagement = () => {
 			</div>
 
 			{/* Delete Confirmation Modal (Hidden by default) */}
-			<div
-				className="modal fade"
-				id="deleteModal"
-				tabIndex={-1}
-				style={{ display: "none" }}
-			>
-				<div className="modal-dialog modal-dialog-centered">
-					<div className="modal-content">
-						<div className="modal-header">
-							<h5 className="modal-title">Confirm Delete</h5>
-							<button type="button" className="btn-close" data-bs-dismiss="modal" />
-						</div>
-						<div className="modal-body">
-							<p>
-								Are you sure you want to delete the patient record for{" "}
-								<strong>Patient Name</strong>?
-							</p>
-						</div>
-						<div className="modal-footer">
-							<button
-								type="button"
-								className="btn btn-outline-dark"
-								data-bs-dismiss="modal"
-							>
-								Cancel
-							</button>
-							<button type="button" className="btn btn-danger">
-								Delete
-							</button>
+			<CommonModal open={deleteModal} setOpen={setDeleteModal} >
+				<div
+				>
+					<div className="modalered">
+						<div className="modal-contesnt">
+							<div className="modal-header">
+								<h5 className="modal-title">Confirm Delete</h5>
+								{/* <button type="button" className="btn-close" data-bs-dismiss="modal" /> */}
+							</div>
+							<div className="modal-body">
+								<p>
+									Are you sure you want to delete the patient record for{" "}
+									<strong>Patient Name</strong>?
+								</p>
+							</div>
+							<div className="modal-footer">
+								<button
+									type="button"
+									className="btn btn-outline-dark"
+									onClick={() => setDeleteModal(false)}
+								>
+									Cancel
+								</button>
+								<button type="button" onClick={handleDelete} className="btn btn-danger">
+									Delete
+								</button>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
+			</CommonModal>
 
 			{/* Edit patient */}
 			<div className="modal fade" id="editModal" tabIndex={-1}>
@@ -440,209 +332,199 @@ const AdminPatientManagement = () => {
 
 
 			{/* Add patient */}
-
-			<div
-				className="modal fade"
-				id="addModal"
-				tabIndex={-1}
-				aria-labelledby="exampleModalLabel"
-				aria-hidden="true"
-			>
-				<div className="modal-dialog modal-lg modal-dialog-centered ">
-					<div className="modal-content mt-5">
-						<div className="modal-header">
-							<h5 className="modal-title" id="exampleModalLabel">
-								Pet Registration Form
-							</h5>
-							<button
-								type="button"
-								className="btn-close"
-								data-bs-dismiss="modal"
-								aria-label="Close"
-							/>
-						</div>
-						<div className="modal-body">
-							<div className="container py-5">
-								<div className="pet-form-container">
-									<form id="petRegistrationForm">
-										<div className="pet-upload-photo">
-											<label htmlFor="pet-photo" id="photo-label">
-												<i className="bi bi-camera-fill fs-3" />
-											</label>
-											<input type="file" id="pet-photo" accept="image/*" hidden="" />
-										</div>
-										<p className="text-center">Upload pet photo</p>
-										<div className="row">
-											<div className="col mb-3">
-												<label className="form-label">Pet Name</label>
-												<input
-													type="text"
-													className="form-control"
-													name="pet_name"
-													placeholder="Enter pet name"
-													required=""
-												/>
+			<CommonModal open={addPatientModal} setOpen={setaddPatientModal} width={600}>
+				<div>
+					<div>
+						<div>
+							<div>
+								<h5 className="mod-title" id="exampleModalLabel">
+									Pet Registration Form
+								</h5>
+							</div>
+							<div className="modal-bdy">
+								<div className="container">
+									<div className="pet-form-container">
+										<form id="petRegistrationForm">
+											<div className="pet-upload-photo">
+												<label htmlFor="pet-photo" id="photo-label">
+													<i className="bi bi-camera-fill fs-3" />
+												</label>
+												<input type="file" id="pet-photo" accept="image/*" hidden="" />
 											</div>
-											<div className="col mb-3">
-												<label className="form-label">Pet Age</label>
-												<input
-													type="text"
-													className="form-control"
-													name="pet_age"
-													placeholder="Enter pet age"
-													required=""
-												/>
+											<p className="text-center">Upload pet photo</p>
+											<div className="row">
+												<div className="col mb-3">
+													<label className="form-label">Pet Name</label>
+													<input
+														type="text"
+														className="form-control"
+														name="pet_name"
+														placeholder="Enter pet name"
+														required=""
+													/>
+												</div>
+												<div className="col mb-3">
+													<label className="form-label">Pet Age</label>
+													<input
+														type="text"
+														className="form-control"
+														name="pet_age"
+														placeholder="Enter pet age"
+														required=""
+													/>
+												</div>
 											</div>
-										</div>
-										<div className="row">
-											<div className="col mb-3">
-												<label className="form-label">Pet DOB (Date of Birth)</label>
-												<input
-													type="date"
-													className="form-control"
-													name="pet_dob"
-													required=""
-												/>
+											<div className="row">
+												<div className="col mb-3">
+													<label className="form-label">Pet DOB (Date of Birth)</label>
+													<input
+														type="date"
+														className="form-control"
+														name="pet_dob"
+														required=""
+													/>
+												</div>
+												<div className="col mb-3">
+													<label className="form-label">Pet Gender</label>
+													<select className="form-select" name="pet_gender" required="">
+														<option value="">Select Gender</option>
+														<option value="Male">Male</option>
+														<option value="Female">Female</option>
+													</select>
+												</div>
 											</div>
-											<div className="col mb-3">
-												<label className="form-label">Pet Gender</label>
-												<select className="form-select" name="pet_gender" required="">
-													<option value="">Select Gender</option>
-													<option value="Male">Male</option>
-													<option value="Female">Female</option>
-												</select>
+											<div className="row">
+												<div className="col mb-3">
+													<label className="form-label">Pet Species</label>
+													<input
+														type="text"
+														className="form-control"
+														name="pet_species"
+														placeholder="Enter pet species"
+														required=""
+													/>
+												</div>
+												<div className="col mb-3">
+													<label className="form-label">Pet Breed</label>
+													<input
+														type="text"
+														className="form-control"
+														name="pet_breed"
+														placeholder="Enter pet breed"
+														required=""
+													/>
+												</div>
 											</div>
-										</div>
-										<div className="row">
-											<div className="col mb-3">
-												<label className="form-label">Pet Species</label>
-												<input
-													type="text"
-													className="form-control"
-													name="pet_species"
-													placeholder="Enter pet species"
-													required=""
-												/>
+											<div className="row">
+												<div className="col mb-3">
+													<label className="form-label">Pet Weight ( Pound )</label>
+													<input
+														type="text"
+														className="form-control"
+														name="pet_weight"
+														placeholder="Enter pet weight"
+														required=""
+													/>
+												</div>
+												<div className="col mb-3">
+													<label className="form-label">Pet Reproduction Status</label>
+													<select
+														className="form-select"
+														name="pet_reproduction_status"
+														required=""
+													>
+														<option value="">Select Status</option>
+														<option value="Spay">Spay</option>
+														<option value="Neuter">Neuter</option>
+														<option value="Intact">Intact</option>
+													</select>
+												</div>
 											</div>
-											<div className="col mb-3">
-												<label className="form-label">Pet Breed</label>
-												<input
-													type="text"
-													className="form-control"
-													name="pet_breed"
-													placeholder="Enter pet breed"
-													required=""
-												/>
+											<div className="row">
+												<div className="col mb-3">
+													<label className="form-label">Owner Name</label>
+													<input
+														type="text"
+														className="form-control"
+														name="name"
+														placeholder="Enter owner name"
+														required=""
+													/>
+												</div>
+												<div className="col mb-3">
+													<label className="form-label">Phone Number</label>
+													<input
+														type="tel"
+														className="form-control"
+														name="phone_Number"
+														placeholder="Enter phone number"
+														required=""
+													/>
+												</div>
 											</div>
-										</div>
-										<div className="row">
-											<div className="col mb-3">
-												<label className="form-label">Pet Weight ( Pound )</label>
-												<input
-													type="text"
-													className="form-control"
-													name="pet_weight"
-													placeholder="Enter pet weight"
-													required=""
-												/>
+											<div className="row">
+												<div className="col mb-3">
+													<label className="form-label">Email ID</label>
+													<input type="email" className="form-control" name="email" />
+												</div>
+												<div className="col mb-3">
+													<label className="form-label">Password</label>
+													<input
+														type="password"
+														className="form-control"
+														name="password"
+														placeholder="Enter password"
+														required=""
+													/>
+												</div>
 											</div>
-											<div className="col mb-3">
-												<label className="form-label">Pet Reproduction Status</label>
-												<select
-													className="form-select"
-													name="pet_reproduction_status"
-													required=""
+											<div className="row">
+												<div className="col mb-3">
+													<label className="form-label">Select Doctor</label>
+													<select name="primarly_doctor_id" className="form-select">
+														<option value="" selected="" hidden="">
+															Select Primary Doctor
+														</option>
+														<option> Doctor list</option>
+													</select>
+												</div>
+												<div className="col mb-3">
+													<label className="form-label">Vaccine Status</label>
+													<select
+														className="form-select"
+														name="vaccine_status"
+														required=""
+													>
+														<option value="" selected="" hidden="">
+															Select Vaccine
+														</option>
+														<option value="Done">Done</option>
+														<option value="Pending">Pending</option>
+													</select>
+												</div>
+											</div>
+											<div className="d-flex justify-content-end">
+												<button
+													type="button"
+													className="btn me-2"
+													onClick={() => setaddPatientModal(false)}
+													style={{ color: "#fff", backgroundColor: "#b8b9b9" }}
 												>
-													<option value="">Select Status</option>
-													<option value="Spay">Spay</option>
-													<option value="Neuter">Neuter</option>
-													<option value="Intact">Intact</option>
-												</select>
+													Cancel
+												</button>
+												<button type="button" className="btn pet-register-btn">
+													Register
+												</button>
 											</div>
-										</div>
-										<div className="row">
-											<div className="col mb-3">
-												<label className="form-label">Owner Name</label>
-												<input
-													type="text"
-													className="form-control"
-													name="name"
-													placeholder="Enter owner name"
-													required=""
-												/>
-											</div>
-											<div className="col mb-3">
-												<label className="form-label">Phone Number</label>
-												<input
-													type="tel"
-													className="form-control"
-													name="phone_Number"
-													placeholder="Enter phone number"
-													required=""
-												/>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col mb-3">
-												<label className="form-label">Email ID</label>
-												<input type="email" className="form-control" name="email" />
-											</div>
-											<div className="col mb-3">
-												<label className="form-label">Password</label>
-												<input
-													type="password"
-													className="form-control"
-													name="password"
-													placeholder="Enter password"
-													required=""
-												/>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col mb-3">
-												<label className="form-label">Select Doctor</label>
-												<select name="primarly_doctor_id" className="form-select">
-													<option value="" selected="" hidden="">
-														Select Primary Doctor
-													</option>
-													<option> Doctor list</option>
-												</select>
-											</div>
-											<div className="col mb-3">
-												<label className="form-label">Vaccine Status</label>
-												<select
-													className="form-select"
-													name="vaccine_status"
-													required=""
-												>
-													<option value="" selected="" hidden="">
-														Select Vaccine
-													</option>
-													<option value="Done">Done</option>
-													<option value="Pending">Pending</option>
-												</select>
-											</div>
-										</div>
-										<div className="d-flex justify-content-between">
-											<button
-												type="button"
-												className="btn"
-												data-bs-dismiss="modal"
-												style={{ color: "#fff", backgroundColor: "#b8b9b9" }}
-											>
-												Cancel
-											</button>
-											<button type="submit" className="btn pet-register-btn">
-												Register
-											</button>
-										</div>
-									</form>
+										</form>
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
+
+			</CommonModal>
 		</>
 	)
 }

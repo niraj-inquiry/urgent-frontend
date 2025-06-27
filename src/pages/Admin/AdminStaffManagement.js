@@ -3,23 +3,28 @@ import { Link } from "react-router-dom"
 import { useGetAllStaffQuery } from '../../store/services/stffApi'
 import { useCreateStaffMutation, useDeleteStaffMutation, useEditStaffMutation } from '../../store/services/authApi'
 import Modal from '@mui/material/Modal'
-
+import CommonModal from "../../components/common/modal"
 const AdminStaffManagement = () => {
 	const { data, isLoading: isStaffLoading, refetch: staffRefetch } = useGetAllStaffQuery()
 	const [createStaff, { isLoading: isCreatingStaff }] = useCreateStaffMutation();
 	const [deleteStaff, { isLoading: isDeleting }] = useDeleteStaffMutation();
+	
 	const [selectedStaff, setSelectedStaff] = useState(null)
+	const [openAddModal, setOpenStafModal] = useState(false)
 	const [editStaff] = useEditStaffMutation();
-	const handleDeleteStaff = async (id) => {
-		const confirmDelete = window.confirm("Are you sure you want to delete this staff?");
-		if (!confirmDelete) return;
-
-		try {
-			await deleteStaff(id).unwrap();
-			console.log("Staff deleted successfully");
-			staffRefetch()
-		} catch (err) {
-			console.error("Failed to delete staff:", err);
+	const [deleteModal, setDeleteModal] = useState(false)
+	const [did, setDid] =useState(null)
+	const [editModal, seteditModal] =useState(false)
+	const handleDelete = async () => {
+		if(did != null){
+			try {
+				await deleteStaff(did).unwrap();
+				console.log("Staff deleted successfully");
+				staffRefetch()
+				setDeleteModal(false)
+			} catch (err) {
+				console.error("Failed to delete staff:", err);
+			}
 		}
 	};
 
@@ -40,6 +45,7 @@ const AdminStaffManagement = () => {
 
 		try {
 			const res = await createStaff(formData).unwrap();
+			setOpenStafModal(false)
 			staffRefetch()
 			console.log("Success:", res);
 			form.reset();
@@ -61,6 +67,8 @@ const AdminStaffManagement = () => {
 		try {
 			const res = await editStaff({ data, staffId: selectedStaff?.id }).unwrap();
 			console.log("Staff updated:", res);
+			seteditModal(false)
+		    staffRefetch()
 			
 		} catch (error) {
 			console.error("Update failed:", error);
@@ -87,8 +95,9 @@ const AdminStaffManagement = () => {
 										color: "white",
 										fontWeight: "semibold"
 									}}
-									data-bs-toggle="modal"
-									data-bs-target="#addStaffModal"
+									onClick={()=>setOpenStafModal(true)}
+									// data-bs-toggle="modal"
+									// data-bs-target="#addStaffModal"
 								>
 									<i className="fa-solid fa-plus me-2" />
 									Add New Staff
@@ -136,15 +145,15 @@ const AdminStaffManagement = () => {
 													<td style={{ cursor: "pointer" }}>
 														<i
 															className="fa-solid fa-pen-to-square"
-															data-bs-toggle="modal"
-															data-bs-target="#editStaffModal"
+															// data-bs-toggle="modal"
+															// data-bs-target="#editStaffModal"
 															style={{ color: "#d9a440" }}
-															onClick={() => setSelectedStaff(item)}
+															onClick={() => (setSelectedStaff(item), seteditModal(true))}
 														/>
 														<i
 															className="fa-solid fa-trash text-danger ms-3"
 															style={{ cursor: "pointer" }}
-															onClick={() => handleDeleteStaff(item?.id)}
+															onClick={() => ( setDid(item?.id), setDeleteModal(true) )}
 														/>
 
 													</td>
@@ -159,28 +168,24 @@ const AdminStaffManagement = () => {
 					</div>
 				</div>
 				{/* Add Staff Modal */}
+				<CommonModal setOpen={setOpenStafModal} open={openAddModal} width={600}>
 				<div
-					className="modal fade"
-					id="addStaffModal"
-					tabIndex={-1}
-					aria-labelledby="addStaffModalLabel"
-					aria-hidden="true"
+					// className="modal fade"
+					// id="addStaffModal"
+					// tabIndex={-1}
+					// aria-labelledby="addStaffModalLabel"
+					// aria-hidden="true"
 				>
-					<div className="modal-dialog modal-lg modal-dialog-centered">
-						<div className="modal-content mt-5">
-							<div className="modal-header">
-								<h5 className="modal-title" id="addStaffModalLabel">
+					<div className="">
+						<div className="modal-conten">
+							<div className="modal-headser">
+								<h5 className="modal-titlse" id="addStaffModalLabel">
 									Add New Staff
 								</h5>
-								<button
-									type="button"
-									className="btn-close"
-									data-bs-dismiss="modal"
-									aria-label="Close"
-								/>
+								<hr/>
 							</div>
 							<div className="modal-body">
-								<div className="container py-5">
+								<div className="container">
 									<form onSubmit={handleSubmit}>
 										<div className="mb-3 text-center">
 											<label htmlFor="staff-photo">
@@ -269,7 +274,7 @@ const AdminStaffManagement = () => {
 											<button
 												type="button"
 												className="btn me-3"
-												data-bs-dismiss="modal"
+												onClick={()=>setOpenStafModal(false)}
 												style={{ backgroundColor: "#b8b9b9", color: "white" }}
 											>
 												Close
@@ -288,7 +293,10 @@ const AdminStaffManagement = () => {
 						</div>
 					</div>
 				</div>
+				</CommonModal>
 				{/* Staff Permission Modal */}
+
+				
 				<div
 					className="modal fade"
 					id="permissionModal"
@@ -480,25 +488,27 @@ const AdminStaffManagement = () => {
 					</div>
 				</div>
 				{/* Edit Staff Modal */}
+				<CommonModal open={editModal} setOpen={seteditModal} width={550}>
+
 				<div
-					className="modal fade"
-					id="editStaffModal"
-					tabIndex={-1}
-					aria-labelledby="editStaffModalLabel"
-					aria-hidden="true"
+					// className="modal fade"
+					// id="editStaffModal"
+					// tabIndex={-1}
+					// aria-labelledby="editStaffModalLabel"
+					// aria-hidden="true"
 				>
-					<div className="modal-dialog modal-dialog-centered">
-						<div className="modal-content">
+					<div>
+						<div className="modal-contenst">
 							<div className="modal-header">
 								<h5 className="modal-title" id="editStaffModalLabel">
 									Edit Details
 								</h5>
-								<button
+								{/* <button
 									type="button"
 									className="btn-close"
 									data-bs-dismiss="modal"
 									aria-label="Close"
-								/>
+								/> */}
 							</div>
 							<div className="modal-body">
 								{/* <form onSubmit={handleEditSubmit}>
@@ -610,8 +620,9 @@ const AdminStaffManagement = () => {
 								<button
 									type="button"
 									className="btn"
-									data-bs-dismiss="modal"
+									// data-bs-dismiss="modal"
 									style={{ backgroundColor: "#b8b9b9", color: "white" }}
+									onClick={()=> seteditModal(false)}
 								>
 									Close
 								</button>
@@ -627,18 +638,22 @@ const AdminStaffManagement = () => {
 						</div>
 					</div>
 				</div>
+
+				</CommonModal>
 				{/* Delete Confirmation Modal (Hidden by default) */}
+				<CommonModal open={deleteModal} setOpen={setDeleteModal}>
+
 				<div
-					className="modal fade"
-					id="deleteModal"
-					tabIndex={-1}
-					style={{ display: "none" }}
+					// className="modal fade"
+					// id="deleteModal"
+					// tabIndex={-1}
+					// style={{ display: "none" }}
 				>
-					<div className="modal-dialog modal-dialog-centered">
-						<div className="modal-content">
+					<div className="ed">
+						<div className="modal-contents">
 							<div className="modal-header">
 								<h5 className="modal-title">Confirm Delete</h5>
-								<button type="button" className="btn-close" data-bs-dismiss="modal" />
+								{/* <button type="button" className="btn-close" data-bs-dismiss="modal" /> */}
 							</div>
 							<div className="modal-body">
 								<p>
@@ -653,17 +668,19 @@ const AdminStaffManagement = () => {
 								<button
 									type="button"
 									className="btn btn-outline-dark"
-									data-bs-dismiss="modal"
+									onClick={()=> setDeleteModal(false)}
 								>
 									Cancel
 								</button>
-								<button type="button" className="btn btn-danger">
+								<button onClick={()=> handleDelete()} type="button" className="btn btn-danger">
 									Delete
-								</button>
+								</button >
 							</div>
 						</div>
 					</div>
 				</div>
+
+				</CommonModal>
 			</div>
 
 		</>
