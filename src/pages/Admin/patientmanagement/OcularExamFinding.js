@@ -10,7 +10,7 @@ const OcularExamFinding = () => {
           <div className="card">
             <div className="pet-details-profile mt-5">
               <img
-                src="https://via.placeholder.com/150"
+                src="https://i.ibb.co/dYW4rvc/51-Vx-Ll-Jsf6-L.jpg"
                 crossOrigin="anonymous"
                 alt="Max"
                 className="pet-details-avatar border"

@@ -1,5 +1,6 @@
 import React from 'react'
 import "../style/adminDashboard.css"
+import { Link } from "react-router-dom"
 
 const AdminDashboard = () => {
     return (
@@ -23,62 +24,70 @@ const AdminDashboard = () => {
                 <div className="row g-3 mb-4">
                     <div className="col-12 col-sm-6 col-lg-3">
                         <div className="card h-100 dashboard-stats-card">
-                            <div className="card-body border">
-                                <div className="d-flex align-items-center">
-                                    <div className="dashboard-stats-icon bg-warning-subtle text-warning">
-                                        <i className="bi bi-calendar-check" />
-                                    </div>
-                                    <div className="ms-3">
-                                        <h6 className="mb-1">Total Appointments</h6>
-                                        <h3 className="mb-0">0</h3>
+                            <Link to="/admin/appointment" className='text-decoration-none text-dark'>
+                                <div className="card-body border">
+                                    <div className="d-flex align-items-center">
+                                        <div className="dashboard-stats-icon bg-warning-subtle text-warning">
+                                            <i className="bi bi-calendar-check" />
+                                        </div>
+                                        <div className="ms-3">
+                                            <h6 className="mb-1">Total Appointments</h6>
+                                            <h3 className="mb-0">0</h3>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                     <div className="col-12 col-sm-6 col-lg-3">
                         <div className="card h-100 dashboard-stats-card">
-                            <div className="card-body border">
-                                <div className="d-flex align-items-center">
-                                    <div className="dashboard-stats-icon bg-success-subtle text-success">
-                                        <i className="bi bi-calendar-check" />
-                                    </div>
-                                    <div className="ms-3">
-                                        <h6 className="mb-1">Upcoming</h6>
-                                        <h3 className="mb-0">0</h3>
+                            <Link to="/admin/appointment" className='text-decoration-none text-dark'>
+                                <div className="card-body border">
+                                    <div className="d-flex align-items-center">
+                                        <div className="dashboard-stats-icon bg-success-subtle text-success">
+                                            <i className="bi bi-calendar-check" />
+                                        </div>
+                                        <div className="ms-3">
+                                            <h6 className="mb-1">Upcoming</h6>
+                                            <h3 className="mb-0">0</h3>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                     <div className="col-12 col-sm-6 col-lg-3">
                         <div className="card h-100 dashboard-stats-card">
-                            <div className="card-body border">
-                                <div className="d-flex align-items-center">
-                                    <div className="dashboard-stats-icon bg-warning-subtle text-warning">
-                                        <i className="fa-solid fa-users" />
-                                    </div>
-                                    <div className="ms-3">
-                                        <h6 className="mb-1">Doctors</h6>
-                                        <h3 className="mb-0">0</h3>
+                            <Link to="/admin/diagonosis-management" className='text-decoration-none text-dark'>
+                                <div className="card-body border">
+                                    <div className="d-flex align-items-center">
+                                        <div className="dashboard-stats-icon bg-warning-subtle text-warning">
+                                            <i className="fa-solid fa-users" />
+                                        </div>
+                                        <div className="ms-3">
+                                            <h6 className="mb-1">Doctors</h6>
+                                            <h3 className="mb-0">0</h3>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                     <div className="col-12 col-sm-6 col-lg-3">
                         <div className="card h-100 dashboard-stats-card">
-                            <div className="card-body border">
-                                <div className="d-flex align-items-center">
-                                    <div className="dashboard-stats-icon bg-success-subtle text-success">
-                                        <i className="fa-solid fa-users" />
-                                    </div>
-                                    <div className="ms-3">
-                                        <h6 className="mb-1">Patients</h6>
-                                        <h3 className="mb-0">0</h3>
+                            <Link to="/admin/patient-management" className='text-decoration-none text-dark'>
+                                <div className="card-body border">
+                                    <div className="d-flex align-items-center">
+                                        <div className="dashboard-stats-icon bg-success-subtle text-success">
+                                            <i className="fa-solid fa-users" />
+                                        </div>
+                                        <div className="ms-3">
+                                            <h6 className="mb-1">Patients</h6>
+                                            <h3 className="mb-0">0</h3>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -90,12 +99,14 @@ const AdminDashboard = () => {
                             <div className="card-body">
                                 <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4">
                                     <h5 className="card-title mb-3 mb-sm-0">Today's Schedule</h5>
-                                    <button
-                                        className="btn btn-sm fw-bold"
-                                        style={{ backgroundColor: "#4a90a4", color: "#f6f2ea" }}
-                                    >
-                                        + New Appointment
-                                    </button>
+                                    <Link to="/admin/appointment" className='text-decoration-none text-dark'>
+                                        <button
+                                            className="btn btn-sm fw-bold"
+                                            style={{ backgroundColor: "#4a90a4", color: "#f6f2ea" }}
+                                        >
+                                            + New Appointment
+                                        </button>
+                                    </Link>
                                 </div>
                                 <input
                                     type="text"
@@ -154,22 +165,28 @@ const AdminDashboard = () => {
                                 <h5 className="card-title mb-4">Quick Actions</h5>
                                 <div className="row g-2">
                                     <div className="col-6">
-                                        <button className="btn btn-light w-100 dashboard-quick-action d-flex flex-column align-items-center justify-content-center p-3">
-                                            <i className="bi bi-calendar mb-2 fs-4" />
-                                            Schedule
-                                        </button>
+                                        <Link to="/admin/appointment" className='text-decoration-none text-dark'>
+                                            <button className="btn btn-light w-100 dashboard-quick-action d-flex flex-column align-items-center justify-content-center p-3">
+                                                <i className="bi bi-calendar mb-2 fs-4" />
+                                                Schedule
+                                            </button>
+                                        </Link>
                                     </div>
                                     <div className="col-6">
-                                        <button className="btn btn-light w-100 dashboard-quick-action d-flex flex-column align-items-center justify-content-center p-3">
-                                            <i className="bi bi-bell mb-2 fs-4" />
-                                            Notify
-                                        </button>
+                                        <Link to="/admin/communication" className='text-decoration-none text-dark'>
+                                            <button className="btn btn-light w-100 dashboard-quick-action d-flex flex-column align-items-center justify-content-center p-3">
+                                                <i className="bi bi-bell mb-2 fs-4" />
+                                                Notify
+                                            </button>
+                                        </Link>
                                     </div>
                                     <div className="col-12">
-                                        <button className="btn btn-light w-100 dashboard-quick-action d-flex flex-column align-items-center justify-content-center p-3">
-                                            <i className="bi bi-file-text mb-2 fs-4" />
-                                            Reports
-                                        </button>
+                                        <Link to="/admin/report-analytics" className='text-decoration-none text-dark'>
+                                            <button className="btn btn-light w-100 dashboard-quick-action d-flex flex-column align-items-center justify-content-center p-3">
+                                                <i className="bi bi-file-text mb-2 fs-4" />
+                                                Reports
+                                            </button>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
