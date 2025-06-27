@@ -220,7 +220,7 @@ const OcularExamFinding = () => {
                       <td>Mild conjunctival hyperemia, cornea clear</td>
                       <td>Normal, no abnormalities detected</td>
                       <td>
-                        <span className="badge rounded-pill bg-success bg-opacity-25 text-success px-3 py-2">
+                        <span className="badge rounded-pill bg-success bg-opacity-25 text-white px-3 py-2">
                           Normal
                         </span>
                       </td>
@@ -230,7 +230,7 @@ const OcularExamFinding = () => {
                       <td>Mild epiphora, slight conjunctival redness</td>
                       <td>Normal, no abnormalities detected</td>
                       <td>
-                        <span className="badge rounded-pill bg-warning bg-opacity-25 text-warning px-3 py-2">
+                        <span className="badge rounded-pill bg-warning bg-opacity-25 text-white px-3 py-2">
                           Low Normal(OD)
                         </span>
                       </td>
