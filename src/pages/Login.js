@@ -1,21 +1,64 @@
-import React, { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import "../pages/style/login.css"
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "../pages/style/login.css";
+import { useUserLoginMutation } from "../store/services/authApi";
 
 const Login = () => {
   const navigate = useNavigate();
+  const [Login, { isLoading }] = useUserLoginMutation();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = async () => {
+    const data = {
+      email,
+      password,
+    };
+
+    const res = await Login(data);
+    console.log({ res: res?.data?.success });
+
+    if (res?.data?.success) {
+      const role = res?.data?.data?.user?.role;
+      console.log({
+        token1: res?.data?.data?.accessToken,
+        token2: res?.data?.data?.refreshToken,
+      });
+
+      localStorage.setItem("accessToken", res?.data?.data?.accessToken);
+      localStorage.setItem("refreshToken", res?.data?.data?.refreshToken);
+      localStorage.setItem("role", role);
+
+      // Navigate based on role
+      if (role === "admin") {
+        navigate("/admin");
+      } else if (role === "staff") {
+        navigate("/staff");
+      } else if (role === "doctor") {
+        navigate("/doctor");
+      } else if (role === "patient") {
+        navigate("/patient");
+      } else {
+        console.error("Unknown role:", role);
+      }
+    }
+  };
 
   useEffect(() => {
-    localStorage.setItem("role", "staff");
-    localStorage.setItem("token", "jhtg7tvu6568f764765etcbvfytr");
-  }, []);
-  useEffect(() => {
-    const token = localStorage.getItem("token");
     const role = localStorage.getItem("role");
-    if (token && role === "doctor") {
+    if (role === "admin") {
+      navigate("/admin");
+    } else if (role === "staff") {
+      navigate("/staff");
+    } else if (role === "doctor") {
       navigate("/doctor");
+    } else if (role === "patient") {
+      navigate("/patient");
+    } else {
+      console.error("Unknown role:", role);
     }
   }, []);
+
   return (
     <>
       <div class="login-container shadow-sm">
@@ -32,7 +75,8 @@ const Login = () => {
               <i class="fas fa-envelope"></i>
               <input
                 type="email"
-                id="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 class="custom-input"
                 placeholder="Enter your email"
                 required
@@ -46,7 +90,8 @@ const Login = () => {
               <i class="fas fa-lock"></i>
               <input
                 type="password"
-                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 class="custom-input"
                 placeholder="Enter your password"
                 required
@@ -65,8 +110,9 @@ const Login = () => {
           </div>
 
           <button
-            type="submit"
+            onClick={() => handleLogin()}
             class="custom-btn login-btn text-decoration-none"
+            disabled={isLoading}
           >
             Login
           </button>
@@ -85,6 +131,6 @@ const Login = () => {
       </div>
     </>
   );
-}
+};
 
-export default Login
+export default Login;
