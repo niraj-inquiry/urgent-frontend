@@ -10,6 +10,14 @@ import { labsampleApi } from "./services/labsampleApi";
 import { doctorApi } from "./services/doctorApi";
 import { permissionApi } from "./services/permissionApi";
 import { testReportApi } from "./services/testReportApi";
+import { dashboardApi } from "./services/dashboardApi";
+import { dignosisApi } from "./services/dignosisApi";
+import { laboratoryinventoryApi } from "./services/laboratoryinventoryApi";
+import { petmedicationApi } from "./services/petmedicationApi";
+import { testApi } from "./services/testApi";
+import { appointmentApi } from "./services/appointmentApi";
+import { doctordashboardApi } from "./services/doctordashboardApi";
+import { doctornotesApi } from "./services/doctornotesApi";
 export const store = configureStore({
   reducer: {
     admin: adminReducer,
@@ -23,6 +31,14 @@ export const store = configureStore({
     [doctorApi.reducerPath]: doctorApi.reducer,
     [permissionApi.reducerPath]: permissionApi.reducer,
     [testReportApi.reducerPath]: testReportApi.reducer,
+    [appointmentApi.reducerPath]: appointmentApi.reducer,
+    [dashboardApi.reducerPath]: dashboardApi.reducer,
+    [dignosisApi.reducerPath]: dignosisApi.reducer,
+    [doctordashboardApi.reducerPath]: doctordashboardApi.reducer,
+    [doctornotesApi.reducerPath]: doctornotesApi.reducer,
+    [laboratoryinventoryApi.reducerPath]: laboratoryinventoryApi.reducer,
+    [petmedicationApi.reducerPath]: petmedicationApi.reducer,
+    [testApi.reducerPath]: testApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -37,5 +53,13 @@ export const store = configureStore({
       doctorApi.middleware,
       permissionApi.middleware,
       testReportApi.middleware,
+      appointmentApi.middleware,
+      dashboardApi.middleware,
+      dignosisApi.middleware,
+      doctordashboardApi.middleware,
+      doctornotesApi.middleware,
+      laboratoryinventoryApi.middleware,
+      petmedicationApi.middleware,
+      testApi.middleware,
     ]),
 });
