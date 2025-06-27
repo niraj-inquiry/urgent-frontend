@@ -1,4 +1,4 @@
 // const api = "http://13.49.230.67:8000/api";
-const api = "https://3zk2634z-8000.inc1.devtunnels.ms/api";
+const api = "https://pet-medical-dev-1.onrender.com/api";
 
 export default api;

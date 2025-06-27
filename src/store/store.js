@@ -1,10 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
-import adminReducer from './features/adminSlice'
-import commonReducer from './features/commonSlice'
+import adminReducer from "./features/adminSlice";
+import commonReducer from "./features/commonSlice";
 import { authApi } from "./services/authApi";
 import { slotApi } from "./services/slotApi";
 import { patientApi } from "./services/patientApi";
 import { stffApi } from "./services/stffApi";
+import { inventoryApi } from "./services/inventoryApi";
+import { labsampleApi } from "./services/labsampleApi";
+import { doctorApi } from "./services/doctorApi";
+import { permissionApi } from "./services/permissionApi";
+import { testReportApi } from "./services/testReportApi";
 export const store = configureStore({
   reducer: {
     admin: adminReducer,
@@ -12,10 +17,25 @@ export const store = configureStore({
     [authApi.reducerPath]: authApi.reducer,
     [slotApi.reducerPath]: slotApi.reducer,
     [patientApi.reducerPath]: patientApi.reducer,
-     [stffApi.reducerPath]: stffApi.reducer,
+    [stffApi.reducerPath]: stffApi.reducer,
+    [inventoryApi.reducerPath]: inventoryApi.reducer,
+    [labsampleApi.reducerPath]: labsampleApi.reducer,
+    [doctorApi.reducerPath]: doctorApi.reducer,
+    [permissionApi.reducerPath]: permissionApi.reducer,
+    [testReportApi.reducerPath]: testReportApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: false,
-    }).concat([authApi.middleware, slotApi.middleware, patientApi.middleware, stffApi.middleware]),
+    }).concat([
+      authApi.middleware,
+      slotApi.middleware,
+      patientApi.middleware,
+      stffApi.middleware,
+      inventoryApi.middleware,
+      labsampleApi.middleware,
+      doctorApi.middleware,
+      permissionApi.middleware,
+      testReportApi.middleware,
+    ]),
 });

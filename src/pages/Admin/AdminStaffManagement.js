@@ -1,7 +1,49 @@
 import React from 'react'
 import { Link } from "react-router-dom"
+import { useGetAllStaffQuery } from '../../store/services/stffApi'
+import { useCreateStaffMutation, useDeleteStaffMutation } from '../../store/services/authApi'
+import Modal from '@mui/material/Modal'
 
 const AdminStaffManagement = () => {
+	const { data, isLoading: isStaffLoading } = useGetAllStaffQuery()
+	const [createStaff, { isLoading: isCreatingStaff }] = useCreateStaffMutation();
+	const [deleteStaff, { isLoading: isDeleting }] = useDeleteStaffMutation();
+	const handleDeleteStaff = async (id) => {
+		const confirmDelete = window.confirm("Are you sure you want to delete this staff?");
+		if (!confirmDelete) return;
+
+		try {
+			await deleteStaff(id).unwrap();
+			console.log("Staff deleted successfully");
+		} catch (err) {
+			console.error("Failed to delete staff:", err);
+		}
+	};
+
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		const form = e.target;
+		const formData = new FormData();
+		const photoFile = form.querySelector('#staff-photo')?.files[0];
+		const documentFile = form.querySelector('input[name="document"]')?.files[0];
+		formData.append("name", form.name.value);
+		formData.append("email", form.email.value);
+		formData.append("phone_Number", form.phone_Number.value);
+		formData.append("gender", form.gender.value);
+		formData.append("dob", form.dob.value);
+		formData.append("password", form.password.value);
+		formData.append("staff_image", photoFile);
+		formData.append("documents", documentFile);
+		try {
+			const res = await createStaff(formData).unwrap();
+			console.log("Success:", res);
+			form.reset();
+		} catch (error) {
+			console.error("Error:", error);
+		}
+	};
+
+
 	return (
 		<>
 			<div style={{ marginTop: "70px" }}>
@@ -46,126 +88,45 @@ const AdminStaffManagement = () => {
 										</tr>
 									</thead>
 									<tbody>
-										<tr>
-											<td>S-01</td>
-											<td>
-												<img
-													src="https://i.ibb.co/vnKtHLp/doctor.jpg"
-													alt="Dr. John Smith"
-													className="img-fluid me-2"
-													style={{ width: 40, height: 40, borderRadius: "50%" }}
-												/>
-												<span style={{ cursor: "pointer", color: "blue" }}>
-													Dr. John Smith
-												</span>
-											</td>
-											<td>johnsmith@gmail.com</td>
-											<td>+44 5678904321</td>
-											<td>Male</td>
-											<td className='text-center'><i class="fa-solid fa-check-double" style={{ cursor: "pointer", color: "#4a90a4" }} data-bs-toggle="modal"
-												data-bs-target="#permissionModal"></i></td>
-											<td className='text-center'><Link to="/admin/staff-attendance" class="text-decoration-none"><i class="fa-solid fa-eye" style={{ cursor: "pointer", color: "#4a90a4" }}></i></Link></td>
-											<td style={{ cursor: "pointer" }}>
-												<i
-													className="fa-solid fa-pen-to-square"
-													data-bs-toggle="modal"
-													data-bs-target="#editStaffModal"
-													style={{color: "#d9a440"}}
-												/>
-												<i className="fa-solid fa-trash text-danger ms-3" data-bs-toggle="modal"
-													data-bs-target="#deleteModal" />
-											</td>
-										</tr>
-										<tr>
-											<td>S-02</td>
-											<td>
-												<img
-													src="https://i.ibb.co/vnKtHLp/doctor.jpg"
-													alt="Dr. Sarah Johnson"
-													className="img-fluid me-2"
-													style={{ width: 40, height: 40, borderRadius: "50%" }}
-												/>
-												<span style={{ cursor: "pointer", color: "blue" }}>
-													Dr. Sarah Johnson
-												</span>
-											</td>
-											<td>johnson@gmail.com</td>
-											<td>+44 0987654321</td>
-											<td>Male</td>
-											<td className='text-center'><i class="fa-solid fa-check-double" style={{ cursor: "pointer", color: "#4a90a4" }} data-bs-toggle="modal"
-												data-bs-target="#permissionModal"></i></td>
-											<td className='text-center'><Link to="/admin/staff-attendance" class="text-decoration-none"><i class="fa-solid fa-eye" style={{ cursor: "pointer", color: "#4a90a4" }}></i></Link></td>
-											<td style={{ cursor: "pointer" }}>
-												<i
-													className="fa-solid fa-pen-to-square"
-													data-bs-toggle="modal"
-													data-bs-target="#editStaffModal"
-													style={{color: "#d9a440"}}
-												/>
-												<i className="fa-solid fa-trash text-danger ms-3" data-bs-toggle="modal"
-													data-bs-target="#deleteModal" />
-											</td>
-										</tr>
-										<tr>
-											<td>S-03</td>
-											<td>
-												<img
-													src="https://i.ibb.co/vnKtHLp/doctor.jpg"
-													alt="Dr. Michael Chen"
-													className="img-fluid me-2"
-													style={{ width: 40, height: 40, borderRadius: "50%" }}
-												/>
-												<span style={{ cursor: "pointer", color: "blue" }}>
-													Dr. Michael Chen
-												</span>
-											</td>
-											<td>chenmichael@gmail.com</td>
-											<td>+44 1234567890</td>
-											<td>Male</td>
-											<td className='text-center'><i class="fa-solid fa-check-double" style={{ cursor: "pointer", color: "#4a90a4" }} data-bs-toggle="modal"
-												data-bs-target="#permissionModal"></i></td>
-											<td className='text-center'><Link to="/admin/staff-attendance" class="text-decoration-none"><i class="fa-solid fa-eye" style={{ cursor: "pointer", color: "#4a90a4" }}></i></Link></td>
-											<td style={{ cursor: "pointer" }}>
-												<i
-													className="fa-solid fa-pen-to-square"
-													data-bs-toggle="modal"
-													data-bs-target="#editStaffModal"
-													style={{color: "#d9a440"}}
-												/>
-												<i className="fa-solid fa-trash text-danger ms-3" data-bs-toggle="modal"
-													data-bs-target="#deleteModal" />
-											</td>
-										</tr>
-										<tr>
-											<td>S-04</td>
-											<td>
-												<img
-													src="https://i.ibb.co/vnKtHLp/doctor.jpg"
-													alt="Dr. Emily Brown"
-													className="img-fluid me-2"
-													style={{ width: 40, height: 40, borderRadius: "50%" }}
-												/>
-												<span style={{ cursor: "pointer", color: "blue" }}>
-													Dr. Emily Brown
-												</span>
-											</td>
-											<td>emilybrown@gmail.com</td>
-											<td>+44 1234544567</td>
-											<td>Female</td>
-											<td className='text-center'><i class="fa-solid fa-check-double" style={{ cursor: "pointer", color: "#4a90a4" }} data-bs-toggle="modal"
-												data-bs-target="#permissionModal"></i></td>
-											<td className='text-center'><Link to="/admin/staff-attendance" class="text-decoration-none"><i class="fa-solid fa-eye" style={{ cursor: "pointer", color: "#4a90a4" }}></i></Link></td>
-											<td style={{ cursor: "pointer" }}>
-												<i
-													className="fa-solid fa-pen-to-square"
-													data-bs-toggle="modal"
-													data-bs-target="#editStaffModal"
-													style={{color: "#d9a440"}}
-												/>
-												<i className="fa-solid fa-trash text-danger ms-3" data-bs-toggle="modal"
-													data-bs-target="#deleteModal" />
-											</td>
-										</tr>
+										{isStaffLoading ? <>Loading...</> : <>
+											{data?.data?.data?.map((item, index) => (
+												<tr>
+													<td>S-{index + 1}</td>
+													<td>
+														<img
+															src={item?.staff_image}
+															// alt="Dr. John Smith"
+															className="img-fluid me-2"
+															style={{ width: 40, height: 40, borderRadius: "50%" }}
+														/>
+														<span style={{ cursor: "pointer", color: "blue" }}>
+															{item?.name}
+														</span>
+													</td>
+													<td> {item?.email}</td>
+													<td>{item?.phone_number}</td>
+													<td>{item?.gender}</td>
+													<td className='text-center'><i class="fa-solid fa-check-double" style={{ cursor: "pointer", color: "#4a90a4" }} data-bs-toggle="modal"
+														data-bs-target="#permissionModal"></i></td>
+													<td className='text-center'><Link to="/admin/staff-attendance" class="text-decoration-none"><i class="fa-solid fa-eye" style={{ cursor: "pointer", color: "#4a90a4" }}></i></Link></td>
+													<td style={{ cursor: "pointer" }}>
+														<i
+															className="fa-solid fa-pen-to-square"
+															data-bs-toggle="modal"
+															data-bs-target="#editStaffModal"
+															style={{ color: "#d9a440" }}
+														/>
+														<i
+															className="fa-solid fa-trash text-danger ms-3"
+															style={{ cursor: "pointer" }}
+															onClick={() => handleDeleteStaff(item?.id)}
+														/>
+
+													</td>
+												</tr>
+
+											))}
+										</>}
 									</tbody>
 								</table>
 							</div>
@@ -195,7 +156,7 @@ const AdminStaffManagement = () => {
 							</div>
 							<div className="modal-body">
 								<div className="container py-5">
-									<form>
+									<form onSubmit={handleSubmit}>
 										<div className="mb-3 text-center">
 											<label htmlFor="staff-photo">
 												<div
@@ -215,7 +176,8 @@ const AdminStaffManagement = () => {
 												</div>
 											</label>
 
-											<input type="file" id="staff-photo" className='d-none' accept="image/*" hidden />
+											<input type="file" id="staff-photo" className="d-none" accept="image/*" />
+
 											<p className="mt-2">Upload photo</p>
 										</div>
 
@@ -274,7 +236,8 @@ const AdminStaffManagement = () => {
 										</div>
 										<div className="mb-3">
 											<label className="form-label">Upload Document</label>
-											<input className="form-control" type="file" />
+											<input className="form-control" type="file" name="document" />
+
 										</div>
 										<div className="text-end">
 											<button
@@ -290,7 +253,7 @@ const AdminStaffManagement = () => {
 												className="btn text-white"
 												style={{ backgroundColor: "#4a90a4" }}
 											>
-												Add Staff
+												{isCreatingStaff ? "Adding..." : "Add Staff"}
 											</button>
 										</div>
 									</form>
