@@ -43,6 +43,7 @@ import Subjective from "./pages/Admin/surgerydetails.js/Subjective";
 import AdminProfile from "./pages/Admin/AdminProfile";
 import AdminSetting from "./pages/Admin/AdminSetting";
 import NewDoctor from "./pages/Admin/doctormanagement/NewDoctor";
+import Unathorised from "./pages/Unathorised";
 // import { HashRouter as Router, Routes, Route } from "react-router-dom";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   const role = localStorage.getItem("role");
@@ -57,6 +58,7 @@ const App = () => {
     <Router>
       <Routes>
         <Route path="/" element={<Login />} />
+        <Route path="/unauthorized" element={<Unathorised />} />
         <Route
           path="/admin/*"
           element={
@@ -94,10 +96,7 @@ const App = () => {
             path="report-analytics"
             element={<AdminReportingAnalytics />}
           />
-          <Route
-            path="communication"
-            element={<AdminComminucation />}
-          />
+          <Route path="communication" element={<AdminComminucation />} />
           <Route path="staff-management" element={<AdminStaffManagement />} />
           <Route
             path="surgery-management"
@@ -187,7 +186,6 @@ const App = () => {
           <Route index element={<PatientDashboard />} />
           <Route path="appointment" element={<AdminAppointment />} />
           <Route path="appointment" element={<AdminAppointment />} />
-        
         </Route>
       </Routes>
     </Router>
