@@ -4,6 +4,7 @@ import commonReducer from './features/commonSlice'
 import { authApi } from "./services/authApi";
 import { slotApi } from "./services/slotApi";
 import { patientApi } from "./services/patientApi";
+import { stffApi } from "./services/stffApi";
 export const store = configureStore({
   reducer: {
     admin: adminReducer,
@@ -11,9 +12,10 @@ export const store = configureStore({
     [authApi.reducerPath]: authApi.reducer,
     [slotApi.reducerPath]: slotApi.reducer,
     [patientApi.reducerPath]: patientApi.reducer,
+     [stffApi.reducerPath]: stffApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: false,
-    }).concat([authApi.middleware, slotApi.middleware, patientApi.middleware]),
+    }).concat([authApi.middleware, slotApi.middleware, patientApi.middleware, stffApi.middleware]),
 });

@@ -1,8 +1,12 @@
 import React from 'react'
 import "../style/adminDashboard.css"
 import { Link } from "react-router-dom"
+import { useGetAllStaffQuery } from '../../store/services/stffApi';
 
 const AdminDashboard = () => {
+    const { data, error, isLoading } = useGetAllStaffQuery();
+    console.log(data?.data?.data)
+
     return (
         <>
             {/* Main Dashboard Template (cleaned: no functions or dynamic data) */}
@@ -143,19 +147,26 @@ const AdminDashboard = () => {
                             <div className="card-body">
                                 <h5 className="card-title mb-4">Staff Availability</h5>
                                 <div className="dashboard-staff-list">
+
+                                    {isLoading ? <>Loading ....</> : <> {data?.data?.data?.map((item)=>{
+                                        return(
                                     <div className="dashboard-staff-item d-flex justify-content-between align-items-center mb-3 p-2 border-bottom">
                                         <div className="d-flex align-items-center">
-                                            <div
+                                            {/* <div
                                                 className="rounded-circle border border-dark bg-secondary"
                                                 style={{ width: 40, height: 40 }}
-                                            />
+                                            /> */}
+                                            <img src={item.staff_image} className='rounded-circle' style={{ width: 40, height: 40 }} />
                                             <div className="staff-info ms-3">
-                                                <h6 className="mb-0">Staff Name</h6>
-                                                <span className="text-muted small">ST-000</span>
+                                                <h6 className="mb-0">{item.name}</h6>
+                                                <span className="text-muted small">{item?.staff_id}</span>
                                             </div>
                                         </div>
                                         <span className="badge bg-success">Available</span>
                                     </div>
+                                        )
+                                    })}</>}
+                                   
                                 </div>
                             </div>
                         </div>
