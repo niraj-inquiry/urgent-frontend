@@ -1,10 +1,122 @@
-import React from 'react'
-import "../style/inventorymanagement.css"
-import { useGetInventoryDashboardQuery } from "../../store/services/inventoryApi";
+import React, { useEffect, useState } from "react";
+import "../style/inventorymanagement.css";
+import {
+  useCreateInventoryMutation,
+  useDeleteInventoryMutation,
+  useGetAllInventoryQuery,
+  useGetInventoryDashboardQuery,
+  useUpdateInventoryMutation,
+} from "../../store/services/inventoryApi";
+import CommonModal from "../../components/common/modal";
 
 const AdminInventoryManagement = () => {
   const { data: inventory } = useGetInventoryDashboardQuery();
-  console.log({ inventory: inventory?.data });
+  const { data: getInventory, isLoading } = useGetAllInventoryQuery();
+  console.log({ inventory: getInventory?.data });
+  const [updateInventory] = useUpdateInventoryMutation();
+  const [deleteInv] = useDeleteInventoryMutation();
+  const [createInventory] = useCreateInventoryMutation();
+  const [edit, setEdit] = useState(false);
+  const [del, setDel] = useState(false);
+  const [inv, setInv] = useState(false);
+  const [editId, setEditId] = useState(null);
+  const [formData, setFormData] = useState({
+    item_name: "",
+    sku: "",
+    category: "",
+    initial_stock: "",
+    unit_price: "",
+    manufacturer: "",
+    expiry_date: "",
+    description: "",
+    storage_location: "",
+  });
+  const handleEditData = (item) => {
+    setEdit(true);
+    setEditId(item.id);
+    setFormData({
+      item_name: item.item_name,
+      sku: item.sku,
+      category: item.category,
+      initial_stock: item.initial_stock,
+      unit_price: item.unit_price,
+      manufacturer: item.manufacturer,
+      expiry_date: item.expiry_date,
+      description: item.description,
+      storage_location: item.storage_location,
+    });
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await updateInventory({ id: editId, ...formData }).unwrap();
+      // Show success toast/snackbar
+      setEdit(false); // close modal
+    } catch (error) {
+      console.error("Failed to update item:", error);
+      // Show error toast/snackbar
+    }
+  };
+
+  const handleDelete = async () => {
+    try {
+      await deleteInv(editId).unwrap();
+      // Show success toast/snackbar
+      setDel(false); // close modal
+    } catch (error) {
+      console.error("Failed to update item:", error);
+      // Show error toast/snackbar
+    }
+  };
+  const handleChangeInv = (e) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [id]: value,
+    }));
+  };
+  const handleSubmitInv = async (e) => {
+    e.preventDefault();
+    try {
+      await createInventory(formData).unwrap();
+      setFormData({
+        item_name: "",
+        sku: "",
+        category: "Medical Supplies",
+        initial_stock: "",
+        unit_price: "",
+        manufacturer: "",
+        expiry_date: "",
+        description: "",
+        storage_location: "",
+      });
+      setInv(false);
+    } catch (error) {
+      console.error("Failed to create inventory item:", error);
+    }
+  };
+  const handleCancel = () => {
+    setInv(false);
+    setFormData({
+      item_name: "",
+      sku: "",
+      category: "Medical Supplies",
+      initial_stock: "",
+      unit_price: "",
+      manufacturer: "",
+      expiry_date: "",
+      description: "",
+      storage_location: "",
+    });
+  };
 
   return (
     <>
@@ -43,7 +155,9 @@ const AdminInventoryManagement = () => {
               <div className="stats-card border d-flex justify-content-between align-items-center">
                 <div>
                   <div className="stats-title">Expiring Soon</div>
-                  <div className="stats-value">8</div>
+                  <div className="stats-value">
+                    {inventory?.data?.expiringSoon || 0}
+                  </div>
                 </div>
                 <div className="icon-badge badge-red">
                   <i className="bi bi-exclamation-circle-fill text-danger" />
@@ -54,7 +168,9 @@ const AdminInventoryManagement = () => {
               <div className="stats-card border d-flex justify-content-between align-items-center">
                 <div>
                   <div className="stats-title">Total Value</div>
-                  <div className="stats-value">$89,456</div>
+                  <div className="stats-value">
+                    {inventory?.data?.totalValue || "$ 0"}
+                  </div>
                 </div>
                 <div className="icon-badge badge-green">
                   <i className="bi bi-currency-dollar text-success" />
@@ -104,8 +220,7 @@ const AdminInventoryManagement = () => {
                 <button
                   className="btn fw-semibold"
                   style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                  data-bs-toggle="modal"
-                  data-bs-target="#addInventoryModal"
+                  onClick={() => setInv(true)}
                 >
                   <i className="bi bi-plus me-1" /> Add New Item
                 </button>
@@ -155,158 +270,43 @@ const AdminInventoryManagement = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td className="table-cell">Surgical Gloves</td>
-                    <td className="table-cell">SG-001</td>
-                    <td className="table-cell">Medical Supplies</td>
-                    <td className="table-cell">250</td>
-                    <td className="table-cell">$12.50</td>
-                    <td className="table-cell">15-08-2025</td>
-                    <td className="table-cell">
-                      <span className="status-pill bg-success">Optimal</span>
-                    </td>
-                    <td className="table-cell">
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editInventoryModal"
-                      >
-                        <i
-                          className="fa-solid fa-pen-to-square mx-2"
-                          style={{ color: "#d9a440" }}
-                        />
-                      </button>
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteModal"
-                      >
-                        <i className="fa-solid fa-trash text-danger" />
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="table-cell">Antibacterial Wipes</td>
-                    <td className="table-cell">AW-002</td>
-                    <td className="table-cell">General Supplies</td>
-                    <td className="table-cell">45</td>
-                    <td className="table-cell">$8.99</td>
-                    <td className="table-cell">22-12-2024</td>
-                    <td className="table-cell">
-                      <span className="status-pill bg-warning">Low Stock</span>
-                    </td>
-                    <td className="table-cell">
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editInventoryModal"
-                      >
-                        <i
-                          className="fa-solid fa-pen-to-square mx-2"
-                          style={{ color: "#d9a440" }}
-                        />
-                      </button>
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteModal"
-                      >
-                        <i className="fa-solid fa-trash text-danger" />
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="table-cell">Paracetamol 500mg</td>
-                    <td className="table-cell">PM-003</td>
-                    <td className="table-cell">Pharmaceuticals</td>
-                    <td className="table-cell">0</td>
-                    <td className="table-cell">$0.25</td>
-                    <td className="table-cell">10-01-2025</td>
-                    <td className="table-cell">
-                      <span className="status-pill bg-danger">
-                        Out of Stock
-                      </span>
-                    </td>
-                    <td className="table-cell">
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editInventoryModal"
-                      >
-                        <i
-                          className="fa-solid fa-pen-to-square mx-2"
-                          style={{ color: "#d9a440" }}
-                        />
-                      </button>
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteModal"
-                      >
-                        <i className="fa-solid fa-trash text-danger" />
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="table-cell">Blood Pressure Monitor</td>
-                    <td className="table-cell">BPM-004</td>
-                    <td className="table-cell">Equipment</td>
-                    <td className="table-cell">12</td>
-                    <td className="table-cell">$89.99</td>
-                    <td className="table-cell">N/A</td>
-                    <td className="table-cell">
-                      <span className="status-pill bg-success">Optimal</span>
-                    </td>
-                    <td className="table-cell">
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editInventoryModal"
-                      >
-                        <i
-                          className="fa-solid fa-pen-to-square mx-2"
-                          style={{ color: "#d9a440" }}
-                        />
-                      </button>
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteModal"
-                      >
-                        <i className="fa-solid fa-trash text-danger" />
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="table-cell">Face Masks</td>
-                    <td className="table-cell">FM-005</td>
-                    <td className="table-cell">Medical Supplies</td>
-                    <td className="table-cell">180</td>
-                    <td className="table-cell">$0.75</td>
-                    <td className="table-cell">30-06-2025</td>
-                    <td className="table-cell">
-                      <span className="status-pill bg-success">Optimal</span>
-                    </td>
-                    <td className="table-cell">
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editInventoryModal"
-                      >
-                        <i
-                          className="fa-solid fa-pen-to-square mx-2"
-                          style={{ color: "#d9a440" }}
-                        />
-                      </button>
-                      <button
-                        className="pet-mgmt-action-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteModal"
-                      >
-                        <i className="fa-solid fa-trash text-danger" />
-                      </button>
-                    </td>
-                  </tr>
+                  {isLoading
+                    ? "Loading..."
+                    : getInventory?.data?.map((item, index) => (
+                        <tr key={index}>
+                          <td className="table-cell">{item?.item_name}</td>
+                          <td className="table-cell">{item?.sku}</td>
+                          <td className="table-cell">{item?.category}</td>
+                          <td className="table-cell">{item?.initial_stock}</td>
+                          <td className="table-cell">$ {item?.unit_price}</td>
+                          <td className="table-cell">{item?.expiry_date}</td>
+                          <td className="table-cell">
+                            <span className="status-pill bg-success">
+                              {item?.stock_status}
+                            </span>
+                          </td>
+                          <td className="table-cell">
+                            <button
+                              className="pet-mgmt-action-btn"
+                              onClick={() => handleEditData(item)}
+                            >
+                              <i
+                                className="fa-solid fa-pen-to-square mx-2"
+                                style={{ color: "#d9a440" }}
+                              />
+                            </button>
+                            <button
+                              className="pet-mgmt-action-btn"
+                              onClick={() => {
+                                setDel(true);
+                                setEditId(item?.id);
+                              }}
+                            >
+                              <i className="fa-solid fa-trash text-danger" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
                 </tbody>
               </table>
             </div>
@@ -364,377 +364,331 @@ const AdminInventoryManagement = () => {
       </div>
 
       {/* Add New Inventory Modal */}
-      <div
-        className="modal fade"
-        id="addInventoryModal"
-        tabIndex={-1}
-        aria-labelledby="addInventoryModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-lg modal-dialog-centered">
-          <div className="modal-content mt-5">
-            <div className="modal-header">
-              <h5 className="modal-title" id="addInventoryModalLabel">
-                Add New Item
-              </h5>
-              <button
-                type="button"
-                className="btn-close"
-                data-bs-dismiss="modal"
-                aria-label="Close"
+
+      <CommonModal open={inv} setOpen={setInv} width={600}>
+        <h5 className="modal-title" id="addInventoryModalLabel">
+          Add New Item
+        </h5>
+        <form id="addInventoryForm" onSubmit={handleSubmitInv}>
+          <div className="mb-4">
+            <label htmlFor="item_name" className="form-label fw-medium">
+              Item Name
+            </label>
+            <input
+              type="text"
+              className="form-control"
+              id="item_name"
+              placeholder="Enter item name"
+              value={formData.item_name}
+              onChange={handleChangeInv}
+              required
+            />
+          </div>
+          <div className="row mb-4">
+            <div className="col-md-6 mb-3 mb-md-0">
+              <label htmlFor="sku" className="form-label fw-medium">
+                SKU
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                id="sku"
+                placeholder="Enter SKU"
+                value={formData.sku}
+                onChange={handleChangeInv}
+                required
               />
             </div>
-            <div className="modal-body">
-              <div className="py-4">
-                <form id="addInventoryForm">
-                  <div className="mb-4">
-                    <label htmlFor="itemName" className="form-label fw-medium">
-                      Item Name
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="itemName"
-                      placeholder="Enter item name"
-                      required=""
-                    />
-                  </div>
-                  <div className="row mb-4">
-                    <div className="col-md-6 mb-3 mb-md-0">
-                      <label htmlFor="sku" className="form-label fw-medium">
-                        SKU
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        id="sku"
-                        placeholder="Enter SKU"
-                        required=""
-                      />
-                    </div>
-                    <div className="col-md-6">
-                      <label
-                        htmlFor="category"
-                        className="form-label fw-medium"
-                      >
-                        Category
-                      </label>
-                      <select className="form-select" id="category">
-                        <option>Medical Supplies</option>
-                        <option>General Supplies</option>
-                        <option>Pharmaceuticals</option>
-                        <option>Equipment</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div className="row mb-4">
-                    <div className="col-md-6 mb-3 mb-md-0">
-                      <label
-                        htmlFor="initialStock"
-                        className="form-label fw-medium"
-                      >
-                        Initial Stock
-                      </label>
-                      <input
-                        type="number"
-                        className="form-control"
-                        id="initialStock"
-                        placeholder="Enter quantity"
-                        required=""
-                      />
-                    </div>
-                    <div className="col-md-6">
-                      <label
-                        htmlFor="unitPrice"
-                        className="form-label fw-medium"
-                      >
-                        Unit Price
-                      </label>
-                      <input
-                        type="number"
-                        step="0.01"
-                        className="form-control"
-                        id="unitPrice"
-                        placeholder="Enter unit price"
-                        required=""
-                      />
-                    </div>
-                  </div>
-                  <div className="row mb-4">
-                    <div className="col-md-6 mb-3 mb-md-0">
-                      <label
-                        htmlFor="manufacturer"
-                        className="form-label fw-medium"
-                      >
-                        Manufacturer
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        id="manufacturer"
-                        placeholder="Enter manufacturer"
-                      />
-                    </div>
-                    <div className="col-md-6">
-                      <label
-                        htmlFor="expiryDate"
-                        className="form-label fw-medium"
-                      >
-                        Expiry Date
-                      </label>
-                      <input
-                        type="date"
-                        className="form-control"
-                        id="expiryDate"
-                      />
-                    </div>
-                  </div>
-                  <div className="mb-4">
-                    <label
-                      htmlFor="description"
-                      className="form-label fw-medium"
-                    >
-                      Description
-                    </label>
-                    <textarea
-                      className="form-control"
-                      id="description"
-                      rows={4}
-                      placeholder="Enter item description"
-                      defaultValue={""}
-                    />
-                  </div>
-                  <div className="mb-4">
-                    <label
-                      htmlFor="storageLocation"
-                      className="form-label fw-medium"
-                    >
-                      Storage Location
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="storageLocation"
-                      placeholder="Enter storage location"
-                    />
-                  </div>
-                  <div className="d-flex justify-content-end gap-2 mt-4">
-                    <button
-                      type="button"
-                      className="btn border"
-                      data-bs-dismiss="modal"
-                      style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn fw-semibold"
-                      style={{ backgroundColor: "#4a90a4", color: "white" }}
-                    >
-                      Save Item
-                    </button>
-                  </div>
-                </form>
-              </div>
+            <div className="col-md-6">
+              <label htmlFor="category" className="form-label fw-medium">
+                Category
+              </label>
+              <select
+                className="form-select"
+                id="category"
+                value={formData.category}
+                onChange={handleChangeInv}
+              >
+                <option>Medical Supplies</option>
+                <option>General Supplies</option>
+                <option>Pharmaceuticals</option>
+                <option>Equipment</option>
+                <option>Other</option>
+              </select>
             </div>
           </div>
-        </div>
-      </div>
+          <div className="row mb-4">
+            <div className="col-md-6 mb-3 mb-md-0">
+              <label htmlFor="initial_stock" className="form-label fw-medium">
+                Initial Stock
+              </label>
+              <input
+                type="number"
+                className="form-control"
+                id="initial_stock"
+                placeholder="Enter quantity"
+                value={formData.initial_stock}
+                onChange={handleChangeInv}
+                required
+              />
+            </div>
+            <div className="col-md-6">
+              <label htmlFor="unit_price" className="form-label fw-medium">
+                Unit Price
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                className="form-control"
+                id="unit_price"
+                placeholder="Enter unit price"
+                value={formData.unit_price}
+                onChange={handleChangeInv}
+                required
+              />
+            </div>
+          </div>
+          <div className="row mb-4">
+            <div className="col-md-6 mb-3 mb-md-0">
+              <label htmlFor="manufacturer" className="form-label fw-medium">
+                Manufacturer
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                id="manufacturer"
+                placeholder="Enter manufacturer"
+                value={formData.manufacturer}
+                onChange={handleChangeInv}
+              />
+            </div>
+            <div className="col-md-6">
+              <label htmlFor="expiry_date" className="form-label fw-medium">
+                Expiry Date
+              </label>
+              <input
+                type="date"
+                className="form-control"
+                id="expiry_date"
+                value={formData.expiry_date}
+                onChange={handleChangeInv}
+              />
+            </div>
+          </div>
+          <div className="mb-4">
+            <label htmlFor="description" className="form-label fw-medium">
+              Description
+            </label>
+            <textarea
+              className="form-control"
+              id="description"
+              rows={4}
+              placeholder="Enter item description"
+              value={formData.description}
+              onChange={handleChangeInv}
+            />
+          </div>
+          <div className="mb-4">
+            <label htmlFor="storage_location" className="form-label fw-medium">
+              Storage Location
+            </label>
+            <input
+              type="text"
+              className="form-control"
+              id="storage_location"
+              placeholder="Enter storage location"
+              value={formData.storage_location}
+              onChange={handleChangeInv}
+            />
+          </div>
+          <div className="d-flex justify-content-end gap-2 mt-4">
+            <button
+              type="button"
+              className="btn border"
+              onClick={handleCancel}
+              style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="btn fw-semibold"
+              style={{ backgroundColor: "#4a90a4", color: "white" }}
+            >
+              Save Item
+            </button>
+          </div>
+        </form>
+      </CommonModal>
 
       {/* Edit Inventory Modal */}
-      <div
-        className="modal fade"
-        id="editInventoryModal"
-        tabIndex={-1}
-        aria-labelledby="editInventoryModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-lg modal-dialog-centered">
-          <div className="modal-content mt-5">
-            <div className="modal-header">
-              <h5 className="modal-title" id="editInventoryModalLabel">
-                Edit Item
-              </h5>
-              <button
-                type="button"
-                className="btn-close"
-                data-bs-dismiss="modal"
-                aria-label="Close"
+      <CommonModal open={edit} setOpen={setEdit} width={600}>
+        <h5 className="modal-title" id="editInventoryModalLabel">
+          Edit Item
+        </h5>
+        <form onSubmit={handleSubmit}>
+          <div className="mb-4">
+            <label className="form-label fw-medium">Item Name</label>
+            <input
+              type="text"
+              className="form-control"
+              name="item_name"
+              value={formData.item_name}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="row mb-4">
+            <div className="col-md-6 mb-3 mb-md-0">
+              <label className="form-label fw-medium">SKU</label>
+              <input
+                type="text"
+                className="form-control"
+                name="sku"
+                value={formData.sku}
+                onChange={handleChange}
+                required
               />
             </div>
-            <div className="modal-body">
-              <div className="py-4">
-                <form id="editInventoryForm">
-                  <div className="mb-4">
-                    <label className="form-label fw-medium">Item Name</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      name="item_name"
-                      defaultValue="Surgical Gloves"
-                      required=""
-                    />
-                  </div>
-                  <div className="row mb-4">
-                    <div className="col-md-6 mb-3 mb-md-0">
-                      <label className="form-label fw-medium">SKU</label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        name="sku"
-                        defaultValue="SG-001"
-                        required=""
-                      />
-                    </div>
-                    <div className="col-md-6">
-                      <label className="form-label fw-medium">Category</label>
-                      <select className="form-select" name="category">
-                        <option selected="">Medical Supplies</option>
-                        <option>General Supplies</option>
-                        <option>Pharmaceuticals</option>
-                        <option>Equipment</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div className="row mb-4">
-                    <div className="col-md-6 mb-3 mb-md-0">
-                      <label className="form-label fw-medium">
-                        Current Stock
-                      </label>
-                      <input
-                        type="number"
-                        className="form-control"
-                        name="initial_stock"
-                        defaultValue={250}
-                        required=""
-                      />
-                    </div>
-                    <div className="col-md-6">
-                      <label className="form-label fw-medium">Unit Price</label>
-                      <input
-                        type="number"
-                        step="0.01"
-                        className="form-control"
-                        name="unit_price"
-                        defaultValue="12.50"
-                        required=""
-                      />
-                    </div>
-                  </div>
-                  <div className="row mb-4">
-                    <div className="col-md-6 mb-3 mb-md-0">
-                      <label className="form-label fw-medium">
-                        Manufacturer
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        name="manufacturer"
-                        defaultValue="MedSupply Co."
-                      />
-                    </div>
-                    <div className="col-md-6">
-                      <label className="form-label fw-medium">
-                        Expiry Date
-                      </label>
-                      <input
-                        type="date"
-                        className="form-control"
-                        name="expiry_date"
-                        defaultValue="2025-08-15"
-                      />
-                    </div>
-                  </div>
-                  <div className="mb-4">
-                    <label className="form-label fw-medium">Description</label>
-                    <textarea
-                      className="form-control"
-                      name="description"
-                      rows={4}
-                      defaultValue={
-                        "Disposable surgical gloves for medical procedures"
-                      }
-                    />
-                  </div>
-                  <div className="mb-4">
-                    <label className="form-label fw-medium">
-                      Storage Location
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      name="storage_location"
-                      defaultValue="Room A-12"
-                    />
-                  </div>
-                  <div className="d-flex justify-content-end gap-2 mt-4">
-                    <button
-                      type="button"
-                      className="btn border"
-                      data-bs-dismiss="modal"
-                      style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn fw-semibold"
-                      style={{ backgroundColor: "#4a90a4", color: "white" }}
-                    >
-                      Update Item
-                    </button>
-                  </div>
-                </form>
-              </div>
+            <div className="col-md-6">
+              <label className="form-label fw-medium">Category</label>
+              <select
+                className="form-select"
+                name="category"
+                value={formData.category}
+                onChange={handleChange}
+              >
+                <option>Medical Supplies</option>
+                <option>General Supplies</option>
+                <option>Pharmaceuticals</option>
+                <option>Equipment</option>
+                <option>Other</option>
+              </select>
             </div>
           </div>
+
+          <div className="row mb-4">
+            <div className="col-md-6 mb-3 mb-md-0">
+              <label className="form-label fw-medium">Current Stock</label>
+              <input
+                type="number"
+                className="form-control"
+                name="initial_stock"
+                value={formData.initial_stock}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <div className="col-md-6">
+              <label className="form-label fw-medium">Unit Price</label>
+              <input
+                type="number"
+                step="0.01"
+                className="form-control"
+                name="unit_price"
+                value={formData.unit_price}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          </div>
+
+          <div className="row mb-4">
+            <div className="col-md-6 mb-3 mb-md-0">
+              <label className="form-label fw-medium">Manufacturer</label>
+              <input
+                type="text"
+                className="form-control"
+                name="manufacturer"
+                value={formData.manufacturer}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="col-md-6">
+              <label className="form-label fw-medium">Expiry Date</label>
+              <input
+                type="date"
+                className="form-control"
+                name="expiry_date"
+                value={formData.expiry_date}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          <div className="mb-4">
+            <label className="form-label fw-medium">Description</label>
+            <textarea
+              className="form-control"
+              name="description"
+              rows={4}
+              value={formData.description}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="mb-4">
+            <label className="form-label fw-medium">Storage Location</label>
+            <input
+              type="text"
+              className="form-control"
+              name="storage_location"
+              value={formData.storage_location}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="d-flex justify-content-end gap-2 mt-4">
+            <button
+              type="button"
+              className="btn border"
+              data-bs-dismiss="modal"
+              style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
+              onClick={() => setEdit(false)}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="btn fw-semibold"
+              style={{ backgroundColor: "#4a90a4", color: "white" }}
+            >
+              Update Item
+            </button>
+          </div>
+        </form>
+      </CommonModal>
+
+      <CommonModal open={del} setOpen={setDel} width={400}>
+        <h1 className="modal-title fs-5 text-dark" id="deleteModalLabel">
+          Delete Item
+        </h1>
+        <div className="modal-body text-dark">
+          Are you sure you want to delete this item?
         </div>
-      </div>
+        <div className="modal-footer">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            data-bs-dismiss="modal"
+            onClick={() => setDel(false)}
+          >
+            No
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleDelete}
+          >
+            Yes
+          </button>
+        </div>
+      </CommonModal>
 
       {/* Delete Modal */}
-      <div
-        className="modal fade"
-        id="deleteModal"
-        tabIndex={-1}
-        aria-labelledby="deleteModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-lg modal-dialog-centered">
-          <div className="modal-content mt-5">
-            <div className="modal-header">
-              <h1 className="modal-title fs-5 text-dark" id="deleteModalLabel">
-                Delete Item
-              </h1>
-              <button
-                type="button"
-                className="btn-close"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-              />
-            </div>
-            <div className="modal-body text-dark">
-              Are you sure you want to delete this item?
-            </div>
-            <div className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                data-bs-dismiss="modal"
-              >
-                No
-              </button>
-              <button type="button" className="btn btn-primary">
-                Yes
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
     </>
   );
 };
 
-export default AdminInventoryManagement
+export default AdminInventoryManagement;
