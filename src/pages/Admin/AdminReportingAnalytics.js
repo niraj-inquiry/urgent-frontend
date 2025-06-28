@@ -1,14 +1,15 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const AdminReportingAnalytics = () => {
 	return (
 		<div className="dashboard-container p-2 p-md-4 min-vh-100 mt-5">
 			{/* Header */}
 			<div className="dashboard-header row mb-3">
-				<div className="col-md-8 dashboard-title fs-4 fw-semibold text-dark">
+				<h4 className="col-md-8 dashboard-title fs-4 fw-semibold text-dark">
 					Reporting Analytics
-				</div>
-				<div className="dropdown col-md-4 d-flex justify-content-end">
+				</h4>
+				{/* <div className="dropdown col-md-4 d-flex justify-content-end">
 					<div className="d-flex">
 						<button
 							className="btn btn-outline-dark dropdown-toggle filter-dropdown me-3"
@@ -40,13 +41,13 @@ const AdminReportingAnalytics = () => {
 							Export Report
 						</button>
 					</div>
-				</div>
+				</div> */}
 			</div>
 			{/* Stats Cards */}
 			<div className="row g-3">
 				{/* Total Patients Card */}
 				<div className="col-sm-6 col-md-6 col-lg-3">
-					<div className="stat-card bg-white rounded p-3 shadow-sm h-100">
+					<div className="stat-card border  bg-white rounded p-3 shadow-sm h-100">
 						<div className="stat-title text-secondary fs-6 mb-2">
 							Total Patients
 						</div>
@@ -61,7 +62,7 @@ const AdminReportingAnalytics = () => {
 				</div>
 				{/* Hospital Capacity Card */}
 				<div className="col-sm-6 col-md-6 col-lg-3">
-					<div className="stat-card bg-white rounded p-3 shadow-sm h-100">
+					<div className="stat-card border  bg-white rounded p-3 shadow-sm h-100">
 						<div className="stat-title text-secondary fs-6 mb-2">
 							Hospital Capacity
 						</div>
@@ -76,7 +77,7 @@ const AdminReportingAnalytics = () => {
 				</div>
 				{/* Treatment Success Rate Card */}
 				<div className="col-sm-6 col-md-6 col-lg-3">
-					<div className="stat-card bg-white rounded p-3 shadow-sm h-100">
+					<div className="stat-card border  bg-white rounded p-3 shadow-sm h-100">
 						<div className="stat-title text-secondary fs-6 mb-2">
 							Treatment Success Rate
 						</div>
@@ -91,7 +92,7 @@ const AdminReportingAnalytics = () => {
 				</div>
 				{/* Revenue Card */}
 				<div className="col-sm-6 col-md-6 col-lg-3">
-					<div className="stat-card bg-white rounded p-3 shadow-sm h-100">
+					<div className="stat-card border  bg-white rounded p-3 shadow-sm h-100">
 						<div className="stat-title text-secondary fs-6 mb-2">Revenue</div>
 						<div className="d-flex align-items-center">
 							<span className="stat-icon me-2">💲</span>
@@ -134,38 +135,62 @@ const AdminReportingAnalytics = () => {
 					<div className="records-title fs-5 fw-semibold text-dark">
 						Recent Patient Records
 					</div>
-					<a href="#" className="view-all text-secondary text-decoration-none">
+					<Link
+						to="/admin/patient-management"
+						className="view-all text-white px-3 py-1 rounded text-decoration-none"
+						style={{backgroundColor: "#b8b9b9"}}
+					>
 						View all
-					</a>
+					</Link>
 				</div>
 				<div className="table-responsive">
 					<table className="table">
 						<thead>
 							<tr>
-								<th className="text-secondary fw-medium fs-6">Patient Details</th>
-								<th className="text-secondary fw-medium fs-6">Treatment Type</th>
-								<th className="text-secondary fw-medium fs-6">Veterinarian</th>
-								<th className="text-secondary fw-medium fs-6">Status</th>
+								<th className="text-secondary fw-medium fs-6">Patient Name</th>
+								<th className="text-secondary fw-medium fs-6">Pet Gender</th>
+								<th className="text-secondary fw-medium fs-6">Pet Age</th>
+								<th className="text-secondary fw-medium fs-6">Pet Breed</th>
+								<th className="text-secondary fw-medium fs-6">Pet Species</th>
+								<th className="text-secondary fw-medium fs-6">
+									Reproduction Status
+								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td>Max (Dog - Age 5)</td>
-								<td>Vaccination</td>
-								<td>Dr. Lisa Peterson</td>
+								<td>Buddy</td>
+								<td>Male</td>
+								<td>4 years old</td>
+								<td>Labrador</td>
+								<td>Dog</td>
 								<td>
-									<span className="px-2 py-1 bg-success bg-opacity-10 text-success rounded fs-6 fw-medium">
-										Active
+									<span className="px-2 py-1 bg-opacity-10 text-success rounded fs-6 fw-medium" style={{backgroundColor: "#e8f3ee"}}>
+										Neutered
 									</span>
 								</td>
 							</tr>
 							<tr>
-								<td>Luna (Cat - Age 3)</td>
-								<td>Grooming</td>
-								<td>Dr. James Wilson</td>
+								<td>Luna</td>
+								<td>Female</td>
+								<td>2 years old</td>
+								<td>Persian</td>
+								<td>Cat</td>
 								<td>
-									<span className="px-2 py-1 bg-warning bg-opacity-10 text-warning rounded fs-6 fw-medium">
-										Pending
+									<span className="px-2 py-1 bg-opacity-10 text-success rounded fs-6 fw-medium" style={{backgroundColor: "#e8f3ee"}}>
+										Spayed
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td>Max</td>
+								<td>Male</td>
+								<td>3 years old</td>
+								<td>Beagle</td>
+								<td>Dog</td>
+								<td>
+									<span className="px-2 py-1 bg-opacity-10 text-success rounded fs-6 fw-medium" style={{backgroundColor: "#e8f3ee"}}>
+										Intact
 									</span>
 								</td>
 							</tr>
@@ -174,7 +199,6 @@ const AdminReportingAnalytics = () => {
 				</div>
 			</div>
 		</div>
-
 	)
 }
 

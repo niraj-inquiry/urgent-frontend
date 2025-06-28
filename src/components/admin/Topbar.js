@@ -15,6 +15,7 @@ import NotificationsIcon from "@mui/icons-material/Notifications";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useDispatch, useSelector } from "react-redux";
 import { setMenu } from "../../store/features/commonSlice";
+import { Link } from "react-router-dom";
 
 const Topbar = () => {
 	const common = useSelector(state => state.common)
@@ -91,8 +92,8 @@ const Topbar = () => {
               },
             }}
           >
-            <MenuItem>Profile</MenuItem>
-            <MenuItem>Setting</MenuItem>
+            <Link to="/admin/admin-profile" className="text-decoration-none text-dark"><MenuItem>Profile</MenuItem></Link>
+            <Link to="/admin/admin-setting" className="text-decoration-none text-dark"><MenuItem>Setting</MenuItem></Link>
             <MenuItem sx={{ color: "red" }}>Logout</MenuItem>
           </Menu>
         </Box>

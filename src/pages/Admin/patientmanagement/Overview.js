@@ -4,9 +4,17 @@ import Medication from "./Medication";
 import OcularExamFinding from "./OcularExamFinding";
 import AdditionalDiagnosis from "./AdditionalDiagnosis";
 import Refferals from "./Refferals";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
 
 const Overview = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+  const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+    skip: !patientId,
+  });
+  console.log({ data: getPatient?.data?.data });
+
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -60,15 +68,6 @@ const Overview = () => {
                 <a
                   className="nav-link text-secondary"
                   data-bs-toggle="pill"
-                  href="#medications"
-                >
-                  Medications
-                </a>
-              </li>
-              <li className="nav-item">
-                <a
-                  className="nav-link text-secondary"
-                  data-bs-toggle="pill"
                   href="#ocularexamfinding"
                 >
                   Ocular Exam Findings
@@ -83,6 +82,34 @@ const Overview = () => {
                   Additional Diagnostics
                 </a>
               </li>
+              <li className="nav-item">
+                <a
+                  className="nav-link text-secondary"
+                  data-bs-toggle="pill"
+                  href="#medications"
+                >
+                  Diagnosis
+                </a>
+              </li>
+              <li className="nav-item">
+                <a
+                  className="nav-link text-secondary"
+                  data-bs-toggle="pill"
+                  href="#medications"
+                >
+                  Doctor’s Notes
+                </a>
+              </li>
+              <li className="nav-item">
+                <a
+                  className="nav-link text-secondary"
+                  data-bs-toggle="pill"
+                  href="#medications"
+                >
+                  Medications
+                </a>
+              </li>
+
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary"

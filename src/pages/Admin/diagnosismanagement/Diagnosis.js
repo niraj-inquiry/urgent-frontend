@@ -5,23 +5,27 @@ import DoctorNotes from "./DoctorNotes";
 import PetInformation from "./PetInformation";
 import RecheckRecommendation from "./RecheckRecommendation";
 import "./diagnosistabs.css"
+import { Link, useSearchParams } from "react-router-dom";
 
 const Diagnosis = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+
   return (
     <>
       <div style={{ marginTop: "70px" }}>
         {/* Navigation */}
         <div className="d-flex justify-content-between">
           <h4>Diagnosis Management</h4>
-          <a href="/admin/diagonosis-management">
+          <Link to="/admin/diagonosis-management">
             <button
               className="btn text-white"
-              style={{ height: "fit-content",backgroundColor: "#b8b9b9" }}
+              style={{ height: "fit-content", backgroundColor: "#b8b9b9" }}
             >
               <i className="fa-solid fa-arrow-left me-2" />
               Back
             </button>
-          </a>
+          </Link>
         </div>
         <div className="row my-4">
           <div className="col-md-8 d-flex align-items-center">
@@ -37,10 +41,16 @@ const Diagnosis = () => {
           </div>
           <div className="col-md-4 d-flex align-items-end justify-content-end">
             <a href="/admin/comminucation">
-              <button type="button" className="btn btn-outline-dark">
-                <i className="fa-solid fa-phone-flip me-1" />
-                <span className="fw-semibold">Contact</span>
-              </button>
+              <Link to="/admin/communication">
+                <button
+                  type="button"
+                  className="btn text-white"
+                  style={{ backgroundColor: "#4a90a4" }}
+                >
+                  <i className="fa-solid fa-phone-flip me-1" />
+                  <span className="fw-semibold">Contact</span>
+                </button>
+              </Link>
             </a>
           </div>
         </div>

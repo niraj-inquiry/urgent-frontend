@@ -1,12 +1,20 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { useGetAllPatientsQuery } from "../../store/services/patientApi";
+import api from "../../api/api";
+import imgpath from "../../api/imagepath";
+import { Box, CircularProgress } from "@mui/material";
 
 const AdminDiagnosisManagement = () => {
+  const { data: getPatientList, isLoading } = useGetAllPatientsQuery();
+  console.log({ data: getPatientList?.data?.data });
+
   return (
     <div className="diagnosis-management" style={{ marginTop: "70px" }}>
       <h4>Diagnosis Management</h4>
       <div className="row mt-4">
         <div className="col-md-12 col-sm-12 mb-4">
-          <div className="card p-3">
+          <div className="card p-3 border">
             <div
               className="d-flex justify-content-between mb-4"
               style={{ alignItems: "baseline" }}
@@ -18,7 +26,7 @@ const AdminDiagnosisManagement = () => {
                 placeholder="Search pet, owner, phone..."
               />
             </div>
-            <div className="card p-3">
+            <div className="card p-3 border">
               <div className="table-responsive">
                 <table className="table">
                   <thead>
@@ -32,75 +40,55 @@ const AdminDiagnosisManagement = () => {
                   </thead>
                   <tbody>
                     {/* Static Row 1 */}
-                    <tr>
-                      <td>
-                        <img
-                          src="https://i.ibb.co/yFYxCzRM/download.jpg"
-                          alt="pet"
-                          className="img-fluid me-2"
-                          style={{ width: 40, height: 40, borderRadius: "50%" }}
-                        />
-                        <span>Max</span>
-                      </td>
-                      <td>John Smith</td>
-                      <td>9876543210</td>
-                      <td>Male</td>
-                      <td style={{ cursor: "pointer" }}>
-                        <a href="/admin/diagnosis-details">
-                          <i
-                            className="fa-solid fa-eye"
-                            style={{ color: "#4a90a4" }}
-                          />
-                        </a>
-                      </td>
-                    </tr>
-                    {/* Static Row 2 */}
-                    <tr>
-                      <td>
-                        <img
-                          src="https://i.ibb.co/yFYxCzRM/download.jpg"
-                          alt="pet"
-                          className="img-fluid me-2"
-                          style={{ width: 40, height: 40, borderRadius: "50%" }}
-                        />
-                        <span>Bella</span>
-                      </td>
-                      <td>Emily Davis</td>
-                      <td>8765432109</td>
-                      <td>Female</td>
-                      <td style={{ cursor: "pointer" }}>
-                        <a href="/admin/diagnosis-details">
-                          <i
-                            className="fa-solid fa-eye"
-                            style={{ color: "#4a90a4" }}
-                          />
-                        </a>
-                      </td>
-                    </tr>
-                    {/* Static Row 3 */}
-                    <tr>
-                      <td>
-                        <img
-                          src="https://i.ibb.co/yFYxCzRM/download.jpg"
-                          alt="pet"
-                          className="img-fluid me-2"
-                          style={{ width: 40, height: 40, borderRadius: "50%" }}
-                        />
-                        <span>Charlie</span>
-                      </td>
-                      <td>Michael Johnson</td>
-                      <td>7654321098</td>
-                      <td>Male</td>
-                      <td style={{ cursor: "pointer" }}>
-                        <a href="/admin/diagnosis-details">
-                          <i
-                            className="fa-solid fa-eye"
-                            style={{ color: "#4a90a4" }}
-                          />
-                        </a>
-                      </td>
-                    </tr>
-                    {/* Add more static rows if needed */}
+                    {isLoading ? (
+                      <Box sx={{ display: "flex" }}>
+                        <CircularProgress />
+                      </Box>
+                    ) : (
+                      getPatientList?.data?.data?.map((item, index) => (
+                        <tr key={index}>
+                          <td>
+                            {item?.pet_image ? (
+                              <img
+                                src={`${imgpath}${item?.pet_image}`}
+                                alt="pet"
+                                className="img-fluid me-2"
+                                style={{
+                                  width: 40,
+                                  height: 40,
+                                  borderRadius: "50%",
+                                }}
+                              />
+                            ) : (
+                              <img
+                                src="https://i.ibb.co/yFYxCzRM/download.jpg"
+                                alt="pet"
+                                className="img-fluid me-2"
+                                style={{
+                                  width: 40,
+                                  height: 40,
+                                  borderRadius: "50%",
+                                }}
+                              />
+                            )}
+                            <span>{item?.pet_name}</span>
+                          </td>
+                          <td>{item?.name}</td>
+                          <td>{item?.phone_number}</td>
+                          <td>{item?.pet_gender}</td>
+                          <td style={{ cursor: "pointer" }}>
+                            <Link
+                              to={`/admin/diagnosis-details?patientId=${item?.id}`}
+                            >
+                              <i
+                                className="fa-solid fa-eye"
+                                style={{ color: "#4a90a4" }}
+                              />
+                            </Link>
+                          </td>
+                        </tr>
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>

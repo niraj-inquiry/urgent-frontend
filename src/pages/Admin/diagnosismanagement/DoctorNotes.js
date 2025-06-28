@@ -138,7 +138,8 @@ const DoctorNotes = () => {
                   <div className="col-md-3">
                     <button
                       type="button"
-                      className="btn btn-outline-dark w-100"
+                      className="btn w-100"
+                      style={{backgroundColor: "#4a90a4", color: "white"}}
                     >
                       + Add Medication
                     </button>
@@ -202,10 +203,10 @@ const DoctorNotes = () => {
                 </div>
                 {/* Buttons */}
                 <div className="d-flex gap-2">
-                  <button className="btn btn-outline-dark">
+                  <button className="btn" style={{backgroundColor: "#b8b9b9", color: "white"}}>
                     <i className="fa-solid fa-print me-1" /> Print
                   </button>
-                  <button className="btn btn-outline-dark">
+                  <button className="btn" style={{backgroundColor: "#b8b9b9", color: "white"}}>
                     <i className="fa-solid fa-share-nodes me-1" /> Share
                   </button>
                   <button
