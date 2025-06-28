@@ -1,15 +1,77 @@
-import React from "react";
+import React, { useState } from "react";
 import HistoricDiagnosis from "./HistoricDiagnosis";
 import Medications from "./Medications";
 import DoctorNotes from "./DoctorNotes";
 import PetInformation from "./PetInformation";
 import RecheckRecommendation from "./RecheckRecommendation";
-import "./diagnosistabs.css"
+import "./diagnosistabs.css";
 import { Link, useSearchParams } from "react-router-dom";
+import { useCreateDiagnosisMutation, useGetAllDiagnosisQuery } from "../../../store/services/dignosisApi";
 
 const Diagnosis = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
+  
+  // Fetch diagnoses data using RTK Query
+  const { 
+    data: diagnoses, 
+    isLoading, 
+    isError, 
+    refetch 
+  } = useGetAllDiagnosisQuery();
+  
+  const [createDiagnosis] = useCreateDiagnosisMutation();
+  
+  // Form state
+  const [bodyPart, setBodyPart] = useState("");
+  const [diagnosisName, setDiagnosisName] = useState("");
+  const [diagnosisNames, setDiagnosisNames] = useState([]);
+  const [notes, setNotes] = useState("");
+  
+  // Add diagnosis name to the list
+  const addDiagnosisName = (e) => {
+    e.preventDefault();
+    if (diagnosisName.trim() !== "") {
+      setDiagnosisNames([...diagnosisNames, diagnosisName.trim()]);
+      setDiagnosisName("");
+    }
+  };
+  
+  // Remove diagnosis name
+  const removeDiagnosisName = (index) => {
+    const newNames = [...diagnosisNames];
+    newNames.splice(index, 1);
+    setDiagnosisNames(newNames);
+  };
+  
+  // Submit diagnosis form
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!bodyPart || diagnosisNames.length === 0) {
+      alert("Body part and at least one diagnosis name are required");
+      return;
+    }
+    
+    try {
+      await createDiagnosis({
+        diagnosis_body_part: bodyPart,
+        diagnosis_name: diagnosisNames,
+        notes: notes
+      }).unwrap();
+      
+      // Reset form
+      setBodyPart("");
+      setDiagnosisName("");
+      setDiagnosisNames([]);
+      setNotes("");
+      
+      // Refetch diagnoses
+      refetch();
+    } catch (err) {
+      console.error("Failed to create diagnosis:", err);
+      alert("Failed to create diagnosis. Please try again.");
+    }
+  };
 
   return (
     <>
@@ -40,18 +102,16 @@ const Diagnosis = () => {
             </div>
           </div>
           <div className="col-md-4 d-flex align-items-end justify-content-end">
-            <a href="/admin/comminucation">
-              <Link to="/admin/communication">
-                <button
-                  type="button"
-                  className="btn text-white"
-                  style={{ backgroundColor: "#4a90a4" }}
-                >
-                  <i className="fa-solid fa-phone-flip me-1" />
-                  <span className="fw-semibold">Contact</span>
-                </button>
-              </Link>
-            </a>
+            <Link to="/admin/communication">
+              <button
+                type="button"
+                className="btn text-white"
+                style={{ backgroundColor: "#4a90a4" }}
+              >
+                <i className="fa-solid fa-phone-flip me-1" />
+                <span className="fw-semibold">Contact</span>
+              </button>
+            </Link>
           </div>
         </div>
         <div className="pet-details-nav mb-4">
@@ -120,7 +180,7 @@ const Diagnosis = () => {
             </ul>
           </div>
         </div>
-        <div class="tab-content">
+        <div className="tab-content">
           {/* Diagnosis Tab Content */}
           <div className="tab-pane fade show active" id="diagnosis">
             <div className="container py-4">
@@ -129,40 +189,51 @@ const Diagnosis = () => {
                   {/* Add Diagnosis Form */}
                   <div className="card p-4 mb-4">
                     <h5 className="section-title">Add Diagnosis</h5>
-                    <form>
+                    <form onSubmit={handleSubmit}>
                       <div className="mb-3">
                         <label className="form-label fw-bold">Body Part</label>
                         <input
                           type="text"
                           className="form-control"
                           placeholder="e.g. Chest or Throat"
+                          value={bodyPart}
+                          onChange={(e) => setBodyPart(e.target.value)}
+                          required
                         />
                       </div>
                       <div className="mb-3">
                         <label className="form-label fw-bold">
                           Diagnosis Name
                         </label>
-                        <input
-                          type="text"
-                          className="form-control mb-2"
-                          placeholder="Enter diagnosis name..."
-                        />
+                        <div className="input-group">
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Enter diagnosis name..."
+                            value={diagnosisName}
+                            onChange={(e) => setDiagnosisName(e.target.value)}
+                          />
+                          <button 
+                            className="btn btn-primary" 
+                            type="button"
+                            onClick={addDiagnosisName}
+                          >
+                            Add
+                          </button>
+                        </div>
                         {/* Badge display list */}
                         <div className="mt-2">
-                          <span className="badge bg-primary me-1">
-                            Flu
-                            <button
-                              type="button"
-                              className="btn-close btn-close-white btn-sm ms-1"
-                            />
-                          </span>
-                          <span className="badge bg-primary me-1">
-                            Cough
-                            <button
-                              type="button"
-                              className="btn-close btn-close-white btn-sm ms-1"
-                            />
-                          </span>
+                          {diagnosisNames.map((name, index) => (
+                            <span key={index} className="badge bg-primary me-1 mb-1">
+                              {name}
+                              <button
+                                type="button"
+                                className="btn-close btn-close-white btn-sm ms-1"
+                                onClick={() => removeDiagnosisName(index)}
+                                aria-label="Remove"
+                              />
+                            </span>
+                          ))}
                         </div>
                       </div>
                       <div className="mb-3">
@@ -170,43 +241,56 @@ const Diagnosis = () => {
                         <textarea
                           className="form-control"
                           placeholder="Enter Note"
-                          defaultValue={""}
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
                         />
                       </div>
                       <div className="d-flex gap-2">
                         <button
                           type="submit"
                           className="btn btn-custom fw-semibold"
+                          disabled={!bodyPart || diagnosisNames.length === 0}
                         >
                           + Add Custom
                         </button>
                       </div>
                     </form>
                   </div>
+                  
                   {/* Current Diagnoses Card */}
                   <div className="card p-4 mb-4">
                     <h5 className="section-title">Current Diagnoses</h5>
-                    <div className="bg-light p-2 rounded border mt-3">
-                      <h6 className="fw-bold mb-2">Chest</h6>
-                      <span className="badge rounded-pill text-bg-secondary m-1">
-                        Flu
-                      </span>
-                      <span className="badge rounded-pill text-bg-secondary m-1">
-                        Cough
-                      </span>
-                      <p className="fw-lighter">
-                        Note - Requires follow-up in 3 days
-                      </p>
-                    </div>
-                    <div className="bg-light p-2 rounded border mt-3">
-                      <h6 className="fw-bold mb-2">Throat</h6>
-                      <span className="badge rounded-pill text-bg-secondary m-1">
-                        Infection
-                      </span>
-                      <p className="fw-lighter">
-                        Note - Prescribed antibiotics
-                      </p>
-                    </div>
+                    {isLoading ? (
+                      <p>Loading diagnoses...</p>
+                    ) : isError ? (
+                      <p>Error loading diagnoses</p>
+                    ) : !diagnoses || !diagnoses.data || diagnoses.data.length === 0 ? (
+                      <p>No diagnoses found</p>
+                    ) : (
+                      diagnoses.data.map((diagnosis) => (
+                        <div 
+                          key={diagnosis.id} 
+                          className="bg-light p-2 rounded border mt-3"
+                        >
+                          <h6 className="fw-bold mb-2">{diagnosis.diagnosis_body_part}</h6>
+                          {diagnosis.diagnosis_name.map((name, index) => (
+                            <span key={index} className="badge rounded-pill text-bg-secondary m-1">
+                              {name}
+                            </span>
+                          ))}
+                          {diagnosis.notes && (
+                            <p className="fw-lighter mt-2">
+                              Note - {diagnosis.notes}
+                            </p>
+                          )}
+                          <p className="text-muted mt-1 mb-0">
+                            <small>
+                              Created: {new Date(diagnosis.created_at).toLocaleString()}
+                            </small>
+                          </p>
+                        </div>
+                      ))
+                    )}
                   </div>
                 </div>
                 {/* Sidebar */}
