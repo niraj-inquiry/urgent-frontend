@@ -5,6 +5,7 @@ import Assessment from './Assessment'
 import Plan from './Plan'
 import SurgeryReport from './SurgeryReport'
 import DischargeSummary from './DischargeSummary'
+import SurgeryVisit from './SurgerVisit'
 
 const Subjective = () => {
     return (
@@ -40,18 +41,51 @@ const Subjective = () => {
                         </div>
                     </div>
                     <div className="col-md-4 d-flex align-items-end justify-content-end">
-                        <Link to="/admin/communication">
-                            <button
-                                type="button"
-                                className="btn"
-                                style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                            >
-                                <i className="fa-solid fa-phone-flip me-1" />
-                                <span className="fw-semibold">Contact</span>
-                            </button>
-                        </Link>
+                        <button
+                            type="button"
+                            className="btn text-white"
+                            style={{ backgroundColor: "#4a90a4" }}
+                            data-bs-toggle="modal" data-bs-target="#surgeryvisit"
+                        >
+                            <i className="fa-solid fa-plus me-1" />
+                            <span className="fw-semibold">Add New Surgery Visit</span>
+                        </button>
                     </div>
                 </div>
+
+
+                {/* <!-- Surgery Visit Modal --> */}
+                <div class="modal fade" id="surgeryvisit" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">Add New Surgery Visit</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="date" class="form-label">Date</label>
+                                        <input type="date" class="form-control" id="date" aria-describedby="date" />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="file" class="form-label">Attachment</label>
+                                        <input type="file" class="form-control" id="file" aria-describedby="file" />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="date" class="form-label">Note</label>
+                                        <textarea class="form-control" placeholder="Leave a note here" id="floatingTextarea2"></textarea>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn text-white" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
+                                <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div className="pet-details-nav mb-4">
                     <div className="d-flex flex-wrap">
                         <ul className="nav nav-pills">
@@ -113,6 +147,16 @@ const Subjective = () => {
                                     href="#dischargesummary"
                                 >
                                     Discharge Summary
+                                </a>
+                            </li>
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link text-secondary"
+                                    id="surgeryvisit1-tab"
+                                    data-bs-toggle="pill"
+                                    href="#surgeryvisit1"
+                                >
+                                    Surgery Visit
                                 </a>
                             </li>
                         </ul>
@@ -191,6 +235,11 @@ const Subjective = () => {
                     {/* Dischargesummary Tab Content */}
                     <div class="tab-pane fade" id="dischargesummary">
                         <DischargeSummary />
+                    </div>
+
+                    {/* Surgeryvisit1 Tab Content */}
+                    <div className="tab-pane fade" id="surgeryvisit1">
+                        <SurgeryVisit />
                     </div>
                 </div>
             </div>

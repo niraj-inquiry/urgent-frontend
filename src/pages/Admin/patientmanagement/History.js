@@ -55,6 +55,73 @@ const History = () => {
             ))}
           </div>
         </div>
+
+        {/* Right Column: Medical Note */}
+        <div className="col-md-6">
+          <div className="card p-3">
+            <h6 className="mb-3 fw-bold">Medical Notes</h6>
+
+            {/* Medication 1 */}
+            <div className="mb-3">
+              <h6 className="fw-semibold">Paracetamol</h6>
+              <p>Dosage: 500mg</p>
+              <p>Instruction: Take 1 tablet every 6 hours after meals.</p>
+              <p>Duration: 3 days</p>
+            </div>
+
+            {/* Medication 2 */}
+            <div className="mb-3">
+              <h6 className="fw-semibold">Amoxicillin</h6>
+              <p>Dosage: 250mg</p>
+              <p>Instruction: Twice daily after food</p>
+              <p>Duration: 5 days</p>
+            </div>
+
+            {/* Medication 3 (Optional) */}
+            <div className="mb-3">
+              <h6 className="fw-semibold">Metronidazole</h6>
+              <p>Dosage: 200mg</p>
+              <p>Instruction: Once daily at bedtime</p>
+              <p>Duration: 7 days</p>
+            </div>
+
+            <hr />
+          </div>
+        </div>
+
+        {/* Right Column: Previous Note */}
+        <div className="col-md-6">
+          <div className="card p-3">
+            <h6 className="mb-3 fw-bold">Previous Medical Notes</h6>
+
+            {/* Medication 1 */}
+            <div className="mb-3">
+              <h6 className="fw-semibold">Paracetamol</h6>
+              <p>Dosage: 500mg</p>
+              <p>Instruction: Take 1 tablet every 6 hours after meals.</p>
+              <p>Duration: 3 days</p>
+            </div>
+
+            {/* Medication 2 */}
+            <div className="mb-3">
+              <h6 className="fw-semibold">Amoxicillin</h6>
+              <p>Dosage: 250mg</p>
+              <p>Instruction: Twice daily after food</p>
+              <p>Duration: 5 days</p>
+            </div>
+
+            {/* Medication 3 (Optional) */}
+            <div className="mb-3">
+              <h6 className="fw-semibold">Metronidazole</h6>
+              <p>Dosage: 200mg</p>
+              <p>Instruction: Once daily at bedtime</p>
+              <p>Duration: 7 days</p>
+            </div>
+
+            <hr />
+          </div>
+        </div>
+
       </div>
     </div>
   );

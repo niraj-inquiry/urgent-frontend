@@ -42,6 +42,12 @@ const AdminPatientManagement = () => {
     }
   };
 
+  const [weightType, setWeightType] = useState("");
+
+  const handleWeightChange = (e) => {
+    setWeightType(e.target.value);
+  };
+
   return (
     <>
       <div className="container py-4 mt-5">
@@ -82,7 +88,7 @@ const AdminPatientManagement = () => {
             <table className="table table-hover mb-0">
               <thead>
                 <tr>
-                  <th>Pet ID</th>
+                  <th>Patient ID</th>
                   <th>Pet Type and Name</th>
                   <th>Owner</th>
                   <th>Contact</th>
@@ -99,7 +105,7 @@ const AdminPatientManagement = () => {
                     {patientsList?.data?.data?.map((item) => {
                       return (
                         <tr>
-                          <td>P-{item.pet_id}</td>
+                          <td>{item.pet_id}</td>
                           <td>
                             <div className="d-flex align-items-center">
                               <img
@@ -504,15 +510,35 @@ const AdminPatientManagement = () => {
                       <div className="row">
                         <div className="col mb-3">
                           <label className="form-label">
-                            Pet Weight ( Pound )
+                            Pet Weight
                           </label>
-                          <input
-                            type="text"
-                            className="form-control"
-                            name="pet_weight"
-                            placeholder="Enter pet weight"
-                            required=""
-                          />
+                          <select
+                            className="form-select"
+                            name="pet_weight_type"
+                            required
+                            onChange={handleWeightChange}
+                            value={weightType}
+                          >
+                            <option value="">Select Weight</option>
+                            <option value="Kg">Kg</option>
+                            <option value="Pound">Pound</option>
+                          </select>
+
+                          {/* Conditional Input Field */}
+                          {weightType && (
+                            <div className="mt-3">
+                              <label>
+                                Enter Weight ({weightType})
+                              </label>
+                              <input
+                                type="number"
+                                name="pet_weight_value"
+                                className="form-control"
+                                placeholder={`Enter weight in ${weightType}`}
+                                required
+                              />
+                            </div>
+                          )}
                         </div>
                         <div className="col mb-3">
                           <label className="form-label">

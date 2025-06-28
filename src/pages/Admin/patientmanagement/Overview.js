@@ -38,6 +38,13 @@ const Overview = () => {
     }
   };
 
+  const [weightType, setWeightType] = useState("");
+
+  const handleWeightChange = (e) => {
+    setWeightType(e.target.value);
+  };
+
+
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -368,6 +375,34 @@ const Overview = () => {
                         </div>
                       </div>
                     </div>
+
+                    <div class="accordion-item mt-3">
+                      <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                          Secondary Veterinarian Information
+                        </button>
+                      </h2>
+                      <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                        <div className="accordion-body">
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">Office name:</span>
+                            <strong>Dr. Emily Smith</strong>
+                          </p>
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">Veterinarian name:</span>
+                            <strong>Dr. Emily Smith</strong>
+                          </p>
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">Office email address:</span>
+                            <strong>emily@gmail.com</strong>
+                          </p>
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">Office mailing address:</span>
+                            <strong>emily@clinic.com</strong>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -458,6 +493,64 @@ const Overview = () => {
                         </div>
                         <div>Print Report</div>
                       </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-cyan"
+                        style={{ cursor: "pointer" }}
+                        data-bs-toggle="modal" data-bs-target="#weightModal"
+                      >
+                        <div className="pet-details-action-icon">
+                          <i class="fa-solid fa-weight-scale"></i>
+                        </div>
+                        <div>Weight</div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* <!-- Modal --> */}
+                <div class="modal fade" id="weightModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                  <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Change Weight</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        <label className="form-label">
+                          Pet Weight
+                        </label>
+                        <select
+                          className="form-select"
+                          name="pet_weight_type"
+                          required
+                          onChange={handleWeightChange}
+                          value={weightType}
+                        >
+                          <option value="">Select Weight</option>
+                          <option value="Kg">Kg</option>
+                          <option value="Pound">Pound</option>
+                        </select>
+
+                        {/* Conditional Input Field */}
+                        {weightType && (
+                          <div className="mt-3">
+                            <label>
+                              Enter Weight ({weightType})
+                            </label>
+                            <input
+                              type="number"
+                              name="pet_weight_value"
+                              className="form-control"
+                              placeholder={`Enter weight in ${weightType}`}
+                              required
+                            />
+                          </div>
+                        )}
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn text-white" data-bs-dismiss="modal"  style={{backgroundColor: "#b8b9b9"}}>Close</button>
+                        <button type="button" class="btn text-white" style={{backgroundColor: "#4a90a4"}}>Change</button>
+                      </div>
                     </div>
                   </div>
                 </div>

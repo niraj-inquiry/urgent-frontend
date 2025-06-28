@@ -94,6 +94,15 @@ const SurgeryReport = () => {
                     </div>
                 </div>
             </div>
+             {/* Surgery Report Comments */}
+            <div className="my-4">
+                <label className="form-label fw-semibold">Surgery Report </label>
+                <textarea
+                    className="form-control"
+                    rows={10}
+                    placeholder="Enter surgery report ..."
+                />
+            </div>
             {/* Buttons */}
             <div className="d-flex justify-content-end gap-2">
                 <button

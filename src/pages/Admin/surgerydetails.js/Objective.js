@@ -100,7 +100,7 @@ const Objective = () => {
                     </div>
                 </div>
                 {/* Peripheral Pulses */}
-                <div className="col-md-12">
+                <div className="col-md-6">
                     <label className="form-label fw-semibold">Peripheral Pulses</label>
                     <div className="d-flex gap-3">
                         <div className="form-check">
@@ -124,6 +124,36 @@ const Objective = () => {
                             <input className="form-check-input" type="radio" name="pulses" />
                             <label className="form-check-label">Irregular</label>
                         </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label for="number1" class="form-label">Temperature </label>
+                        <input type="number" class="form-control" id="number1" aria-describedby="number1" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label for="number1" class="form-label">Temperature </label>
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>Select temperature</option>
+                            <option value="°C">°C</option>
+                            <option value="°F">°F</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="number1" class="form-label">Pulse  </label>
+                        <input type="number" class="form-control" id="number1" aria-describedby="number1" placeholder='80' />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="number1" class="form-label">Respiratory Rate </label>
+                        <input type="number" class="form-control" id="number1" aria-describedby="number1" placeholder='25' />
                     </div>
                 </div>
                 {/* Textarea */}
