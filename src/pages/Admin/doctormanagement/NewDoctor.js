@@ -1,10 +1,35 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useCreateDoctorMutation } from "../../../store/services/authApi";
-
 const NewDoctor = () => {
-  const [createDoctor, { isLoading }] = useCreateDoctorMutation();
-  const handleCreateDoctor = async () => {};
+  const formRef = useRef(null);
+  const navigate = useNavigate();
+  const [createDoctor, { isLoading, isError, isSuccess }] =
+    useCreateDoctorMutation();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const form = formRef.current;
+    const formData = new FormData(form);
+
+    // Convert checkbox values (working_days) to array manually
+    const workingDays = Array.from(
+      form.querySelectorAll('input[type="checkbox"]:checked')
+    ).map((checkbox) => checkbox.value);
+
+    formData.set("working_days", JSON.stringify(workingDays)); // convert to JSON string
+
+    try {
+      console.log("Submitting form data:", formData);
+      await createDoctor(formData).unwrap();
+      alert("Doctor registered successfully!");
+      form.reset();
+      navigate("/admin/doctor-management");
+    } catch (error) {
+      console.error("Error creating doctor:", error);
+    }
+  };
   return (
     <div className="container py-4 my-5">
       <div className="bg-white rounded border p-4">
@@ -32,7 +57,12 @@ const NewDoctor = () => {
             </button>
           </Link>
         </div>
-        <form id="doctorForm">
+        <form
+          id="doctorForm"
+          ref={formRef}
+          onSubmit={handleSubmit}
+          encType="multipart/form-data"
+        >
           {/* Personal Information */}
           <h5 className="fw-bold my-3">Personal Information</h5>
           <div className="row g-3">
@@ -79,7 +109,7 @@ const NewDoctor = () => {
             <div className="col-6">
               <label className="form-label fw-semibold mb-1">Password</label>
               <input
-                type="text"
+                type="password"
                 name="password"
                 className="form-control"
                 placeholder=""
@@ -97,7 +127,12 @@ const NewDoctor = () => {
                 >
                   <i className="fa fa-user text-muted" />
                 </div>
-                <input type="file" id="staff-photo" accept="image/*" />
+                <input
+                  type="file"
+                  name="profile_photo"
+                  id="staff-photo"
+                  accept="image/*"
+                />
               </div>
             </div>
           </div>
@@ -299,12 +334,16 @@ const NewDoctor = () => {
           <h5 className="fw-bold mb-3">Document Upload</h5>
           <div className="mb-4 border border-dashed p-4 text-center">
             <p className="mb-1 fw-semibold">Medical License</p>
-            <input type="file" className="form-control" />
+            <input
+              type="file"
+              name="medical_license_document"
+              className="form-control"
+            />
             <small className="text-muted">PDF, PNG, JPG up to 10MB</small>
           </div>
           <div className="mb-4 border border-dashed p-4 text-center">
             <p className="mb-1 fw-semibold">Certificates</p>
-            <input type="file" multiple="" className="form-control" />
+            <input type="file" name="certificates" className="form-control" />
             <small className="text-muted">PDF, PNG, JPG up to 10MB</small>
           </div>
           {/* Buttons */}
@@ -312,7 +351,7 @@ const NewDoctor = () => {
             <button
               type="button"
               className="btn btn-outline-dark"
-              onclick="cancelForm()"
+              onClick={() => formRef.current.reset()}
             >
               Cancel
             </button>
@@ -320,9 +359,9 @@ const NewDoctor = () => {
               type="submit"
               className="btn"
               style={{ background: "#4a90a4", color: "#fff" }}
-              onclick="submitForm()"
+              disabled={isLoading}
             >
-              Submit Registration
+              {isLoading ? "Submitting..." : "Submit Registration"}
             </button>
           </div>
         </form>
@@ -331,4 +370,4 @@ const NewDoctor = () => {
   );
 };
 
-export default NewDoctor
+export default NewDoctor;

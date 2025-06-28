@@ -5,29 +5,31 @@ export const dignosisApi = createApi({
   reducerPath: "dignosisApi",
   baseQuery: fetchBaseQuery({
     baseUrl: api,
-    prepareHeaders: (headers, { getState }) => {
+    prepareHeaders: (headers) => {
       const token = localStorage.getItem("accessToken");
-      if (token) {
-        headers.set("authorization", `Bearer ${token}`);
-      }
+      if (token) headers.set("authorization", `Bearer ${token}`);
       return headers;
     },
   }),
-  tagTypes: ["Patient"],
+  // 1 — use the same tag name everywhere (“Auth”)
+  tagTypes: ["Auth"],
   endpoints: (builder) => ({
     createDiagnosis: builder.mutation({
       query: (data) => ({
-        url: `/dignosis`,
+        url: "/dignosis",
         method: "POST",
         body: data,
       }),
       invalidatesTags: ["Auth"],
     }),
     getAllDiagnosis: builder.query({
-      query: () => `/dignosis`,
+      query: () => "/dignosis",
       providesTags: ["Auth"],
     }),
   }),
 });
 
-export const { useCreateDiagnosisMutation, useGetAllDiagnosisQuery } = dignosisApi;
+export const {
+  useCreateDiagnosisMutation,
+  useGetAllDiagnosisQuery,
+} = dignosisApi;
