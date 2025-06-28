@@ -19,7 +19,14 @@ export const visitApi = createApi({
       query: (patientId) => `/visits/${patientId}`,
       providesTags: ["Auth"],
     }),
+    getTodayVisit: builder.query({
+      query: (patientId) => ({
+        url: `/visits/today/${patientId}`,
+        method: "GET",
+      }),
+      providesTags: ["Auth"],
+    }),
   }),
 });
 
-export const {useGetVisitsByPatientIdQuery  } = visitApi;
+export const { useGetVisitsByPatientIdQuery, useGetTodayVisitQuery } = visitApi;

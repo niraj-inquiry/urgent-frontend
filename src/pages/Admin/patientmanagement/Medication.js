@@ -1,7 +1,19 @@
 import React from "react";
 import "./patientmanagement.css";
+import { useSearchParams } from "react-router-dom";
+import { useGetPetMedicationByIdQuery } from "../../../store/services/petmedicationApi";
 
 const Medication = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+  const { data: medication, isLoading } = useGetPetMedicationByIdQuery(
+    patientId,
+    {
+      skip: !patientId,
+    }
+  );
+  console.log({ medication: medication?.data });
+
   return (
     <>
       <div className="container mt-4">
@@ -79,34 +91,24 @@ const Medication = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Amoxicillin</td>
-                    <td>250mg - Oral</td>
-                    <td>Twice daily</td>
-                    <td>06/17/2020</td>
-                    <td>
-                      <button
-                        className="btn btn-sm text-white"
-                        style={{ backgroundColor: "#4a90a4" }}
-                      >
-                        Print
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Paracetamol</td>
-                    <td>500mg - Injection</td>
-                    <td>Once daily</td>
-                    <td>06/17/2020</td>
-                    <td>
-                      <button
-                        className="btn btn-sm text-white"
-                        style={{ backgroundColor: "#4a90a4" }}
-                      >
-                        Print
-                      </button>
-                    </td>
-                  </tr>
+                  {isLoading
+                    ? "Loading .."
+                    : medication?.data?.map((item, index) => (
+                        <tr key={index}>
+                          <td>{item?.medication_name}</td>
+                          <td>{item?.dosage}</td>
+                          <td>{item?.frequency}</td>
+                          <td>{item?.prescription_date}</td>
+                          <td>
+                            <button
+                              className="btn btn-sm text-white"
+                              style={{ backgroundColor: "#4a90a4" }}
+                            >
+                              Print
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
                 </tbody>
               </table>
             </div>
@@ -215,7 +217,7 @@ const Medication = () => {
                         fontFamily: "Arial, sans-serif",
                         border: "2px solid #000",
                         width: "100%",
-                        height: "auto"
+                        height: "auto",
                       }}
                     >
                       {/* Left Vertical Warning */}
@@ -226,7 +228,7 @@ const Medication = () => {
                           backgroundColor: "#e0e0e0",
                           padding: 10,
                           fontWeight: "bold",
-                          fontSize: 12
+                          fontSize: 12,
                         }}
                       >
                         KEEP AWAY FROM CHILDREN
@@ -242,7 +244,7 @@ const Medication = () => {
                             justifyContent: "space-between",
                             fontSize: 13,
                             borderBottom: "1px solid #000",
-                            paddingBottom: 5
+                            paddingBottom: 5,
                           }}
                         >
                           <div>
@@ -272,7 +274,7 @@ const Medication = () => {
                               padding: 5,
                               width: "60%",
                               display: "inline-block",
-                              fontSize: 13
+                              fontSize: 13,
                             }}
                           >
                             <strong>Give 1 tablet orally twice daily</strong>
@@ -285,7 +287,7 @@ const Medication = () => {
                               float: "right",
                               border: "1px solid #000",
                               padding: 5,
-                              fontSize: 13
+                              fontSize: 13,
                             }}
                           >
                             <strong>Expires:</strong> 08/15/2025
@@ -297,7 +299,8 @@ const Medication = () => {
                         <div style={{ marginTop: 40, fontSize: 13 }}>
                           <strong>Buddy</strong>
                           <br />
-                          Sarah Johnson&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                          Sarah
+                          Johnson&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                           <strong>Sp:</strong> Canine
                         </div>
                       </div>
