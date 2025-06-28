@@ -114,6 +114,8 @@ const Diagnosis = () => {
             </Link>
           </div>
         </div>
+
+
         <div className="pet-details-nav mb-4">
           <div className="d-flex flex-wrap">
             <ul className="nav nav-pills">
@@ -367,7 +369,6 @@ const Diagnosis = () => {
             <PetInformation />
           </div>
 
-          {/* Recheck Recommendations Tab Content */}
           <div className="tab-pane fade" id="recommendations">
             <RecheckRecommendation />
           </div>

@@ -6,47 +6,144 @@ const OcularExamFinding = () => {
     <div className="container-fluid p-4">
       <div className="row">
         {/* Left Column */}
-        <div className="col-md-4 mb-4">
-          <div className="card">
-            <div className="pet-details-profile mt-5">
-              <img
-                src="https://i.ibb.co/dYW4rvc/51-Vx-Ll-Jsf6-L.jpg"
-                crossOrigin="anonymous"
-                alt="Max"
-                className="pet-details-avatar border"
-              />
-              <h5 className="mb-1">Max Johnson</h5>
-              <p className="text-muted mb-2">Patient ID: P-12345</p>
-              <small className="text-muted d-block">Canine / Male</small>
-              <span className="badge text-bg-success mt-2 rounded-pill px-3">
-                Active Patient
-              </span>
-            </div>
-            <hr />
-            <div className="pet-info mx-3">
-              <h6>Today's Visit Details</h6>
-              <div className="row">
-                <div className="col-12 d-flex justify-content-between">
-                  <div>
-                    <span className="text-muted">Visit ID:</span> <br />
-                    <span className="fw-semibold">#VT-001</span>
-                  </div>
-                  <div>
-                    <span className="text-muted">Visit Date:</span> <br />
-                    <span className="fw-semibold">April 15, 2025</span>
-                  </div>
-                </div>
+        <div className="col-md-6 mb-4">
+          <div className="card p-3">
+
+            <div className="bg-light rounded shadow-sm p-3 mt-4">
+              <h6 className="fw-bold text-primary mb-3">
+                Previous Ocular Exam
+              </h6>
+              <div className="table-responsive">
+                <table className="table table-bordered align-middle mb-0">
+                  <thead className="fw-semibold text-muted">
+                    <tr>
+                      <th>Test Date</th>
+                      <th>OD Findings</th>
+                      <th>OS Findings</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Oct 15, 2023</td>
+                      <td>Mild conjunctival hyperemia, cornea clear</td>
+                      <td>Normal, no abnormalities detected</td>
+                      <td>
+                        <span className="badge rounded-pill bg-success bg-opacity-25 text-white px-3 py-2">
+                          Normal
+                        </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Sep 5, 2023</td>
+                      <td>Mild epiphora, slight conjunctival redness</td>
+                      <td>Normal, no abnormalities detected</td>
+                      <td>
+                        <span className="badge rounded-pill bg-warning bg-opacity-25 text-white px-3 py-2">
+                          Low Normal(OD)
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-              <div className="pet-details-info">
-                <span className="mb-3 text-muted">Visit Type</span> <br />
-                <span className="fw-semibold">Ocular Examination</span>
+            </div>
+
+
+            {/* Previous Vision Assessment Table */}
+            <div className="ocular-exam-card border mt-5">
+              <h6 className="fw-bold text-primary mb-3">
+                Previous Vision Assessment
+              </h6>
+              <div className="table table-responsive">
+                <table className="table ocular-exam-table table-hover table-bordered my-4">
+                  <thead>
+                    <tr>
+                      <th>Test Date</th>
+                      <th>Test Name</th>
+                      <th>OD (Right Eye)</th>
+                      <th>OS (Left Eye)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Oct 15, 2023</td>
+                      <td>Schirmer Tear Test</td>
+                      <td>15mm/min</td>
+                      <td>14mm/min</td>
+                      <td><span className="badge bg-success">Normal</span></td>
+                    </tr>
+                    <tr>
+                      <td>Oct 25, 2023</td>
+                      <td>Fluorescein Stain Test</td>
+                      <td>Negative</td>
+                      <td>Negative</td>
+                      <td><span className="badge bg-success">Normal</span></td>
+                    </tr>
+                    <tr>
+                      <td>Sep 20, 2023</td>
+                      <td>Intraocular Pressure</td>
+                      <td>18mmHg</td>
+                      <td>19mmHg</td>
+                      <td><span className="badge bg-success">Normal</span></td>
+                    </tr>
+                  </tbody>
+
+                </table>
+              </div>
+            </div>
+
+
+
+            {/* Previous Ocular Diagnostics Table */}
+            <div className="ocular-exam-card border mt-5">
+              <h6 className="fw-bold text-primary mb-3">
+                Previous Ocular Diagnostics
+              </h6>
+              <div className="table table-responsive">
+                <table className="table ocular-exam-table table-hover table-bordered my-4">
+                  <thead>
+                    <tr>
+                      <th>Test Date</th>
+                      <th>Test Name</th>
+                      <th>OD (Right Eye)</th>
+                      <th>OS (Left Eye)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Oct 15, 2023</td>
+                      <td>Schirmer Tear Test</td>
+                      <td>15mm/min</td>
+                      <td>14mm/min</td>
+                      <td><span className="badge bg-success">Normal</span></td>
+                    </tr>
+                    <tr>
+                      <td>Oct 25, 2023</td>
+                      <td>Fluorescein Stain Test</td>
+                      <td>Negative</td>
+                      <td>Negative</td>
+                      <td><span className="badge bg-success">Normal</span></td>
+                    </tr>
+                    <tr>
+                      <td>Sep 20, 2023</td>
+                      <td>Intraocular Pressure</td>
+                      <td>18mmHg</td>
+                      <td>19mmHg</td>
+                      <td><span className="badge bg-success">Normal</span></td>
+                    </tr>
+                  </tbody>
+
+                </table>
               </div>
             </div>
           </div>
         </div>
 
         {/* Right Column */}
-        <div className="col-md-8">
+        <div className="col-md-6">
           <div className="ocular-exam-container card p-3">
             <div className="container mt-4">
               {/* Header with Add Test Button */}
@@ -57,7 +154,7 @@ const OcularExamFinding = () => {
               <hr />
 
               {/* Visit Details */}
-              <div className="bg-light rounded shadow-sm p-3 mb-4">
+              {/* <div className="bg-light rounded shadow-sm p-3 mb-4">
                 <h6 className="fw-bold text-primary mb-3">
                   Today's Visit Details
                 </h6>
@@ -89,7 +186,7 @@ const OcularExamFinding = () => {
                     <p className="mb-0 text-dark">Dr. Sarah Wilson</p>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Ocular Exam Inputs */}
               <div className="bg-light rounded shadow-sm p-3">
@@ -113,6 +210,12 @@ const OcularExamFinding = () => {
                     rows="3"
                     placeholder="Enter OS findings"
                   ></textarea>
+                </div>
+                <label className="form-label fw-semibold">
+                  Upload Picture
+                </label>
+                <div class="input-group mb-3">
+                  <input type="file" class="form-control" id="inputGroupFile01" />
                 </div>
                 <div className="text-end">
                   <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
@@ -204,48 +307,6 @@ const OcularExamFinding = () => {
                 </div>
               </div>
             </div>
-            <hr />
-
-            <div className="bg-light rounded shadow-sm p-3 mt-4">
-              <h6 className="fw-bold text-primary mb-3">
-                Previous Ocular Exam
-              </h6>
-              <div className="table-responsive">
-                <table className="table table-borderless align-middle mb-0">
-                  <thead className="fw-semibold text-muted">
-                    <tr>
-                      <th>Test Date</th>
-                      <th>OD Findings</th>
-                      <th>OS Findings</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Oct 15, 2023</td>
-                      <td>Mild conjunctival hyperemia, cornea clear</td>
-                      <td>Normal, no abnormalities detected</td>
-                      <td>
-                        <span className="badge rounded-pill bg-success bg-opacity-25 text-white px-3 py-2">
-                          Normal
-                        </span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Sep 5, 2023</td>
-                      <td>Mild epiphora, slight conjunctival redness</td>
-                      <td>Normal, no abnormalities detected</td>
-                      <td>
-                        <span className="badge rounded-pill bg-warning bg-opacity-25 text-white px-3 py-2">
-                          Low Normal(OD)
-                        </span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
             <hr />
 
             {/* Ocular Diagnostics Section */}
@@ -347,52 +408,6 @@ const OcularExamFinding = () => {
                 <div className="text-end me-1 mt-3">
                   <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
                 </div>
-              </div>
-            </div>
-
-            <hr />
-            {/* Previous Test Results Table */}
-            <div className="ocular-exam-card border">
-              <h6 className="fw-bold text-primary mb-3">
-                Previous Test Results
-              </h6>
-              <div className="table table-responsive">
-                <table className="table ocular-exam-table table-hover table-bordered my-4">
-                  <thead>
-                    <tr>
-                      <th>Test Date</th>
-                      <th>Test Type</th>
-                      <th>Results</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Oct 15, 2023</td>
-                      <td>Schirmer Tear Test</td>
-                      <td>OD: 15mm/min, OS: 14mm/min</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Oct 25, 2023</td>
-                      <td>Fluorescein Stain Test</td>
-                      <td>OD: Negative, OS: Negative</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Sep 20, 2023</td>
-                      <td>Intraocular Pressure</td>
-                      <td>OD: 18mmHg, OS: 19mmHg</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
               </div>
             </div>
           </div>

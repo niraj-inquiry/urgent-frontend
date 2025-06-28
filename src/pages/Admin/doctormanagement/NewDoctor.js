@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link ,useNavigate} from "react-router-dom";
 import { useCreateDoctorMutation } from "../../../store/services/authApi";
 const NewDoctor = () => {
   const formRef = useRef(null);
