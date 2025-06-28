@@ -33,7 +33,7 @@ const AdminDoctorsManagement = () => {
               </div>
               <div className="mr-3">
                 <h6 className="mt-2">Total Doctors</h6>
-                <p>{doctordashboard?.data?.totalDoctors}</p>
+                <p>{doctordashboard?.data?.totalDoctors || 0}</p>
               </div>
             </div>
           </div>
@@ -55,7 +55,7 @@ const AdminDoctorsManagement = () => {
               <div className="mr-3 me-3">
                 <h6 className="mt-2">Available Today</h6>
                 <p style={{ color: "green" }}>
-                  {doctordashboard?.data?.availableToday}
+                  {doctordashboard?.data?.availableToday || 0}
                 </p>
               </div>
             </div>
@@ -77,7 +77,9 @@ const AdminDoctorsManagement = () => {
               </div>
               <div>
                 <h6 className="mt-2">On Leave</h6>
-                <p style={{ color: "red" }}>{doctordashboard?.data?.onLeave}</p>
+                <p style={{ color: "red" }}>
+                  {doctordashboard?.data?.onLeave || 0}
+                </p>
               </div>
             </div>
           </div>
