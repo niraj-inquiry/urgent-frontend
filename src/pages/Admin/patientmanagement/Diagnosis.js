@@ -140,6 +140,15 @@ const Diagnosis = () => {
                         </div>
                     </div>
                 </div>
+
+                <div className="text-end mt-3">
+                    <button
+                        className="btn"
+                        style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+                    >
+                        <i class="fa-solid fa-download"></i> Download
+                    </button>
+                </div>
             </div>
         </>
     )

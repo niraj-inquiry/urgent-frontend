@@ -21,24 +21,24 @@ const History = () => {
       <div className="row">
         {/* Left Column: Recent Visits */}
         <div className="col-md-6 mb-4">
-          <div className="card p-3 mt-4">
+          <div className="card p-3">
             <h6 className="fw-bold mb-3">Recent Visits</h6>
             {visitLoading
               ? "Loading..."
               : visit?.data?.data?.map((item, index) => (
-                  <div className="bg-light p-3 rounded mb-3" index={index}>
-                    <div className="d-flex justify-content-between">
-                      <strong>General Checkup</strong>
-                      <small className="text-muted">{`${item?.visit_date}, ${item?.visit_time} `}</small>
-                    </div>
-                    <hr />
-                    <p className="text-muted mb-1">Visit ID:{item?.id}</p>
-                    <p className="text-muted mb-1">Type: {item?.type}</p>
-                    <p>
-                      <strong>Notes:</strong> {item?.reason}
-                    </p>
+                <div className="bg-light p-3 rounded mb-3" index={index}>
+                  <div className="d-flex justify-content-between">
+                    <strong>General Checkup</strong>
+                    <small className="text-muted">{`${item?.visit_date}, ${item?.visit_time} `}</small>
                   </div>
-                ))}
+                  <hr />
+                  <p className="text-muted mb-1">Visit ID:{item?.id}</p>
+                  <p className="text-muted mb-1">Type: {item?.type}</p>
+                  <p>
+                    <strong>Notes:</strong> {item?.reason}
+                  </p>
+                </div>
+              ))}
           </div>
         </div>
         {/* Right Column: Medical History */}
@@ -122,6 +122,15 @@ const History = () => {
           </div>
         </div>
 
+      </div>
+
+      <div className="text-end mt-3">
+        <button
+          className="btn"
+          style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+        >
+          <i class="fa-solid fa-download"></i> Download
+        </button>
       </div>
     </div>
   );

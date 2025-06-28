@@ -34,10 +34,10 @@ const AdditionalDiagnosis = () => {
                     <span className="fw-semibold">27/06/2025</span>
                   </div>
                 </div>
-              </div>
-              <div className="pet-details-info mt-2">
-                <span className="mb-3 text-muted">Visit Type</span> <br />
-                <span className="fw-semibold">General Checkup</span>
+                <div className="pet-details-info mt-2">
+                  <span className="text-muted">Visit Type</span> <br />
+                  <span className="fw-semibold">Dental Checkup</span>
+                </div>
               </div>
             </div>
           </div>
@@ -106,6 +106,15 @@ const AdditionalDiagnosis = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="text-end mt-3">
+            <button
+              className="btn"
+              style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+            >
+              <i class="fa-solid fa-download"></i> Download
+            </button>
           </div>
         </div>
       </div>
