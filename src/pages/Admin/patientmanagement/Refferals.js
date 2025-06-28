@@ -86,7 +86,7 @@ const Refferals = () => {
     });
   };
 
-  console.log({ referal: referal?.data });
+  // console.log({ referal: referal?.data });
 
   return (
     <>

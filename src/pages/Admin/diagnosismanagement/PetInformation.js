@@ -198,7 +198,7 @@ const PetInformation = () => {
                       <td>Canine Influenza</td>
                       <td>Dr. Smith</td>
                       <td>
-                        <span className="badge text-bg-success">Active</span>
+                        <span className="badge text-white bg-success">Active</span>
                       </td>
                     </tr>
                     <tr>
@@ -206,7 +206,7 @@ const PetInformation = () => {
                       <td>Arthritis</td>
                       <td>Dr. Smith</td>
                       <td>
-                        <span className="badge text-bg-success">Active</span>
+                        <span className="badge text-white bg-success">Active</span>
                       </td>
                     </tr>
                   </tbody>
@@ -232,7 +232,7 @@ const PetInformation = () => {
                       <td>Dr. Smith</td>
                       <td>Regular Checkup</td>
                       <td>
-                        <span className="badge text-bg-success">Completed</span>
+                        <span className="badge text-white bg-success">Completed</span>
                       </td>
                     </tr>
                     <tr>
@@ -240,7 +240,7 @@ const PetInformation = () => {
                       <td>Dr. Smith</td>
                       <td>Follow-up</td>
                       <td>
-                        <span className="badge text-bg-success">Completed</span>
+                        <span className="badge text-white bg-success">Completed</span>
                       </td>
                     </tr>
                   </tbody>

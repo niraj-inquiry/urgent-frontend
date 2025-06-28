@@ -294,7 +294,7 @@ const AdminAppointment = () => {
       {/* Add Appointment Modal */}
       <div className="modal fade" id="appointmentModal" tabIndex={-1}>
         <div className="modal-dialog modal-lg modal-dialog-centered">
-          <div className="modal-content">
+          <div className="modal-content mt-5">
             <div className="modal-header">
               <h5 className="modal-title">Add Appointment</h5>
               <button
@@ -370,7 +370,7 @@ const AdminAppointment = () => {
                   </div>
                 </div>
                 <div className="modal-footer">
-                  <button className="btn btn-secondary" data-bs-dismiss="modal">
+                  <button className="btn" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9", color: "#fff" }}>
                     Close
                   </button>
                   <button
@@ -415,7 +415,7 @@ const AdminAppointment = () => {
                   </select>
                 </div>
                 <div className="modal-footer">
-                  <button className="btn btn-secondary" data-bs-dismiss="modal">
+                  <button className="btn" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9", color: "#fff" }}>
                     Cancel
                   </button>
                   <button

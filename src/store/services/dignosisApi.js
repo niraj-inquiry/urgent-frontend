@@ -26,10 +26,18 @@ export const dignosisApi = createApi({
       query: () => "/dignosis",
       providesTags: ["Auth"],
     }),
+    getDiagonosisByPatientId: builder.query({
+      query: (patientId) => ({
+        url: `/dignosis/${patientId}`,
+        method: "GET",
+      }),
+      providesTags: ["Auth"],
+    }),
   }),
 });
 
 export const {
   useCreateDiagnosisMutation,
   useGetAllDiagnosisQuery,
+  useGetDiagonosisByPatientIdQuery,
 } = dignosisApi;

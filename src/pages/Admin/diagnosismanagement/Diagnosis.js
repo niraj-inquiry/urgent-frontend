@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import HistoricDiagnosis from "./HistoricDiagnosis";
 import Medications from "./Medications";
 import DoctorNotes from "./DoctorNotes";
 import PetInformation from "./PetInformation";
@@ -11,23 +10,23 @@ import { useCreateDiagnosisMutation, useGetAllDiagnosisQuery } from "../../../st
 const Diagnosis = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
-  
+
   // Fetch diagnoses data using RTK Query
-  const { 
-    data: diagnoses, 
-    isLoading, 
-    isError, 
-    refetch 
+  const {
+    data: diagnoses,
+    isLoading,
+    isError,
+    refetch
   } = useGetAllDiagnosisQuery();
-  
+
   const [createDiagnosis] = useCreateDiagnosisMutation();
-  
+
   // Form state
   const [bodyPart, setBodyPart] = useState("");
   const [diagnosisName, setDiagnosisName] = useState("");
   const [diagnosisNames, setDiagnosisNames] = useState([]);
   const [notes, setNotes] = useState("");
-  
+
   // Add diagnosis name to the list
   const addDiagnosisName = (e) => {
     e.preventDefault();
@@ -36,14 +35,14 @@ const Diagnosis = () => {
       setDiagnosisName("");
     }
   };
-  
+
   // Remove diagnosis name
   const removeDiagnosisName = (index) => {
     const newNames = [...diagnosisNames];
     newNames.splice(index, 1);
     setDiagnosisNames(newNames);
   };
-  
+
   // Submit diagnosis form
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -51,20 +50,20 @@ const Diagnosis = () => {
       alert("Body part and at least one diagnosis name are required");
       return;
     }
-    
+
     try {
       await createDiagnosis({
         diagnosis_body_part: bodyPart,
         diagnosis_name: diagnosisNames,
         notes: notes
       }).unwrap();
-      
+
       // Reset form
       setBodyPart("");
       setDiagnosisName("");
       setDiagnosisNames([]);
       setNotes("");
-      
+
       // Refetch diagnoses
       refetch();
     } catch (err) {
@@ -132,16 +131,6 @@ const Diagnosis = () => {
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary"
-                  id="historic-tab"
-                  data-bs-toggle="pill"
-                  href="#historic"
-                >
-                  Historic Diagnosis
-                </a>
-              </li>
-              <li className="nav-item">
-                <a
-                  className="nav-link text-secondary"
                   id="medications-tab"
                   data-bs-toggle="pill"
                   href="#medications"
@@ -166,7 +155,7 @@ const Diagnosis = () => {
                   data-bs-toggle="pill"
                   href="#information"
                 >
-                  Pet Information
+                  Discharge Summary
                 </a>
               </li>
               <li className="nav-item">
@@ -186,6 +175,29 @@ const Diagnosis = () => {
           {/* Diagnosis Tab Content */}
           <div className="tab-pane fade show active" id="diagnosis">
             <div className="container py-4">
+              <div className="row g-3 mb-4">
+                <div className="col-md-4">
+                  <label className="fw-semibold mb-2">Date Range</label>
+                  <input type="date" className="form-control" />
+                </div>
+                <div className="col-md-4">
+                  <label className="fw-semibold mb-2">Appointment Type</label>
+                  <select className="form-select">
+                    <option selected="">All Appointment Types</option>
+                    <option value="regular">Regular Checkup</option>
+                    <option value="emergency">Emergency Visit</option>
+                    <option value="followup">Follow-up</option>
+                  </select>
+                </div>
+                <div className="col-md-4">
+                  <label className="fw-semibold mb-2">Search Diagnosis</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Search by diagnosis name..."
+                  />
+                </div>
+              </div>
               <div className="row">
                 <div className="col-lg-8">
                   {/* Add Diagnosis Form */}
@@ -215,8 +227,8 @@ const Diagnosis = () => {
                             value={diagnosisName}
                             onChange={(e) => setDiagnosisName(e.target.value)}
                           />
-                          <button 
-                            className="btn btn-primary" 
+                          <button
+                            className="btn btn-primary"
                             type="button"
                             onClick={addDiagnosisName}
                           >
@@ -258,7 +270,7 @@ const Diagnosis = () => {
                       </div>
                     </form>
                   </div>
-                  
+
                   {/* Current Diagnoses Card */}
                   <div className="card p-4 mb-4">
                     <h5 className="section-title">Current Diagnoses</h5>
@@ -270,8 +282,8 @@ const Diagnosis = () => {
                       <p>No diagnoses found</p>
                     ) : (
                       diagnoses.data.map((diagnosis) => (
-                        <div 
-                          key={diagnosis.id} 
+                        <div
+                          key={diagnosis.id}
                           className="bg-light p-2 rounded border mt-3"
                         >
                           <h6 className="fw-bold mb-2">{diagnosis.diagnosis_body_part}</h6>
@@ -347,11 +359,6 @@ const Diagnosis = () => {
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Historic Diagnosis Tab Content */}
-          <div className="tab-pane fade" id="historic">
-            <HistoricDiagnosis />
           </div>
 
           {/* Medications Tab Content */}
