@@ -1,43 +1,41 @@
-import React from 'react'
+import React from 'react';
 
 const DischargeSummary = () => {
     return (
         <div className="container my-5">
             <h5 className="fw-semibold mb-4">Discharge Summary</h5>
+
             {/* Pet Info */}
             <div className="card border p-4 mb-4">
                 <h6 className="fw-bold mb-3">Pet Information</h6>
                 <div className="row g-3">
                     <div className="col-md-4">
                         <label className="form-label text-muted">Pet Name</label>
-                        <input className="form-control" defaultValue="Max" readOnly="" />
+                        <input className="form-control" defaultValue="Max" />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Species/Breed</label>
-                        <input
-                            className="form-control"
-                            defaultValue="Dog / Labrador"
-                            readOnly=""
-                        />
+                        <input className="form-control" defaultValue="Dog / Labrador" />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Age</label>
-                        <input className="form-control" defaultValue={5} readOnly="" />
+                        <input className="form-control" defaultValue={5} />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Gender</label>
-                        <input className="form-control" defaultValue="Male" readOnly="" />
+                        <input className="form-control" defaultValue="Male" />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Owner</label>
-                        <input className="form-control" defaultValue="John Doe" readOnly="" />
+                        <input className="form-control" defaultValue="John Doe" />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Patient ID</label>
-                        <input className="form-control" defaultValue="PT-1025" readOnly="" />
+                        <input className="form-control" defaultValue="PT-1025" />
                     </div>
                 </div>
             </div>
+
             {/* Treatment Summary */}
             <div className="card border p-4 mb-4">
                 <h6 className="fw-bold mb-3">Treatment Summary</h6>
@@ -48,14 +46,13 @@ const DischargeSummary = () => {
                     </div>
                     <div className="col-md-6">
                         <label className="form-label text-muted">Discharge Date</label>
-                        <input className="form-control" type="date" defaultValue="2025-06-27" />
+                        <input type="date" className="form-control" defaultValue="2025-06-27" />
                     </div>
                     <div className="col-12">
                         <label className="form-label text-muted">Primary Diagnosis</label>
                         <input
                             className="form-control"
                             defaultValue="Acute Gastroenteritis with mild dehydration"
-                            readOnly=""
                         />
                     </div>
                 </div>
@@ -81,6 +78,7 @@ const DischargeSummary = () => {
                     </ul>
                 </div>
             </div>
+
             {/* Medication Details */}
             <div className="card border p-4 mb-4">
                 <h6 className="fw-bold mb-3">Medication Details</h6>
@@ -95,24 +93,25 @@ const DischargeSummary = () => {
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Metronidazole</td>
-                                <td>250mg</td>
-                                <td>Twice a day</td>
+                                <td><input className="form-control" defaultValue="Metronidazole" /></td>
+                                <td><input className="form-control" defaultValue="250mg" /></td>
+                                <td><input className="form-control" defaultValue="Twice a day" /></td>
                             </tr>
                             <tr>
-                                <td>Ondansetron</td>
-                                <td>4mg</td>
-                                <td>Once a day</td>
+                                <td><input className="form-control" defaultValue="Ondansetron" /></td>
+                                <td><input className="form-control" defaultValue="4mg" /></td>
+                                <td><input className="form-control" defaultValue="Once a day" /></td>
                             </tr>
                             <tr>
-                                <td>Sucralfate</td>
-                                <td>500mg</td>
-                                <td>Before meals</td>
+                                <td><input className="form-control" defaultValue="Sucralfate" /></td>
+                                <td><input className="form-control" defaultValue="500mg" /></td>
+                                <td><input className="form-control" defaultValue="Before meals" /></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+
             {/* Care Instructions */}
             <div className="card border p-4 mb-4">
                 <h6 className="fw-bold mb-3">Care Instructions</h6>
@@ -135,44 +134,30 @@ const DischargeSummary = () => {
                     </li>
                 </ul>
             </div>
+
             {/* Follow-up Details */}
             <div className="card border p-4 mb-4">
                 <h6 className="fw-bold mb-3">Follow-up Details</h6>
                 <div className="row g-3">
                     <div className="col-md-6">
                         <label className="form-label text-muted">Next Appointment</label>
-                        <input
-                            className="form-control"
-                            type="datetime-local"
-                            defaultValue="2025-07-01T10:00"
-                        />
+                        <input className="form-control" type="datetime-local" defaultValue="2025-07-01T10:00" />
                     </div>
                     <div className="col-md-6">
                         <label className="form-label text-muted">Emergency Contact</label>
-                        <input
-                            className="form-control"
-                            type="tel"
-                            defaultValue="+91-9876543210"
-                        />
+                        <input className="form-control" type="tel" defaultValue="+91-9876543210" />
                     </div>
                 </div>
             </div>
+
             {/* Veterinarian Info */}
             <div className="card border p-4 mb-4 d-flex justify-content-between align-items-center flex-md-row flex-column">
                 <div className="mb-3 mb-md-0">
                     <h6 className="fw-bold mb-2">Veterinarian Information</h6>
                     <div>
                         <label className="form-label text-muted">Treating Veterinarian</label>
-                        <input
-                            className="form-control mb-2"
-                            defaultValue="Dr. Sarah Johnson"
-                            readOnly=""
-                        />
-                        <input
-                            className="form-control"
-                            defaultValue="License No: VET2024-8756"
-                            readOnly=""
-                        />
+                        <input className="form-control mb-2" defaultValue="Dr. Sarah Johnson" />
+                        <input className="form-control" defaultValue="License No: VET2024-8756" />
                     </div>
                 </div>
                 <div className="text-center">
@@ -181,23 +166,18 @@ const DischargeSummary = () => {
                         alt="Digital Signature"
                         style={{ width: 120 }}
                     />
-                    <p className="small text-muted mt-1 mb-0">
-                        Digital Signature &amp; Stamp
-                    </p>
+                    <p className="small text-muted mt-1 mb-0">Digital Signature &amp; Stamp</p>
                 </div>
             </div>
+
             {/* Print Button */}
             <div className="text-end">
-                <button
-                    className="btn px-4"
-                    style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                >
+                <button className="btn px-4" style={{ backgroundColor: "#4a90a4", color: "#fff" }}>
                     Print
                 </button>
             </div>
         </div>
+    );
+};
 
-    )
-}
-
-export default DischargeSummary
+export default DischargeSummary;
