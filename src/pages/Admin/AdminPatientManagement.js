@@ -33,6 +33,15 @@ const AdminPatientManagement = () => {
     }
   };
 
+  const [preview, setPreview] = useState(null);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setPreview(URL.createObjectURL(file));
+    }
+  };
+
   return (
     <>
       <div className="container py-4 mt-5">
@@ -392,18 +401,37 @@ const AdminPatientManagement = () => {
                 <div className="container">
                   <div className="pet-form-container">
                     <form id="petRegistrationForm">
-                      <div className="pet-upload-photo">
-                        <label htmlFor="pet-photo" id="photo-label">
-                          <i className="bi bi-camera-fill fs-3" />
-                        </label>
-                        <input
-                          type="file"
-                          id="pet-photo"
-                          accept="image/*"
-                          hidden=""
-                        />
+                      <div className="text-center">
+                        <div className="pet-upload-photo position-relative">
+                          <label htmlFor="pet-photo" id="photo-label" className="d-inline-block">
+                            {preview ? (
+                              <img
+                                src={preview}
+                                alt="Staff"
+                                className="rounded-circle"
+                                style={{ width: 100, height: 100, objectFit: "cover" }}
+                              />
+                            ) : (
+                              <div
+                                className="d-flex align-items-center justify-content-center rounded-circle border border-2 border-dashed"
+                                style={{ width: 100, height: 100 }}
+                              >
+                                <i className="bi bi-camera-fill fs-3" />
+                              </div>
+                            )}
+                          </label>
+
+                          <input
+                            type="file"
+                            id="pet-photo"
+                            accept="image/*"
+                            hidden
+                            onChange={handleImageChange}
+                          />
+                        </div>
+
+                        <p className="text-center mt-2">Upload Staff photo</p>
                       </div>
-                      <p className="text-center">Upload pet photo</p>
                       <div className="row">
                         <div className="col mb-3">
                           <label className="form-label">Pet Name</label>
