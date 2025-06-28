@@ -235,12 +235,22 @@ const Medication = () => {
                           backgroundColor: "#e0e0e0",
                           padding: 10,
                           fontWeight: "bold",
-                          fontSize: 12
+                          fontSize: 12,
+                          display: "flex",
+                          justifyContent: "space-between"
                         }}
                       >
                         KEEP AWAY FROM CHILDREN
                         <br />
                         FOR VETERINARY USE ONLY!
+                        <div>
+                          <img
+                            src="https://i.ibb.co/Xk758LS2/Visionary-Vet-Services-Logo-Black.png"
+                            alt=""
+                            width="50px"
+                            style={{ transform: "rotate(180deg)" }}
+                          />
+                        </div>
                       </div>
                       {/* Main Label Content */}
                       <div style={{ flex: 1, padding: 10 }}>
@@ -255,9 +265,9 @@ const Medication = () => {
                           }}
                         >
                           <div>
-                            <strong>Lucky Animal Hospital</strong>
+                            <strong>Visionary Vet Services</strong>
                             <br />
-                            701 Pine Street
+                            17829 Murdock Cir, Port Charlotte, FL 33948
                             <br />
                             Dr. Max Owidhertzt
                           </div>
@@ -311,6 +321,7 @@ const Medication = () => {
                         </div>
                       </div>
                     </div>
+
 
                     <div className="d-flex justify-content-end gap-2 mt-3">
                       <button
