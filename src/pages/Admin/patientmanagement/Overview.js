@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import History from "./History";
 import Medication from "./Medication";
 import OcularExamFinding from "./OcularExamFinding";
@@ -6,6 +6,8 @@ import AdditionalDiagnosis from "./AdditionalDiagnosis";
 import Refferals from "./Refferals";
 import { Link, useSearchParams } from "react-router-dom";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
+import Diagnosis from "./Diagnosis";
+import DoctorNotes from "./DoctorNotes";
 
 const Overview = () => {
   const [param] = useSearchParams();
@@ -14,6 +16,13 @@ const Overview = () => {
     skip: !patientId,
   });
   console.log({ data: getPatient?.data?.data });
+
+  const goToTab = (tabId) => {
+    const tabTrigger = document.querySelector(`[data-bs-toggle="pill"][href="#${tabId}"]`);
+    if (tabTrigger) {
+      tabTrigger.click(); // triggers Bootstrap's tab behavior
+    }
+  };
 
   return (
     <>
@@ -86,7 +95,7 @@ const Overview = () => {
                 <a
                   className="nav-link text-secondary"
                   data-bs-toggle="pill"
-                  href="#medications"
+                  href="#diagnosis"
                 >
                   Diagnosis
                 </a>
@@ -95,7 +104,7 @@ const Overview = () => {
                 <a
                   className="nav-link text-secondary"
                   data-bs-toggle="pill"
-                  href="#medications"
+                  href="#doctornotes"
                 >
                   Doctor’s Notes
                 </a>
@@ -227,6 +236,8 @@ const Overview = () => {
                     <span className="pet-details-badge pet-details-badge-success fw-semibold">
                       Active
                     </span>
+                    <br />
+                    <button type="button" class="btn text-white mt-3" data-bs-toggle="modal" data-bs-target="#emergencymodal" style={{ backgroundColor: "#4a90a4" }}>Add Emergency Contact</button>
                   </div>
                   <hr />
                   <div className="pet-info mx-3">
@@ -240,8 +251,8 @@ const Overview = () => {
                       <strong>5 years</strong>
                     </div>
                     <div className="d-flex justify-content-between mb-2">
-                      <span className="text-muted">Weight:</span>
-                      <strong>12.5 kg</strong>
+                      <span className="text-muted">Pet Weight (initial):</span>
+                      <strong>12.5</strong>
                     </div>
                     <div className="d-flex justify-content-between mb-2">
                       <span className="text-muted">DOB:</span>
@@ -268,15 +279,15 @@ const Overview = () => {
                   <div className="mx-3 mb-3">
                     <h6 className="mb-3">Owner Information</h6>
                     <p className="d-flex justify-content-between">
-                      <span className="text-muted">Name:</span>
+                      <span className="text-muted">Owner Name:</span>
                       <strong>John Doe</strong>
                     </p>
                     <p className="d-flex justify-content-between">
-                      <span className="text-muted">Phone:</span>
-                      <strong>+91-9876543210</strong>
+                      <span className="text-muted">Owner number:</span>
+                      <strong>333-333-3333</strong>
                     </p>
                     <p className="d-flex justify-content-between">
-                      <span className="text-muted">Email:</span>
+                      <span className="text-muted">Owner mailing address:</span>
                       <strong>john@example.com</strong>
                     </p>
                   </div>
@@ -300,15 +311,15 @@ const Overview = () => {
                       >
                         <div className="accordion-body">
                           <p className="d-flex justify-content-between">
-                            <span className="text-muted">Name:</span>
+                            <span className="text-muted">Office name:</span>
                             <strong>Dr. Emily Smith</strong>
                           </p>
                           <p className="d-flex justify-content-between">
-                            <span className="text-muted">Phone:</span>
-                            <strong>+91-9123456789</strong>
+                            <span className="text-muted">Office email address:</span>
+                            <strong>emily@gmail.com</strong>
                           </p>
                           <p className="d-flex justify-content-between">
-                            <span className="text-muted">Email:</span>
+                            <span className="text-muted">Office mailing address:</span>
                             <strong>emily@clinic.com</strong>
                           </p>
                         </div>
@@ -324,7 +335,7 @@ const Overview = () => {
                   <div className="card-body">
                     <h6 className="card-title mb-4">Quick Actions</h6>
                     <div className="pet-details-action-grid">
-                      <a
+                      <Link to="/admin/appointment"
                         routerlink="/admin/appointment"
                         className="pet-details-action-card pet-details-action-blue"
                       >
@@ -332,10 +343,11 @@ const Overview = () => {
                           <i className="bi bi-calendar-plus-fill" />
                         </div>
                         <div>Schedule Appointment</div>
-                      </a>
+                      </Link>
                       <a
                         className="pet-details-action-card pet-details-action-green"
                         style={{ cursor: "pointer" }}
+                        onClick={() => goToTab('medications')}
                       >
                         <div className="pet-details-action-icon">
                           <i className="bi bi-journal-plus" />
@@ -345,13 +357,15 @@ const Overview = () => {
                       <a
                         className="pet-details-action-card pet-details-action-purple"
                         style={{ cursor: "pointer" }}
+                        onClick={() => goToTab('medications')}
+
                       >
                         <div className="pet-details-action-icon">
                           <i className="bi bi-file-medical" />
                         </div>
                         <div>Prescription</div>
                       </a>
-                      <a
+                      <Link to="/admin/laboratory-management"
                         routerlink="/admin/laboratory_mangement"
                         className="pet-details-action-card pet-details-action-yellow"
                       >
@@ -359,10 +373,12 @@ const Overview = () => {
                           <i className="bi bi-file-earmark-text" />
                         </div>
                         <div>Request Lab Test</div>
-                      </a>
+                      </Link>
                       <a
                         routerlink="/admin/comminucation"
                         className="pet-details-action-card pet-details-action-red"
+                        data-bs-toggle="modal" data-bs-target="#showemergencymodal"
+                        style={{cursor: "pointer"}}
                       >
                         <div className="pet-details-action-icon">
                           <i className="fa-solid fa-truck-medical" />
@@ -372,6 +388,7 @@ const Overview = () => {
                       <a
                         className="pet-details-action-card pet-details-action-history"
                         style={{ cursor: "pointer" }}
+                        onClick={() => goToTab('history')}
                       >
                         <div className="pet-details-action-icon">
                           <i className="fa-solid fa-clock-rotate-left" />
@@ -458,9 +475,91 @@ const Overview = () => {
             <AdditionalDiagnosis />
           </div>
 
+          {/* Diagnosis Tab Content */}
+          <div className="tab-pane fade" id="diagnosis">
+            <Diagnosis />
+          </div>
+
+          {/* Doctor Notes Tab Content */}
+          <div className="tab-pane fade" id="doctornotes">
+            <DoctorNotes />
+          </div>
+
           {/* Recheck Recommendations Tab Content */}
           <div className="tab-pane fade" id="referrals">
             <Refferals />
+          </div>
+        </div>
+
+        {/* <!--Emergency Modal --> */}
+        <div class="modal fade" id="emergencymodal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Add Emergency Contact</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <form>
+                  <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">First name</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Last name</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Cell phone number</label>
+                    <input type="tel" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Secondary number</label>
+                    <input type="tel" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" />
+                  </div>
+                  <div className="d-flex justify-content-end">
+                    <button type="button" class="btn text-white me-3" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
+                    <button type="submit" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* <!--Show Emergency Modal --> */}
+        <div class="modal fade" id="showemergencymodal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Emergency Contact</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div className="medication-card mt-2 card mb-3 p-3">
+                  <div className="notes">
+                    <p>
+                      <strong>First name:</strong> Emily
+                    </p>
+                  </div>
+                  <div className="discription">
+                    <p>
+                      <strong>Last name:</strong> Smith
+                    </p>
+                  </div>
+                  <div className="discription">
+                    <p>
+                      <strong>Cell phone number:</strong> 333-333-3333
+                    </p>
+                  </div>
+                  <div className="discription">
+                    <p>
+                      <strong>Secondary number:</strong> 333-333-3333
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
