@@ -1,7 +1,21 @@
 import React from "react";
 import "./patientmanagement.css";
+import { useGetPetMedicationByIdQuery } from "../../../store/services/petmedicationApi";
+import { useGetVisitsByPatientIdQuery } from "../../../store/services/visitApi";
+import { useSearchParams } from "react-router-dom";
 
 const History = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+  const { data: medication } = useGetPetMedicationByIdQuery(patientId, {
+    skip: !patientId,
+  });
+  const { data: visit, isLoading: visitLoading } = useGetVisitsByPatientIdQuery(
+    patientId,
+    {
+      skip: !patientId,
+    }
+  );
   return (
     <div className="container py-4">
       <div className="row">
