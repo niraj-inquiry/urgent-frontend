@@ -12,10 +12,10 @@ import DoctorNotes from "./DoctorNotes";
 const Overview = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
-  const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+  const { data: getPatient } = useGetPatientByIdQuery(g, {
     skip: !patientId,
   });
-  console.log({ data: getPatient?.data?.data });
+  console.log({ datasssss: getPatient });
 
   const goToTab = (tabId) => {
     const tabTrigger = document.querySelector(`[data-bs-toggle="pill"][href="#${tabId}"]`);
