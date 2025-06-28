@@ -1,6 +1,68 @@
-import React from 'react'
+import React, { useState } from 'react';
+import { useCreateLabSampleMutation, useGetAllLabSamplesQuery } from '../../../store/services/labsampleApi';
 
 const Sample = () => {
+  const { data: samplesData, isLoading, isError, refetch } = useGetAllLabSamplesQuery();
+  const [createLabSample] = useCreateLabSampleMutation();
+  
+  const [formData, setFormData] = useState({
+    sample_id: '',
+    patient_id: '',
+    test_type: '',
+    collection_date: '',
+    collection_method: '',
+    collector_name: '',
+    priority: 'Normal',
+    storage_location: '',
+    notes: '',
+    special_instructions: ''
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await createLabSample(formData).unwrap();
+      
+      setFormData({
+        sample_id: '',
+        patient_id: '',
+        test_type: '',
+        collection_date: '',
+        collection_method: '',
+        collector_name: '',
+        priority: 'Normal',
+        storage_location: '',
+        notes: '',
+        special_instructions: ''
+      });
+      
+      refetch();
+      
+      document.getElementById('modalClose').click();
+    } catch (error) {
+      console.error('Failed to add sample:', error);
+    }
+  };
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
+  if (isLoading) return <div>Loading samples...</div>;
+  if (isError) return <div>Error loading samples</div>;
+
   return (
     <>
       <div className="container py-4">
@@ -26,6 +88,7 @@ const Sample = () => {
               </button>
             </div>
           </div>
+          
           {/* Modal */}
           <div
             className="modal fade"
@@ -42,52 +105,82 @@ const Sample = () => {
                     type="button"
                     className="btn-close"
                     data-bs-dismiss="modal"
+                    id="modalClose"
                   />
                 </div>
                 <div className="modal-body">
-                  <form>
+                  <form onSubmit={handleSubmit}>
                     <div className="row g-3">
                       <div className="col-md-6">
-                        <label className="form-label fw-semibold">
-                          Sample ID
-                        </label>
-                        <input type="text" className="form-control" />
+                        <label className="form-label fw-semibold">Sample ID</label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          name="sample_id"
+                          value={formData.sample_id}
+                          onChange={handleChange}
+                          required
+                        />
                       </div>
                       <div className="col-md-6">
-                        <label className="form-label fw-semibold">
-                          Patient
-                        </label>
-                        <select className="form-select">
-                          <option>Select patient</option>
-                          <option>Tommy</option>
-                          <option>Snowy</option>
-                        </select>
+                        <label className="form-label fw-semibold">Patient ID</label>
+                        <input
+                          type="number"
+                          className="form-control"
+                          name="patient_id"
+                          value={formData.patient_id}
+                          onChange={handleChange}
+                          required
+                          placeholder="Enter patient ID"
+                        />
                       </div>
                       <div className="col-md-6">
-                        <label className="form-label fw-semibold">
-                          Test Type
-                        </label>
-                        <select className="form-select">
-                          <option>Select test type</option>
-                          <option>Blood Test</option>
-                          <option>Urine Analysis</option>
-                          <option>CBC</option>
+                        <label className="form-label fw-semibold">Test Type</label>
+                        <select 
+                          className="form-select"
+                          name="test_type"
+                          value={formData.test_type}
+                          onChange={handleChange}
+                          required
+                        >
+                          <option value="">Select test type</option>
+                          <option value="Blood Test">Blood Test</option>
+                          <option value="Urine Analysis">Urine Analysis</option>
+                          <option value="CBC">CBC</option>
+                          <option value="Biochemistry">Biochemistry</option>
+                          <option value="Microbiology">Microbiology</option>
                         </select>
                       </div>
                       <div className="col-md-6">
                         <label className="form-label fw-semibold">
                           Collection Date &amp; Time
                         </label>
-                        <input type="datetime-local" className="form-control" />
+                        <input 
+                          type="datetime-local" 
+                          className="form-control" 
+                          name="collection_date"
+                          value={formData.collection_date}
+                          onChange={handleChange}
+                          required
+                        />
                       </div>
                       <div className="col-md-6">
                         <label className="form-label fw-semibold">
                           Collection Method
                         </label>
-                        <select className="form-select">
-                          <option>Select method</option>
-                          <option>Manual</option>
-                          <option>Automated</option>
+                        <select 
+                          className="form-select"
+                          name="collection_method"
+                          value={formData.collection_method}
+                          onChange={handleChange}
+                          required
+                        >
+                          <option value="">Select method</option>
+                          <option value="Venipuncture">Venipuncture</option>
+                          <option value="Cystocentesis">Cystocentesis</option>
+                          <option value="Manual">Manual</option>
+                          <option value="Automated">Automated</option>
+                          <option value="Swab">Swab</option>
                         </select>
                       </div>
                       <div className="col-md-6">
@@ -98,12 +191,14 @@ const Sample = () => {
                           type="text"
                           className="form-control"
                           placeholder="Enter collector name"
+                          name="collector_name"
+                          value={formData.collector_name}
+                          onChange={handleChange}
+                          required
                         />
                       </div>
                       <div className="col-12">
-                        <label className="form-label fw-semibold">
-                          Priority
-                        </label>
+                        <label className="form-label fw-semibold">Priority</label>
                         <div className="d-flex gap-3">
                           <div className="form-check">
                             <input
@@ -111,12 +206,11 @@ const Sample = () => {
                               type="radio"
                               name="priority"
                               id="normal"
-                              defaultChecked=""
+                              value="Normal"
+                              checked={formData.priority === 'Normal'}
+                              onChange={handleChange}
                             />
-                            <label
-                              className="form-check-label"
-                              htmlFor="normal"
-                            >
+                            <label className="form-check-label" htmlFor="normal">
                               Normal
                             </label>
                           </div>
@@ -126,12 +220,26 @@ const Sample = () => {
                               type="radio"
                               name="priority"
                               id="urgent"
+                              value="Urgent"
+                              checked={formData.priority === 'Urgent'}
+                              onChange={handleChange}
                             />
-                            <label
-                              className="form-check-label"
-                              htmlFor="urgent"
-                            >
+                            <label className="form-check-label" htmlFor="urgent">
                               Urgent
+                            </label>
+                          </div>
+                          <div className="form-check">
+                            <input
+                              className="form-check-input"
+                              type="radio"
+                              name="priority"
+                              id="high"
+                              value="High"
+                              checked={formData.priority === 'High'}
+                              onChange={handleChange}
+                            />
+                            <label className="form-check-label" htmlFor="high">
+                              High
                             </label>
                           </div>
                         </div>
@@ -144,6 +252,10 @@ const Sample = () => {
                           type="text"
                           className="form-control"
                           placeholder="Enter location"
+                          name="storage_location"
+                          value={formData.storage_location}
+                          onChange={handleChange}
+                          required
                         />
                       </div>
                       <div className="col-12">
@@ -154,7 +266,9 @@ const Sample = () => {
                           className="form-control"
                           rows={2}
                           placeholder="Enter notes or comments"
-                          defaultValue={""}
+                          name="notes"
+                          value={formData.notes}
+                          onChange={handleChange}
                         />
                       </div>
                       <div className="col-12">
@@ -165,7 +279,9 @@ const Sample = () => {
                           className="form-control"
                           rows={2}
                           placeholder="Enter special instructions"
-                          defaultValue={""}
+                          name="special_instructions"
+                          value={formData.special_instructions}
+                          onChange={handleChange}
                         />
                       </div>
                     </div>
@@ -191,7 +307,8 @@ const Sample = () => {
               </div>
             </div>
           </div>
-          {/* Static Table */}
+          
+          {/* Samples Table */}
           <div className="table-responsive mt-4">
             <table className="table table-bordered align-middle">
               <thead>
@@ -200,32 +317,32 @@ const Sample = () => {
                   <th>Patient Name</th>
                   <th>Test Type</th>
                   <th>Collection Date</th>
+                  <th>Priority</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>SAM-2024-001</td>
-                  <td>Tommy</td>
-                  <td>Blood Test</td>
-                  <td>2024-01-25 10:00</td>
-                </tr>
-                <tr>
-                  <td>SAM-2024-002</td>
-                  <td>Snowy</td>
-                  <td>Urine Analysis</td>
-                  <td>2024-01-25 11:00</td>
-                </tr>
-                <tr>
-                  <td>SAM-2024-003</td>
-                  <td>Bruno</td>
-                  <td>CBC</td>
-                  <td>2024-01-26 09:30</td>
-                </tr>
+                {samplesData?.data?.map(sample => (
+                  <tr key={sample.id}>
+                    <td>{sample.sample_id}</td>
+                    <td>{sample.patient_name || `Patient ${sample.patient_id}`}</td>
+                    <td>{sample.test_type}</td>
+                    <td>{formatDate(sample.collection_date)}</td>
+                    <td>
+                      <span className={`badge ${
+                        sample.priority === 'High' || sample.priority === 'Urgent' 
+                          ? 'bg-danger' 
+                          : 'bg-success'
+                      }`}>
+                        {sample.priority}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
           <div className="d-flex justify-content-between mt-2">
-            <p>Showing 1 to 3 of 3 results</p>
+            <p>Showing {samplesData?.data?.length || 0} results</p>
             <nav>
               <ul className="pagination pagination-sm mb-0">
                 <li className="page-item active">
@@ -240,4 +357,4 @@ const Sample = () => {
   );
 }
 
-export default Sample
+export default Sample;

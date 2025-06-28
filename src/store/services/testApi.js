@@ -50,5 +50,7 @@ export const testApi = createApi({
 });
 
 export const {
-  
+  useCreateTestMutation, 
+  useGetAllTestsQuery, 
+  useUpdateTestMutation 
 } = testApi;

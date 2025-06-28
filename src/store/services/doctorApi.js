@@ -26,4 +26,4 @@ export const doctorApi = createApi({
   }),
 });
 
-export const {useGetAllDoctorsQuery, useGetDoctorByIdQuery} = doctorApi;
+export const { useGetAllDoctorsQuery, useGetDoctorByIdQuery } = doctorApi;
