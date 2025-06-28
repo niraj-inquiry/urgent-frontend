@@ -5,9 +5,12 @@ import DoctorNotes from "./DoctorNotes";
 import PetInformation from "./PetInformation";
 import RecheckRecommendation from "./RecheckRecommendation";
 import "./diagnosistabs.css"
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 const Diagnosis = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -39,7 +42,11 @@ const Diagnosis = () => {
           <div className="col-md-4 d-flex align-items-end justify-content-end">
             <a href="/admin/comminucation">
               <Link to="/admin/communication">
-                <button type="button" className="btn text-white" style={{backgroundColor: "#4a90a4"}}>
+                <button
+                  type="button"
+                  className="btn text-white"
+                  style={{ backgroundColor: "#4a90a4" }}
+                >
                   <i className="fa-solid fa-phone-flip me-1" />
                   <span className="fw-semibold">Contact</span>
                 </button>

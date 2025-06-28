@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import { useGetAllPatientsQuery } from "../../store/services/patientApi";
 import api from "../../api/api";
 import imgpath from "../../api/imagepath";
+import { Box, CircularProgress } from "@mui/material";
 
 const AdminDiagnosisManagement = () => {
-  const { data: getPatientList } = useGetAllPatientsQuery();
+  const { data: getPatientList, isLoading } = useGetAllPatientsQuery();
   console.log({ data: getPatientList?.data?.data });
 
   return (
@@ -39,47 +40,55 @@ const AdminDiagnosisManagement = () => {
                   </thead>
                   <tbody>
                     {/* Static Row 1 */}
-                    {getPatientList?.data?.data?.map((item, index) => (
-                      <tr key={index}>
-                        <td>
-                          {item?.pet_image ? (
-                            <img
-                              src={`${imgpath}${item?.pet_image}`}
-                              alt="pet"
-                              className="img-fluid me-2"
-                              style={{
-                                width: 40,
-                                height: 40,
-                                borderRadius: "50%",
-                              }}
-                            />
-                          ) : (
-                            <img
-                              src="https://i.ibb.co/yFYxCzRM/download.jpg"
-                              alt="pet"
-                              className="img-fluid me-2"
-                              style={{
-                                width: 40,
-                                height: 40,
-                                borderRadius: "50%",
-                              }}
-                            />
-                          )}
-                          <span>{item?.pet_name}</span>
-                        </td>
-                        <td>{item?.name}</td>
-                        <td>{item?.phone_number}</td>
-                        <td>{item?.pet_gender}</td>
-                        <td style={{ cursor: "pointer" }}>
-                          <Link to="/admin/diagnosis-details">
-                            <i
-                              className="fa-solid fa-eye"
-                              style={{ color: "#4a90a4" }}
-                            />
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
+                    {isLoading ? (
+                      <Box sx={{ display: "flex" }}>
+                        <CircularProgress />
+                      </Box>
+                    ) : (
+                      getPatientList?.data?.data?.map((item, index) => (
+                        <tr key={index}>
+                          <td>
+                            {item?.pet_image ? (
+                              <img
+                                src={`${imgpath}${item?.pet_image}`}
+                                alt="pet"
+                                className="img-fluid me-2"
+                                style={{
+                                  width: 40,
+                                  height: 40,
+                                  borderRadius: "50%",
+                                }}
+                              />
+                            ) : (
+                              <img
+                                src="https://i.ibb.co/yFYxCzRM/download.jpg"
+                                alt="pet"
+                                className="img-fluid me-2"
+                                style={{
+                                  width: 40,
+                                  height: 40,
+                                  borderRadius: "50%",
+                                }}
+                              />
+                            )}
+                            <span>{item?.pet_name}</span>
+                          </td>
+                          <td>{item?.name}</td>
+                          <td>{item?.phone_number}</td>
+                          <td>{item?.pet_gender}</td>
+                          <td style={{ cursor: "pointer" }}>
+                            <Link
+                              to={`/admin/diagnosis-details?patientId=${item?.id}`}
+                            >
+                              <i
+                                className="fa-solid fa-eye"
+                                style={{ color: "#4a90a4" }}
+                              />
+                            </Link>
+                          </td>
+                        </tr>
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>

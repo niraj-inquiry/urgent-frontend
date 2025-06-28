@@ -18,6 +18,7 @@ import { testApi } from "./services/testApi";
 import { appointmentApi } from "./services/appointmentApi";
 import { doctordashboardApi } from "./services/doctordashboardApi";
 import { doctornotesApi } from "./services/doctornotesApi";
+import { attendenceApi } from "./services/attendenceApi";
 export const store = configureStore({
   reducer: {
     admin: adminReducer,
@@ -39,6 +40,7 @@ export const store = configureStore({
     [laboratoryinventoryApi.reducerPath]: laboratoryinventoryApi.reducer,
     [petmedicationApi.reducerPath]: petmedicationApi.reducer,
     [testApi.reducerPath]: testApi.reducer,
+    [attendenceApi.reducerPath]: attendenceApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -61,5 +63,6 @@ export const store = configureStore({
       laboratoryinventoryApi.middleware,
       petmedicationApi.middleware,
       testApi.middleware,
+      attendenceApi.middleware,
     ]),
 });
