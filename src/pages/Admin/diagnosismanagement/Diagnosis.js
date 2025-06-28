@@ -39,21 +39,9 @@ const Diagnosis = () => {
               <p className="text-muted mb-2">ID: P-12345</p>
             </div>
           </div>
-          <div className="col-md-4 d-flex align-items-end justify-content-end">
-            <a href="/admin/comminucation">
-              <Link to="/admin/communication">
-                <button
-                  type="button"
-                  className="btn text-white"
-                  style={{ backgroundColor: "#4a90a4" }}
-                >
-                  <i className="fa-solid fa-phone-flip me-1" />
-                  <span className="fw-semibold">Contact</span>
-                </button>
-              </Link>
-            </a>
-          </div>
         </div>
+
+
         <div className="pet-details-nav mb-4">
           <div className="d-flex flex-wrap">
             <ul className="nav nav-pills">
@@ -283,7 +271,6 @@ const Diagnosis = () => {
             <PetInformation />
           </div>
 
-          {/* Recheck Recommendations Tab Content */}
           <div className="tab-pane fade" id="recommendations">
             <RecheckRecommendation />
           </div>

@@ -20,26 +20,48 @@ const Medication = () => {
           </div>
           <hr />
           {/* Current Medications (Static) */}
-          <div className="medication-card mt-4 card p-3">
-            <div className="d-flex justify-content-between">
-              <div className="medication-title">Amoxicillin</div>
-            </div>
-            <div className="medication-details">250mg - Oral - Twice daily</div>
-            <div className="medication-details mt-2">
-              <i className="fa-solid fa-file-lines me-2 medication-actions" />
-              Take after meals for 5 days.
-            </div>
-          </div>
-          <div className="medication-card mt-3 card p-3">
-            <div className="d-flex justify-content-between">
-              <div className="medication-title">Paracetamol</div>
-            </div>
-            <div className="medication-details">
-              500mg - Injection - Once daily
-            </div>
-            <div className="medication-details mt-2">
-              <i className="fa-solid fa-file-lines me-2 medication-actions" />
-              Monitor temperature after administration.
+          {/* Active Medications */}
+          <div>
+            <h5 className="my-2">Active Medications</h5>
+            <div className="row mb-4">
+              <div className="col-md-4">
+                <div className="card mb-3 shadow-sm">
+                  <div className="card-body">
+                    <div className="d-flex justify-content-between">
+                      <div>
+                        <input
+                          type="checkbox"
+                          className="form-check-input me-2"
+                        />
+                        <strong>Paracetamol</strong>
+                        <p className="mb-1 small text-muted">Take after food</p>
+                      </div>
+                      <div>
+                        <span className="badge active-badge ms-2">Active</span>
+                      </div>
+                    </div>
+                    <hr />
+                    <div className="d-flex justify-content-between">
+                      <div>
+                        Prescribed: <br />
+                        <strong>06/20/2025</strong>
+                      </div>
+                      <div>
+                        Price: <br />
+                        <strong>$12.00</strong>
+                      </div>
+                    </div>
+                    <div className="d-flex justify-content-between my-3">
+                      <span className="badge paid mt-1">Paid</span>
+                      <div className="icons" style={{ cursor: "pointer" }}>
+                        <i className="fa-solid fa-print text-success" />
+                        <i className="fa-solid fa-circle-info text-primary mx-2" />
+                        <i className="fa-solid fa-ellipsis-vertical text-dark" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           {/* Medication History */}
@@ -52,6 +74,7 @@ const Medication = () => {
                     <th>Medication</th>
                     <th>Dosage</th>
                     <th>Frequency</th>
+                    <th> Date Prescribed</th>
                     <th>Print Label</th>
                   </tr>
                 </thead>
@@ -60,6 +83,7 @@ const Medication = () => {
                     <td>Amoxicillin</td>
                     <td>250mg - Oral</td>
                     <td>Twice daily</td>
+                    <td>06/17/2020</td>
                     <td>
                       <button
                         className="btn btn-sm text-white"
@@ -73,6 +97,7 @@ const Medication = () => {
                     <td>Paracetamol</td>
                     <td>500mg - Injection</td>
                     <td>Once daily</td>
+                    <td>06/17/2020</td>
                     <td>
                       <button
                         className="btn btn-sm text-white"
@@ -96,8 +121,8 @@ const Medication = () => {
         aria-labelledby="addMedicationModalLabel"
         aria-hidden="true"
       >
-        <div className="modal-dialog modal-lg">
-          <div className="modal-content">
+        <div className="modal-dialog modal-lg modal-dialog-centered">
+          <div className="modal-content mt-5">
             <div className="modal-header">
               <h4 className="modal-title" id="addMedicationModalLabel">
                 Add Medication
@@ -184,11 +209,101 @@ const Medication = () => {
                       defaultValue={""}
                     />
                     <h6 className="fw-bold mb-3">Label Preview</h6>
-                    <div className="label-preview mb-4">
-                      <i className="fa-solid fa-tag" />
-                      <pre>Amoxicillin - 250mg - Oral - Twice daily</pre>
+                    <div
+                      style={{
+                        display: "flex",
+                        fontFamily: "Arial, sans-serif",
+                        border: "2px solid #000",
+                        width: "100%",
+                        height: "auto"
+                      }}
+                    >
+                      {/* Left Vertical Warning */}
+                      <div
+                        style={{
+                          writingMode: "vertical-rl",
+                          transform: "rotate(180deg)",
+                          backgroundColor: "#e0e0e0",
+                          padding: 10,
+                          fontWeight: "bold",
+                          fontSize: 12
+                        }}
+                      >
+                        KEEP AWAY FROM CHILDREN
+                        <br />
+                        FOR VETERINARY USE ONLY!
+                      </div>
+                      {/* Main Label Content */}
+                      <div style={{ flex: 1, padding: 10 }}>
+                        {/* Header */}
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            fontSize: 13,
+                            borderBottom: "1px solid #000",
+                            paddingBottom: 5
+                          }}
+                        >
+                          <div>
+                            <strong>Lucky Animal Hospital</strong>
+                            <br />
+                            701 Pine Street
+                            <br />
+                            Dr. Max Owidhertzt
+                          </div>
+                          <div style={{ textAlign: "right" }}>
+                            (555) 555-5555
+                            <br />
+                            <strong>Date:</strong> 06/28/2025
+                          </div>
+                        </div>
+                        {/* Medication Info */}
+                        <div style={{ marginTop: 10 }}>
+                          <strong>
+                            <i>Amoxicillin</i>
+                          </strong>{" "}
+                          &nbsp;&nbsp;&nbsp;&nbsp; <strong>QTY:</strong> 30
+                          <br />
+                          <br />
+                          <div
+                            style={{
+                              border: "1px solid #000",
+                              padding: 5,
+                              width: "60%",
+                              display: "inline-block",
+                              fontSize: 13
+                            }}
+                          >
+                            <strong>Give 1 tablet orally twice daily</strong>
+                            <br />
+                            Take with food
+                          </div>
+                          {/* Expiration and Refill */}
+                          <div
+                            style={{
+                              float: "right",
+                              border: "1px solid #000",
+                              padding: 5,
+                              fontSize: 13
+                            }}
+                          >
+                            <strong>Expires:</strong> 08/15/2025
+                            <br />
+                            <strong>Refills:</strong> 2
+                          </div>
+                        </div>
+                        {/* Pet Info */}
+                        <div style={{ marginTop: 40, fontSize: 13 }}>
+                          <strong>Buddy</strong>
+                          <br />
+                          Sarah Johnson&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                          <strong>Sp:</strong> Canine
+                        </div>
+                      </div>
                     </div>
-                    <div className="d-flex justify-content-end gap-2">
+
+                    <div className="d-flex justify-content-end gap-2 mt-3">
                       <button
                         className="btn"
                         data-bs-dismiss="modal"

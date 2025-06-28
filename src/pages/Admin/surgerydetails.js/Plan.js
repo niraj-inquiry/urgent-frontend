@@ -112,6 +112,15 @@ const Plan = () => {
                     />
                 </div>
             </div>
+            {/* Assessment Comments */}
+            <div className="my-4">
+                <label className="form-label fw-semibold">Additional Comments</label>
+                <textarea
+                    className="form-control"
+                    rows={4}
+                    placeholder="Enter additional comments..."
+                />
+            </div>
             {/* Buttons */}
             <div className="d-flex justify-content-end gap-2 mt-4">
                 <button
