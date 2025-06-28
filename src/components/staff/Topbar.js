@@ -53,9 +53,9 @@ const Topbar = () => {
         >
           <MenuIcon />
         </IconButton>
-        <Typography variant="h6" sx={{ flexGrow: 1 }}>
+        {/* <Typography variant="h6" sx={{ flexGrow: 1 }}>
           Pet Bill Management
-        </Typography>
+        </Typography> */}
         <IconButton color="inherit">
           <NotificationsIcon />
         </IconButton>

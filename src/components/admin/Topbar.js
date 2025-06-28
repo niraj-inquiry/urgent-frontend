@@ -15,11 +15,12 @@ import NotificationsIcon from "@mui/icons-material/Notifications";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useDispatch, useSelector } from "react-redux";
 import { setMenu } from "../../store/features/commonSlice";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Topbar = () => {
-	const common = useSelector(state => state.common)
-	const dispatch=useDispatch()
+  const navigate = useNavigate();
+  const common = useSelector((state) => state.common);
+  const dispatch = useDispatch();
   const [anchorEl, setAnchorEl] = React.useState(null);
 
   const handleMenu = (event) => {
@@ -29,9 +30,16 @@ const Topbar = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
-	const handleMenuCollapse = () => {
-	  dispatch(setMenu(!common.menu))
-	}
+  const handleMenuCollapse = () => {
+    dispatch(setMenu(!common.menu));
+  };
+  const handleLogout = () => {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+
+    localStorage.removeItem("role");
+    navigate("/");
+  };
   return (
     <AppBar
       position="fixed"
@@ -54,9 +62,9 @@ const Topbar = () => {
         >
           <MenuIcon />
         </IconButton>
-        <Typography variant="h6" sx={{ flexGrow: 1 }}>
+        {/* <Typography variant="h6" sx={{ flexGrow: 1 }}>
           Pet Bill Management
-        </Typography>
+        </Typography> */}
         <IconButton color="inherit">
           <NotificationsIcon />
         </IconButton>
@@ -92,14 +100,26 @@ const Topbar = () => {
               },
             }}
           >
-            <Link to="/admin/admin-profile" className="text-decoration-none text-dark"><MenuItem>Profile</MenuItem></Link>
-            <Link to="/admin/admin-setting" className="text-decoration-none text-dark"><MenuItem>Setting</MenuItem></Link>
-            <MenuItem sx={{ color: "red" }}>Logout</MenuItem>
+            <Link
+              to="/admin/admin-profile"
+              className="text-decoration-none text-dark"
+            >
+              <MenuItem>Profile</MenuItem>
+            </Link>
+            <Link
+              to="/admin/admin-setting"
+              className="text-decoration-none text-dark"
+            >
+              <MenuItem>Setting</MenuItem>
+            </Link>
+            <MenuItem sx={{ color: "red" }} onClick={() => handleLogout()}>
+              Logout
+            </MenuItem>
           </Menu>
         </Box>
       </Toolbar>
     </AppBar>
   );
-}
+};
 
 export default Topbar;

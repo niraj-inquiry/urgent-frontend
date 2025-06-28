@@ -114,6 +114,9 @@ const OcularExamFinding = () => {
                     placeholder="Enter OS findings"
                   ></textarea>
                 </div>
+                <div className="text-end">
+                  <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
+                </div>
               </div>
             </div>
 
@@ -196,6 +199,9 @@ const OcularExamFinding = () => {
                     </tr>
                   </tbody>
                 </table>
+                <div className="text-end me-1 mt-3">
+                  <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
+                </div>
               </div>
             </div>
             <hr />
@@ -337,6 +343,9 @@ const OcularExamFinding = () => {
                       placeholder="Left eye value"
                     />
                   </div>
+                </div>
+                <div className="text-end me-1 mt-3">
+                  <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
                 </div>
               </div>
             </div>

@@ -1,7 +1,42 @@
-import React from "react";
+import React, { useState } from "react";
 import "../style/appointment.css";
-
+import { useCreateSlotMutation, useGetAllSlotsQuery } from "../../store/services/slotApi";
 const AdminAppointment = () => {
+  const [duration, setDuration] = useState("");
+  const [status, setStatus] = useState("");
+  const [createSlot, { isLoading }] = useCreateSlotMutation();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!duration || !status) {
+      alert("Please select both duration and status");
+      return;
+    }
+
+    const newSlot = {
+      duration,
+      status: status.toLowerCase(),
+    };
+
+    try {
+      await createSlot(newSlot).unwrap();
+      alert("Slot added successfully!");
+      setDuration("");
+      setStatus("");
+      // Close modal
+      const modalEl = document.getElementById("addSlotModal");
+      if (modalEl && window.bootstrap?.Modal) {
+        const modalInstance = window.bootstrap.Modal.getInstance(modalEl);
+        modalInstance?.hide();
+      }
+
+      
+    } catch (error) {
+      console.error("Failed to add slot:", error);
+      alert("Failed to add slot");
+    }
+  };
   return (
     <>
       <div className="appointment">
@@ -147,52 +182,76 @@ const AdminAppointment = () => {
         </div>
       </div>
       {/* Add Slot Modal */}
-      <div className="modal fade" id="addSlotModal" tabIndex={-1}>
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content">
-            <div className="modal-header">
-              <h5 className="modal-title">Add Slot</h5>
-              <button
-                type="button"
-                className="btn-close"
-                data-bs-dismiss="modal"
-              />
-            </div>
-            <div className="modal-body">
-              <form>
-                <div className="mb-3">
-                  <label className="form-label">Duration</label>
-                  <select className="form-select">
-                    <option>Select Duration</option>
-                    <option>15 min</option>
-                    <option>30 min</option>
-                    <option>45 min</option>
-                  </select>
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">Status</label>
-                  <select className="form-select">
-                    <option>Select Status</option>
-                    <option>Open</option>
-                    <option>Close</option>
-                  </select>
-                </div>
-                <div className="modal-footer">
-                  <button className="btn btn-secondary" data-bs-dismiss="modal">
-                    Close
-                  </button>
-                  <button
-                    className="btn"
-                    style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                  >
-                    Add Slot
-                  </button>
-                </div>
-              </form>
-            </div>
+      
+      <div
+      className="modal fade"
+      id="addSlotModal"
+      tabIndex={-1}
+      aria-labelledby="addSlotModalLabel"
+      aria-hidden="true"
+    >
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content">
+          <div className="modal-header">
+            <h5 className="modal-title" id="addSlotModalLabel">
+              Add Slot
+            </h5>
+            <button
+              type="button"
+              className="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div className="modal-body">
+            <form onSubmit={handleSubmit}>
+              <div className="mb-3">
+                <label className="form-label">Duration</label>
+                <select
+                  className="form-select"
+                  value={duration}
+                  onChange={(e) => setDuration(e.target.value)}
+                >
+                  <option>Select Duration</option>
+                  <option>15 min</option>
+                  <option>30 min</option>
+                  <option>45 min</option>
+                </select>
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Status</label>
+                <select
+                  className="form-select"
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value)}
+                >
+                  <option>Select Status</option>
+                  <option>Open</option>
+                  <option>Close</option>
+                </select>
+              </div>
+              <div className="modal-footer">
+                <button
+                  className="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                  type="button"
+                >
+                  Close
+                </button>
+                <button
+                  type="submit"
+                  className="btn"
+                  style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Adding..." : "Add Slot"}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
+    </div>
       {/* Add Appointment Modal */}
       <div className="modal fade" id="appointmentModal" tabIndex={-1}>
         <div className="modal-dialog modal-lg modal-dialog-centered">
