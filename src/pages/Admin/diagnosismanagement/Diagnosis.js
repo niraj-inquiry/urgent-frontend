@@ -114,7 +114,6 @@ const Diagnosis = () => {
           </div>
         </div>
 
-
         <div className="pet-details-nav mb-4">
           <div className="d-flex flex-wrap">
             <ul className="nav nav-pills">
@@ -238,7 +237,10 @@ const Diagnosis = () => {
                         {/* Badge display list */}
                         <div className="mt-2">
                           {diagnosisNames.map((name, index) => (
-                            <span key={index} className="badge bg-primary me-1 mb-1">
+                            <span
+                              key={index}
+                              className="badge bg-primary me-1 mb-1"
+                            >
                               {name}
                               <button
                                 type="button"
@@ -275,10 +277,12 @@ const Diagnosis = () => {
                   <div className="card p-4 mb-4">
                     <h5 className="section-title">Current Diagnoses</h5>
                     {isLoading ? (
-                      <p>Loading diagnoses...</p>
+                      <p>Loading diagnosis...</p>
                     ) : isError ? (
                       <p>Error loading diagnoses</p>
-                    ) : !diagnoses || !diagnoses.data || diagnoses.data.length === 0 ? (
+                    ) : !diagnoses ||
+                      !diagnoses.data ||
+                      diagnoses.data.length === 0 ? (
                       <p>No diagnoses found</p>
                     ) : (
                       diagnoses.data.map((diagnosis) => (
@@ -286,9 +290,15 @@ const Diagnosis = () => {
                           key={diagnosis.id}
                           className="bg-light p-2 rounded border mt-3"
                         >
-                          <h6 className="fw-bold mb-2">{diagnosis.diagnosis_body_part}</h6>
+                          <h6 className="fw-bold mb-2">
+                            {diagnosis.diagnosis_body_part}
+                          </h6>
                           {diagnosis.diagnosis_name.map((name, index) => (
-                            <span key={index} className="badge rounded-pill text-bg-secondary m-1">
+                            <span
+                              key={index}
+                              className="badge rounded-pill text-bg-secondary m-1"
+                              style={{ color: "#000" }}
+                            >
                               {name}
                             </span>
                           ))}
@@ -299,7 +309,8 @@ const Diagnosis = () => {
                           )}
                           <p className="text-muted mt-1 mb-0">
                             <small>
-                              Created: {new Date(diagnosis.created_at).toLocaleString()}
+                              Created:{" "}
+                              {new Date(diagnosis.created_at).toLocaleString()}
                             </small>
                           </p>
                         </div>

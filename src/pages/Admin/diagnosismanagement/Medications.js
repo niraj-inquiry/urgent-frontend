@@ -1,224 +1,402 @@
 import React from "react";
-import "./diagnosistabs.css"
+import "./diagnosistabs.css";
+import { useSearchParams } from "react-router-dom";
+import {
+  useCreatePetMedicationMutation,
+  useGetPetMedicationByIdQuery,
+} from "../../../store/services/petmedicationApi";
+import { useGetAllLaboratoryInventoryQuery } from "../../../store/services/laboratoryinventoryApi";
+import CommonModal from "../../../components/common/modal";
 
 const Medications = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+  const [open, setOpen] = React.useState(false);
+
+  const { data: medication, isLoading } = useGetPetMedicationByIdQuery(
+    patientId,
+    {
+      skip: !patientId,
+    }
+  );
+  const [createPetMedication, { isLoading: isCreating }] =
+    useCreatePetMedicationMutation();
+  const { data: medicine } = useGetAllLaboratoryInventoryQuery();
+  const [form, setForm] = React.useState({
+    medication_name: "",
+    dosage: "",
+    frequency: "Once daily",
+    duration: "",
+    special_instructions: "",
+    prescription_date: new Date().toISOString().slice(0, 10), // YYYY-MM-DD
+    user_id: "",
+  });
+  const totalAmount = Number(form.unitPrice || 0) * Number(form.quantity || 0);
+  console.log({ medication: medication?.data });
+  React.useEffect(() => {
+    setForm((prev) => ({
+      ...prev,
+      user: { id: patientId ? Number(patientId) : "" },
+    }));
+  }, [patientId]);
+
+  // Handle form field changes
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  // Handle Save
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!patientId) return;
+    try {
+      const payload = {
+        medication_name: form.medication_name,
+        dosage: form.dosage,
+        frequency: form.frequency,
+        duration: form.duration,
+        special_instructions: form.special_instructions,
+        prescription_date: form.prescription_date,
+        user_id: Number(patientId),
+      };
+      await createPetMedication(payload).unwrap();
+      setOpen(false);
+      setForm({
+        medication_name: "",
+        dosage: "",
+        frequency: "Once daily",
+        duration: "",
+        special_instructions: "",
+        prescription_date: new Date().toISOString().slice(0, 10),
+        user: { id: patientId ? Number(patientId) : "" },
+      });
+    } catch (error) {
+      console.error("Failed to create medication", error);
+    }
+  };
+
+  // Handle Cancel
+  const handleCancel = () => {
+    setOpen(false);
+    // Optionally reset form here
+  };
+
   return (
     <>
       {/* Medications Tab Content */}
-        <div className="container">
-          {/* Filters and Actions */}
-          <div className="d-flex justify-content-between align-items-center mb-3">
-            <h4>Current Medications</h4>
-            <div>
-              <button className="btn me-2" style={{backgroundColor: "#b8b9b9", color: "white"}}>
-                Print Options
-              </button>
-              <button
-                className="btn fw-semibold text-white"
-                style={{ backgroundColor: "#4a90a4" }}
-                data-bs-toggle="modal"
-                data-bs-target="#addMedicationModal"
-              >
-                + Add Medication
-              </button>
-              {/* Add New Medication Modal */}
-              <div className="modal fade" id="addMedicationModal" role="dialog">
-                <div className="modal-dialog modal-lg modal-dialog-centered" role="document">
-                  <div className="modal-content mt-5">
-                    <div className="modal-header">
-                      <h4>Add Medication</h4>
+      <div className="container">
+        {/* Filters and Actions */}
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h4>Current Medications</h4>
+          <div>
+            <button
+              className="btn me-2"
+              style={{ backgroundColor: "#b8b9b9", color: "white" }}
+            >
+              Print Options
+            </button>
+            <button
+              className="btn fw-semibold text-white"
+              style={{ backgroundColor: "#4a90a4" }}
+              onClick={() => setOpen(true)}
+            >
+              + Add Medication
+            </button>
+            {/* Add New Medication Modal */}
+            {/* Add Medication Modal */}
+            <CommonModal open={open} setOpen={setOpen} width={700}>
+              <h4 className="modal-title" id="addMedicationModalLabel">
+                Add Medication
+              </h4>
+              <div className="container py-4">
+                <form onSubmit={handleSubmit}>
+                  <div className="card p-4 shadow-sm">
+                    <div className="row g-3 mb-3">
+                      <div className="col-md-6">
+                        <label className="form-label">Medication Name</label>
+                        <select
+                          className="form-select"
+                          name="medication_name"
+                          value={form.medication_name}
+                          onChange={handleChange}
+                          required
+                        >
+                          <option>Select Medicine</option>
+                          {medicine?.data?.map((item, index) => (
+                            <option key={index} value={item.id}>
+                              {item?.item_name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="col-md-6">
+                        <label className="form-label">Dosage</label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          name="dosage"
+                          placeholder="Enter dosage"
+                          value={form.dosage}
+                          onChange={handleChange}
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div className="row g-3 mb-3">
+                      <div className="col-md-6">
+                        <label className="form-label">Frequency</label>
+                        <select
+                          className="form-select"
+                          name="frequency"
+                          value={form.frequency}
+                          onChange={handleChange}
+                        >
+                          <option value="Once daily">Once daily</option>
+                          <option value="Twice daily">Twice daily</option>
+                          <option value="Every 6 hours">Every 6 hours</option>
+                        </select>
+                      </div>
+                      <div className="col-md-6">
+                        <label className="form-label">Duration</label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          name="duration"
+                          placeholder="e.g. 5 days"
+                          value={form.duration}
+                          onChange={handleChange}
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div className="row g-3 mb-3">
+                      <div className="col-md-6">
+                        <label className="form-label">Prescription Date</label>
+                        <input
+                          type="date"
+                          className="form-control mb-3"
+                          name="prescription_date"
+                          value={form.prescription_date}
+                          onChange={handleChange}
+                          required
+                        />
+                      </div>
+                      <div className="col-md-6">
+                        <label className="form-label">Route</label>
+                        <select
+                          className="form-select"
+                          name="route"
+                          value={form.route}
+                          onChange={handleChange}
+                        >
+                          <option value="Oral">Oral</option>
+                          <option value="Injection">Injection</option>
+                          <option value="Topical">Topical</option>
+                        </select>
+                      </div>
+                    </div>
+                    <h6 className="mt-3 mb-2 fw-bold">Billing Information</h6>
+                    <div className="row g-3 mb-3">
+                      <div className="col-md-6">
+                        <label className="form-label">Unit Price</label>
+                        <input
+                          type="number"
+                          className="form-control"
+                          name="unitPrice"
+                          placeholder={0.0}
+                          value={form.unitPrice}
+                          onChange={handleChange}
+                          min="0"
+                          step="0.01"
+                        />
+                      </div>
+                      <div className="col-md-6">
+                        <label className="form-label">Quantity</label>
+                        <input
+                          type="number"
+                          className="form-control"
+                          name="quantity"
+                          value={form.quantity}
+                          onChange={handleChange}
+                          min="0"
+                        />
+                      </div>
+                    </div>
+                    <h5>Total Amount: ${totalAmount.toFixed(2)}</h5>
+                    <div className="form-check mb-3">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        name="addToInvoice"
+                        checked={form.addToInvoice}
+                        onChange={handleChange}
+                        id="addToInvoiceCheckbox"
+                      />
+                      <label
+                        className="form-check-label"
+                        htmlFor="addToInvoiceCheckbox"
+                      >
+                        Automatically add to patient invoice
+                      </label>
+                    </div>
+                    <label className="form-label">Special Instructions</label>
+                    <textarea
+                      className="form-control mb-4"
+                      rows={3}
+                      name="special_instructions"
+                      placeholder="Enter special instructions"
+                      value={form.special_instructions}
+                      onChange={handleChange}
+                    />
+
+                    <div className="d-flex justify-content-end gap-2 mt-3">
                       <button
                         type="button"
-                        className="btn-close"
+                        className="btn"
                         data-bs-dismiss="modal"
-                      />
+                        style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
+                        onClick={handleCancel}
+                        disabled={isCreating}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="btn fw-semibold"
+                        style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+                        disabled={isCreating}
+                      >
+                        {isCreating ? "Saving..." : "Save"}
+                      </button>
                     </div>
-                    <div className="modal-body">
-                      <div className="container">
-                        <div className="card p-4">
-                          <form>
-                            <div className="row g-3 mb-3">
-                              <div className="col-md-6">
-                                <label className="form-label fw-semibold">
-                                  Medication Name
-                                </label>
-                                <select className="form-select">
-                                  <option hidden="" selected="">
-                                    Select Medication Name
-                                  </option>
-                                  <option>Paracetamol</option>
-                                  <option>Ibuprofen</option>
-                                </select>
-                              </div>
-                              <div className="col-md-6">
-                                <label className="form-label fw-semibold">
-                                  Dosage
-                                </label>
-                                <input
-                                  type="text"
-                                  className="form-control"
-                                  placeholder="e.g., 1 tablet"
-                                />
-                              </div>
-                            </div>
-                            <div className="row g-3 mb-3">
-                              <div className="col-md-6">
-                                <label className="form-label fw-semibold">
-                                  Frequency
-                                </label>
-                                <select className="form-select">
-                                  <option hidden="" selected="">
-                                    Select Frequency
-                                  </option>
-                                  <option>Daily</option>
-                                  <option>Twice Daily</option>
-                                  <option>Weekly</option>
-                                </select>
-                              </div>
-                              <div className="col-md-6">
-                                <label className="form-label fw-semibold">
-                                  Duration
-                                </label>
-                                <input
-                                  type="number"
-                                  className="form-control"
-                                  placeholder="e.g., 2 weeks"
-                                />
-                              </div>
-                            </div>
-                            <div className="mb-3">
-                              <label className="form-label fw-semibold">
-                                Special Instructions
-                              </label>
-                              <textarea
-                                className="form-control"
-                                rows={3}
-                                placeholder="Enter any special instructions or notes"
-                                defaultValue={""}
-                              />
-                            </div>
-                            <div className="mb-4">
-                              <label className="form-label fw-semibold">
-                                Prescription Date
-                              </label>
-                              <input type="date" className="form-control" />
-                            </div>
-                            <div className="d-flex justify-content-end gap-2">
-                              <button
-                                type="button"
-                                className="btn btn-outline-dark"
-                                data-bs-dismiss="modal"
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                type="submit"
-                                className="btn btn-save fw-semibold text-white"
-                                style={{ backgroundColor: "#4a90a4" }}
-                              >
-                                Save Medication
-                              </button>
-                            </div>
-                          </form>
+                  </div>
+                </form>
+              </div>
+            </CommonModal>
+          </div>
+        </div>
+        {/* Active Medications */}
+        <div className="card bg-white p-3 mb-4">
+          <h5 className="my-2">Active Medications</h5>
+          {isLoading ? (
+            <div className="text-center">Loading...</div>
+          ) : medication?.data?.length > 0 ? (
+            medication?.data?.map((med, index) => (
+              <div className="row mb-4" key={index}>
+                <div className="col-md-4">
+                  <div className="card mb-3 shadow-sm">
+                    <div className="card-body">
+                      <div className="d-flex justify-content-between">
+                        <div>
+                          <input
+                            type="checkbox"
+                            className="form-check-input me-2"
+                          />
+                          <strong>
+                            {med?.medication_name || "No Medication Name Found"}
+                          </strong>
+                          <p className="mb-1 small text-muted">
+                            {med?.special_instructions ||
+                              "No special instructions"}
+                          </p>
+                        </div>
+                        <div>
+                          <span className="badge active-badge ms-2">
+                            {med?.status || "Active"}
+                          </span>
+                        </div>
+                      </div>
+                      <hr />
+                      <div className="d-flex justify-content-between">
+                        <div>
+                          Prescribed: <br />
+                          <strong>{med?.prescription_date}</strong>
+                        </div>
+                        <div>
+                          Price: <br />
+                          <strong>{med?.total_price || "$12.00"}</strong>
+                        </div>
+                      </div>
+                      <div className="d-flex justify-content-between my-3">
+                        <span className="badge paid mt-1">Paid</span>
+                        <div className="icons" style={{ cursor: "pointer" }}>
+                          <i className="fa-solid fa-print text-success" />
+                          <i className="fa-solid fa-circle-info text-primary mx-2" />
+                          <i className="fa-solid fa-ellipsis-vertical text-dark" />
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          {/* Active Medications */}
-          <div className="card bg-white p-3 mb-4">
-            <h5 className="my-2">Active Medications</h5>
-            <div className="row mb-4">
-              <div className="col-md-4">
-                <div className="card mb-3 shadow-sm">
-                  <div className="card-body">
-                    <div className="d-flex justify-content-between">
-                      <div>
-                        <input
-                          type="checkbox"
-                          className="form-check-input me-2"
-                        />
-                        <strong>Paracetamol</strong>
-                        <p className="mb-1 small text-muted">Take after food</p>
+            ))
+          ) : (
+            "No	active medications found."
+          )}
+
+          {/* Completed Medications */}
+          <h5 className="mb-3">Completed Medications</h5>
+          {isLoading ? (
+            <div className="text-center">Loading...</div>
+          ) : medication?.data?.length > 0 ? (
+            medication?.data?.map((med, index) => (
+              <div className="row mb-4" key={index}>
+                <div className="col-md-4">
+                  <div className="card mb-3 shadow-sm">
+                    <div className="card-body">
+                      <div className="d-flex justify-content-between">
+                        <div>
+                          <input
+                            type="checkbox"
+                            className="form-check-input me-2"
+                          />
+                          <strong>
+                            {med?.medication_name || "No Medication Name Found"}
+                          </strong>
+                          <p className="mb-1 small text-muted">
+                            {med?.special_instructions ||
+                              "No special instructions"}
+                          </p>
+                        </div>
+                        <div>
+                          <span className="badge active-badge ms-2">
+                            {med?.status || "Active"}
+                          </span>
+                        </div>
                       </div>
-                      <div>
-                        <span className="badge active-badge ms-2">Active</span>
+                      <hr />
+                      <div className="d-flex justify-content-between">
+                        <div>
+                          Prescribed: <br />
+                          <strong>{med?.prescription_date}</strong>
+                        </div>
+                        <div>
+                          Price: <br />
+                          <strong>{med?.total_price || "$12.00"}</strong>
+                        </div>
                       </div>
-                    </div>
-                    <hr />
-                    <div className="d-flex justify-content-between">
-                      <div>
-                        Prescribed: <br />
-                        <strong>06/20/2025</strong>
-                      </div>
-                      <div>
-                        Price: <br />
-                        <strong>$12.00</strong>
-                      </div>
-                    </div>
-                    <div className="d-flex justify-content-between my-3">
-                      <span className="badge paid mt-1">Paid</span>
-                      <div className="icons" style={{ cursor: "pointer" }}>
-                        <i className="fa-solid fa-print text-success" />
-                        <i className="fa-solid fa-circle-info text-primary mx-2" />
-                        <i className="fa-solid fa-ellipsis-vertical text-dark" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            {/* Completed Medications */}
-            <h5 className="mb-3">Completed Medications</h5>
-            <div className="row mb-4">
-              <div className="col-md-4">
-                <div className="card mb-3 shadow-sm">
-                  <div className="card-body">
-                    <div className="d-flex justify-content-between">
-                      <div>
-                        <input
-                          type="checkbox"
-                          className="form-check-input me-2"
-                        />
-                        <strong>Ibuprofen</strong>
-                        <p className="mb-1 small text-muted">
-                          Use only for pain relief
-                        </p>
-                      </div>
-                      <div>
-                        <span className="badge completed-badge ms-2">
-                          Completed
-                        </span>
-                      </div>
-                    </div>
-                    <hr />
-                    <div className="d-flex justify-content-between">
-                      <div>
-                        Prescribed: <br />
-                        <strong>05/15/2025</strong>
-                      </div>
-                      <div>
-                        Price: <br />
-                        <strong>$8.50</strong>
-                      </div>
-                    </div>
-                    <div className="d-flex justify-content-between my-3">
-                      <span className="badge paid mt-1">Paid</span>
-                      <div className="icons" style={{ cursor: "pointer" }}>
-                        <i className="fa-solid fa-print text-success" />
-                        <i className="fa-solid fa-circle-info text-primary mx-2" />
-                        <i className="fa-solid fa-ellipsis-vertical text-dark" />
+                      <div className="d-flex justify-content-between my-3">
+                        <span className="badge paid mt-1">Paid</span>
+                        <div className="icons" style={{ cursor: "pointer" }}>
+                          <i className="fa-solid fa-print text-success" />
+                          <i className="fa-solid fa-circle-info text-primary mx-2" />
+                          <i className="fa-solid fa-ellipsis-vertical text-dark" />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            ))
+          ) : (
+            "No	complete medications found."
+          )}
         </div>
+      </div>
     </>
   );
 };
