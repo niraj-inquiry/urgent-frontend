@@ -32,7 +32,7 @@ const OcularExamFinding = () => {
     data.append("os_left_eye", formData.os_left_eye);
     data.append("status", formData.status);
     if (formData.document) {
-      data.append("document", formData.document);
+      data.append("attachments", formData.document);
     }
 
     try {
