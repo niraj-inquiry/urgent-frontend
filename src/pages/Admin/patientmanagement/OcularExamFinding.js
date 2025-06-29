@@ -2,12 +2,18 @@ import React, { useState } from "react";
 import "./patientmanagement.css";
 import { useSearchParams } from "react-router-dom";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
-import { useCreateOcularExamMutation } from "../../../store/services/ocularExamApi";
+import {
+  useCreateOcularExamMutation,
+  useGetOcularExamByPatientIdQuery,
+} from "../../../store/services/ocularExamApi";
 
 const OcularExamFinding = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+    skip: !patientId,
+  });
+  const { data: ocularExam } = useGetOcularExamByPatientIdQuery(patientId, {
     skip: !patientId,
   });
   const [createOcularExam, { isLoading, isSuccess, isError, error }] =
@@ -48,6 +54,8 @@ const OcularExamFinding = () => {
       console.error("Submission failed:", err);
     }
   };
+  console.log({ ocularExam: ocularExam?.data });
+
   return (
     <div className="container-fluid p-4">
       <div className="row">
@@ -69,26 +77,21 @@ const OcularExamFinding = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>Oct 15, 2023</td>
-                      <td>Mild conjunctival hyperemia, cornea clear</td>
-                      <td>Normal, no abnormalities detected</td>
-                      <td>
-                        <span className="badge rounded-pill bg-success bg-opacity-25 text-white px-3 py-2">
-                          Normal
-                        </span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Sep 5, 2023</td>
-                      <td>Mild epiphora, slight conjunctival redness</td>
-                      <td>Normal, no abnormalities detected</td>
-                      <td>
-                        <span className="badge rounded-pill bg-warning bg-opacity-25 text-white px-3 py-2">
-                          Low Normal(OD)
-                        </span>
-                      </td>
-                    </tr>
+                    {ocularExam?.data?.map((exam, index) => (
+                      <tr key={index}>
+                        <td>{exam?.created_at}</td>
+                        <td>{exam?.od_right_eye}</td>
+                        <td>
+                          {exam?.os_left_eye ||
+                            "Normal, no abnormalities detected"}
+                        </td>
+                        <td>
+                          <span className="badge rounded-pill bg-success bg-opacity-25 text-white px-3 py-2">
+                            {exam?.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
