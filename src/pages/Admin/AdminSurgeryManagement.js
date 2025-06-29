@@ -69,7 +69,9 @@ const AdminSurgeryManagement = () => {
                         <td>{item?.phone_number}</td>
                         <td>{item?.pet_gender}</td>
                         <td style={{ cursor: "pointer" }}>
-                          <Link to="/admin/surgery-details">
+                          <Link
+                            to={`/admin/surgery-details?patientId=${item?.id}`}
+                          >
                             <i
                               className="fa-solid fa-eye"
                               style={{ color: "#4a90a4" }}
