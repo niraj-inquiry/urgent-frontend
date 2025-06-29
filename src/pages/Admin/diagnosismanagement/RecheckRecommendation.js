@@ -1,7 +1,14 @@
 import React from "react";
 import "./diagnosistabs.css";
+import { useSearchParams } from "react-router-dom";
+import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
 
 const RecheckRecommendation = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+  const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+    skip: !patientId,
+  });
   return (
     <>
       {/* Referrals Tab Content */}
@@ -16,10 +23,16 @@ const RecheckRecommendation = () => {
               </p>
             </div>
             <div className="d-flex gap-2">
-              <button className="btn" style={{backgroundColor: "#b8b9b9", color: "white"}}>
+              <button
+                className="btn"
+                style={{ backgroundColor: "#b8b9b9", color: "white" }}
+              >
                 <i className="fa-solid fa-print me-1" /> Print
               </button>
-              <button className="btn mx-1" style={{backgroundColor: "#b8b9b9", color: "white"}}>
+              <button
+                className="btn mx-1"
+                style={{ backgroundColor: "#b8b9b9", color: "white" }}
+              >
                 <i className="fa-solid fa-download me-1" /> Download
               </button>
             </div>
@@ -30,42 +43,41 @@ const RecheckRecommendation = () => {
               <div className="col-md-3">
                 <strong>Pet Name</strong>
                 <br />
-                Bruno
+                {getPatient?.data?.pet_name || "N/A"}
               </div>
               <div className="col-md-3">
-                <strong>Recheck Date</strong>
-                <br />
-                February 15, 2024
+                <strong>Pet Age</strong>
+                <br /> {getPatient?.data.pet_age || "N/A"} years
               </div>
               <div className="col-md-3">
-                <strong>Species</strong>
+                <strong>Pet Gender</strong>
                 <br />
-                Dog
+                {getPatient?.data?.pet_gender}
+              </div>
+              <div className="col-md-3">
+                <strong>Date of Birth</strong>
+                <br />
+                {getPatient?.data?.pet_dob || "N/A"}
+              </div>
+              <div className="col-md-3">
+                <strong>Pet Species</strong>
+                <br />
+                {getPatient?.data?.pet_species || "N/A"}
               </div>
               <div className="col-md-3">
                 <strong>Pet Breed</strong>
                 <br />
-                Labrador
+                {getPatient?.data?.pet_breed || "N/A"}
               </div>
               <div className="col-md-3">
-                <strong>Pet Gender / Age</strong>
+                <strong>Reproduction Status</strong>
                 <br />
-                Male / 4 years
+                {getPatient?.data?.reproduction_status || "N/A"}
               </div>
               <div className="col-md-3">
-                <strong>Owner Name</strong>
+                <strong>Patient ID</strong>
                 <br />
-                John Doe
-              </div>
-              <div className="col-md-3">
-                <strong>Owner Contact</strong>
-                <br />
-                +91 9876543210
-              </div>
-              <div className="col-md-3">
-                <strong>Owner Email</strong>
-                <br />
-                john.doe@email.com
+                {getPatient?.data?.id || "N/A"}
               </div>
             </div>
           </div>

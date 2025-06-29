@@ -1,5 +1,5 @@
 // Sidebar.js
-import React, { useState } from "react";
+import React from "react";
 import {
   Drawer,
   List,
@@ -20,9 +20,9 @@ import MedicalInformationIcon from "@mui/icons-material/MedicalInformation";
 import ScienceIcon from "@mui/icons-material/Science";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import AnalyticsIcon from "@mui/icons-material/Analytics";
-import SmsIcon from '@mui/icons-material/Sms';
+import SmsIcon from "@mui/icons-material/Sms";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const drawerWidth = 280;
 
@@ -73,31 +73,29 @@ const menuItems = [
     icon: <AnalyticsIcon />,
     path: "/admin/report-analytics",
   },
-  {
-    text: "Communication",
-    icon: <SmsIcon />,
-    path: "/admin/communication",
-  },
+  { text: "Communication", icon: <SmsIcon />, path: "/admin/communication" },
 ];
 
 const Sidebar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const currentPath = location.pathname;
   const common = useSelector((state) => state.common);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const handleNavigate = (item, index) => {
-    setActiveIndex(index);
+
+  const handleNavigate = (item) => {
     navigate(item.path);
   };
+
   return (
     <Drawer
       variant="permanent"
       sx={{
-        width: common.menu ? 280 : 80,
+        width: common.menu ? drawerWidth : 80,
         transition: "width 0.3s ease",
         boxShadow: 2,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
-          width: common.menu ? 280 : 80,
+          width: common.menu ? drawerWidth : 80,
           transition: "width 0.3s ease",
           boxSizing: "border-box",
           backgroundColor: "#fff",
@@ -105,7 +103,6 @@ const Sidebar = () => {
         },
       }}
     >
-      {/* Header */}
       <Toolbar sx={{ justifyContent: "center" }}>
         <Typography variant="h6" sx={{ fontWeight: 600, color: "#5b3d91" }}>
           <span role="img" aria-label="logo">
@@ -115,16 +112,19 @@ const Sidebar = () => {
         </Typography>
       </Toolbar>
 
-      {/* Menu List */}
       <Box sx={{ overflow: "auto" }}>
         <List>
-          {menuItems.map((item, index) => {
-            const isActive = activeIndex === index;
+          {menuItems.map((item) => {
+            const isActive =
+              item.path === "/admin"
+                ? currentPath === item.path // exact match for dashboard
+                : currentPath.startsWith(item.path); // partial match for others
+
             return (
               <ListItem
                 button
                 key={item.text}
-                onClick={() => handleNavigate(item, index)}
+                onClick={() => handleNavigate(item)}
                 sx={{
                   py: 1.5,
                   px: 3,

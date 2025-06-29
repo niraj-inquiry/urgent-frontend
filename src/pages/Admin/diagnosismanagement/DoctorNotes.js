@@ -1,7 +1,16 @@
 import React from "react";
 import "./diagnosistabs.css";
+import { useSearchParams } from "react-router-dom";
+import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
 
 const DoctorNotes = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+  const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+    skip: !patientId,
+  });
+  // console.log({ getPatient: getPatient?.data });
+
   return (
     <>
       {/* Doctor Notes Tab Content */}
@@ -14,31 +23,33 @@ const DoctorNotes = () => {
                 <div className="col-md-3 mb-4">
                   <strong>Patient Name</strong>
                   <br />
-                  Bruno
+                  {getPatient?.data?.pet_name || "N/A"}
                 </div>
                 <div className="col-md-3 mb-4">
                   <strong>Owner Name</strong>
                   <br />
-                  Mr. John
+                  {getPatient?.data?.name || "N/A"}
                 </div>
                 <div className="col-md-3 mb-4">
                   <strong>Patient ID</strong>
                   <br />
-                  P-1043
+                  {getPatient?.data?.id || "N/A"}
                 </div>
                 <div className="col-md-3 mb-4">
                   <strong>Age/Gender</strong>
-                  <br />4 / Male
+                  <br />
+                  {getPatient?.data.pet_age || "N/A"} /{" "}
+                  {getPatient?.data?.pet_gender}
                 </div>
                 <div className="col-md-3 mb-2">
                   <strong>Pet Species</strong>
                   <br />
-                  Dog
+                  {getPatient?.data?.pet_species || "N/A"}
                 </div>
                 <div className="col-md-3 mb-2">
                   <strong>Pet Breed</strong>
                   <br />
-                  Labrador
+                  {getPatient?.data?.pet_breed || "N/A"}
                 </div>
               </div>
               {/* Doctor Notes Form */}
@@ -139,7 +150,7 @@ const DoctorNotes = () => {
                     <button
                       type="button"
                       className="btn w-100"
-                      style={{backgroundColor: "#4a90a4", color: "white"}}
+                      style={{ backgroundColor: "#4a90a4", color: "white" }}
                     >
                       + Add Medication
                     </button>
@@ -203,10 +214,16 @@ const DoctorNotes = () => {
                 </div>
                 {/* Buttons */}
                 <div className="d-flex gap-2">
-                  <button className="btn" style={{backgroundColor: "#b8b9b9", color: "white"}}>
+                  <button
+                    className="btn"
+                    style={{ backgroundColor: "#b8b9b9", color: "white" }}
+                  >
                     <i className="fa-solid fa-print me-1" /> Print
                   </button>
-                  <button className="btn" style={{backgroundColor: "#b8b9b9", color: "white"}}>
+                  <button
+                    className="btn"
+                    style={{ backgroundColor: "#b8b9b9", color: "white" }}
+                  >
                     <i className="fa-solid fa-share-nodes me-1" /> Share
                   </button>
                   <button
