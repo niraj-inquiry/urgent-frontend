@@ -7,6 +7,7 @@ import {
   useDeletePatientMutation,
   usePatientAuthMutation,
 } from "../../store/services/authApi";
+import { useGetAllDoctorsQuery } from "../../store/services/doctorApi";
 
 const AdminPatientManagement = () => {
   const {
@@ -17,8 +18,20 @@ const AdminPatientManagement = () => {
   const [deleteModal, setDeleteModal] = useState(false);
   const [addPatientModal, setaddPatientModal] = useState(false);
   const [deletePatient, { isLoading: isDeleting }] = useDeletePatientMutation();
+  const { data: doctor } = useGetAllDoctorsQuery();
   const [did, setDid] = useState(null);
+
+  const [formData, setFormData] = useState({});
+  const [registerPatient] = usePatientAuthMutation();
   // const { patientAuth } = usePatientAuthMutation()
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   const handleDelete = async () => {
     if (did != null) {
@@ -35,18 +48,65 @@ const AdminPatientManagement = () => {
 
   const [preview, setPreview] = useState(null);
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setPreview(URL.createObjectURL(file));
-    }
-  };
-
   const [weightType, setWeightType] = useState("");
 
   const handleWeightChange = (e) => {
     setWeightType(e.target.value);
+    handleChange(e);
   };
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setPreview(URL.createObjectURL(file));
+      setFormData((prev) => ({
+        ...prev,
+        pet_photo: file, // if needed for FormData later
+      }));
+    }
+  };
+  const handleSubmit = async () => {
+    try {
+      const form = new FormData();
+
+      // Append fields
+      form.append("name", formData.name || "");
+      form.append("email", formData.email || "");
+      form.append("password", formData.password || "");
+      form.append("phone_Number", formData.phone_Number || "");
+      form.append("role", "user");
+
+      form.append("pet_name", formData.pet_name || "");
+      form.append("pet_age", formData.pet_age || "");
+      form.append("pet_dob", formData.pet_dob || "");
+      form.append("pet_gender", formData.pet_gender || "");
+      form.append("pet_species", formData.pet_species || "");
+      form.append("pet_breed", formData.pet_breed || "");
+      form.append(
+        "pet_weight",
+        `${formData.pet_weight_value || ""} ${formData.pet_weight_type || ""}`
+      );
+      form.append(
+        "pet_reproduction_status",
+        formData.pet_reproduction_status || ""
+      );
+      form.append("primarly_doctor_id", formData.primarly_doctor_id || "");
+      form.append("vaccine_status", formData.vaccine_status || "");
+      form.append("status", "active");
+
+      // Append photo only if available
+      if (formData.pet_photo) {
+        form.append("pet_photo", formData.pet_photo);
+      }
+
+      const result = await registerPatient(form).unwrap();
+      console.log("✅ Registration successful:", result);
+      setaddPatientModal(false); // close modal
+    } catch (err) {
+      console.error("❌ Registration failed:", err);
+    }
+  };
+
+  console.log({ doctor: doctor?.data?.data });
 
   return (
     <>
@@ -409,13 +469,21 @@ const AdminPatientManagement = () => {
                     <form id="petRegistrationForm">
                       <div className="text-center">
                         <div className="pet-upload-photo position-relative">
-                          <label htmlFor="pet-photo" id="photo-label" className="d-inline-block">
+                          <label
+                            htmlFor="pet-photo"
+                            id="photo-label"
+                            className="d-inline-block"
+                          >
                             {preview ? (
                               <img
                                 src={preview}
                                 alt="Staff"
                                 className="rounded-circle"
-                                style={{ width: 100, height: 100, objectFit: "cover" }}
+                                style={{
+                                  width: 100,
+                                  height: 100,
+                                  objectFit: "cover",
+                                }}
                               />
                             ) : (
                               <div
@@ -426,7 +494,6 @@ const AdminPatientManagement = () => {
                               </div>
                             )}
                           </label>
-
                           <input
                             type="file"
                             id="pet-photo"
@@ -435,9 +502,9 @@ const AdminPatientManagement = () => {
                             onChange={handleImageChange}
                           />
                         </div>
-
                         <p className="text-center mt-2">Upload Staff photo</p>
                       </div>
+
                       <div className="row">
                         <div className="col mb-3">
                           <label className="form-label">Pet Name</label>
@@ -446,7 +513,8 @@ const AdminPatientManagement = () => {
                             className="form-control"
                             name="pet_name"
                             placeholder="Enter pet name"
-                            required=""
+                            onChange={handleChange}
+                            required
                           />
                         </div>
                         <div className="col mb-3">
@@ -456,10 +524,12 @@ const AdminPatientManagement = () => {
                             className="form-control"
                             name="pet_age"
                             placeholder="Enter pet age"
-                            required=""
+                            onChange={handleChange}
+                            required
                           />
                         </div>
                       </div>
+
                       <div className="row">
                         <div className="col mb-3">
                           <label className="form-label">
@@ -469,7 +539,8 @@ const AdminPatientManagement = () => {
                             type="date"
                             className="form-control"
                             name="pet_dob"
-                            required=""
+                            onChange={handleChange}
+                            required
                           />
                         </div>
                         <div className="col mb-3">
@@ -477,7 +548,8 @@ const AdminPatientManagement = () => {
                           <select
                             className="form-select"
                             name="pet_gender"
-                            required=""
+                            onChange={handleChange}
+                            required
                           >
                             <option value="">Select Gender</option>
                             <option value="Male">Male</option>
@@ -485,6 +557,7 @@ const AdminPatientManagement = () => {
                           </select>
                         </div>
                       </div>
+
                       <div className="row">
                         <div className="col mb-3">
                           <label className="form-label">Pet Species</label>
@@ -493,7 +566,8 @@ const AdminPatientManagement = () => {
                             className="form-control"
                             name="pet_species"
                             placeholder="Enter pet species"
-                            required=""
+                            onChange={handleChange}
+                            required
                           />
                         </div>
                         <div className="col mb-3">
@@ -503,38 +577,36 @@ const AdminPatientManagement = () => {
                             className="form-control"
                             name="pet_breed"
                             placeholder="Enter pet breed"
-                            required=""
+                            onChange={handleChange}
+                            required
                           />
                         </div>
                       </div>
+
                       <div className="row">
                         <div className="col mb-3">
-                          <label className="form-label">
-                            Pet Weight
-                          </label>
+                          <label className="form-label">Pet Weight</label>
                           <select
                             className="form-select"
                             name="pet_weight_type"
-                            required
                             onChange={handleWeightChange}
                             value={weightType}
+                            required
                           >
                             <option value="">Select Weight</option>
                             <option value="Kg">Kg</option>
                             <option value="Pound">Pound</option>
                           </select>
 
-                          {/* Conditional Input Field */}
                           {weightType && (
                             <div className="mt-3">
-                              <label>
-                                Enter Weight ({weightType})
-                              </label>
+                              <label>Enter Weight ({weightType})</label>
                               <input
                                 type="number"
                                 name="pet_weight_value"
                                 className="form-control"
                                 placeholder={`Enter weight in ${weightType}`}
+                                onChange={handleChange}
                                 required
                               />
                             </div>
@@ -547,7 +619,8 @@ const AdminPatientManagement = () => {
                           <select
                             className="form-select"
                             name="pet_reproduction_status"
-                            required=""
+                            onChange={handleChange}
+                            required
                           >
                             <option value="">Select Status</option>
                             <option value="Spay">Spay</option>
@@ -556,6 +629,7 @@ const AdminPatientManagement = () => {
                           </select>
                         </div>
                       </div>
+
                       <div className="row">
                         <div className="col mb-3">
                           <label className="form-label">Owner Name</label>
@@ -564,7 +638,8 @@ const AdminPatientManagement = () => {
                             className="form-control"
                             name="name"
                             placeholder="Enter owner name"
-                            required=""
+                            onChange={handleChange}
+                            required
                           />
                         </div>
                         <div className="col mb-3">
@@ -574,10 +649,12 @@ const AdminPatientManagement = () => {
                             className="form-control"
                             name="phone_Number"
                             placeholder="Enter phone number"
-                            required=""
+                            onChange={handleChange}
+                            required
                           />
                         </div>
                       </div>
+
                       <div className="row">
                         <div className="col mb-3">
                           <label className="form-label">Email ID</label>
@@ -585,6 +662,7 @@ const AdminPatientManagement = () => {
                             type="email"
                             className="form-control"
                             name="email"
+                            onChange={handleChange}
                           />
                         </div>
                         <div className="col mb-3">
@@ -594,21 +672,28 @@ const AdminPatientManagement = () => {
                             className="form-control"
                             name="password"
                             placeholder="Enter password"
-                            required=""
+                            onChange={handleChange}
+                            required
                           />
                         </div>
                       </div>
+
                       <div className="row">
                         <div className="col mb-3">
                           <label className="form-label">Select Doctor</label>
                           <select
                             name="primarly_doctor_id"
                             className="form-select"
+                            onChange={handleChange}
                           >
-                            <option value="" selected="" hidden="">
+                            <option value="" hidden>
                               Select Primary Doctor
                             </option>
-                            <option> Doctor list</option>
+                            {doctor?.data?.data?.map((doc, index) => (
+                              <option key={index} value={doc?.id}>
+                                {doc?.name}
+                              </option>
+                            ))}
                           </select>
                         </div>
                         <div className="col mb-3">
@@ -616,9 +701,10 @@ const AdminPatientManagement = () => {
                           <select
                             className="form-select"
                             name="vaccine_status"
-                            required=""
+                            onChange={handleChange}
+                            required
                           >
-                            <option value="" selected="" hidden="">
+                            <option value="" hidden>
                               Select Vaccine
                             </option>
                             <option value="Done">Done</option>
@@ -626,6 +712,7 @@ const AdminPatientManagement = () => {
                           </select>
                         </div>
                       </div>
+
                       <div className="d-flex justify-content-end">
                         <button
                           type="button"
@@ -635,7 +722,11 @@ const AdminPatientManagement = () => {
                         >
                           Cancel
                         </button>
-                        <button type="button" className="btn pet-register-btn">
+                        <button
+                          type="button"
+                          className="btn pet-register-btn"
+                          onClick={handleSubmit}
+                        >
                           Register
                         </button>
                       </div>

@@ -63,7 +63,7 @@ export const ocularExamApi = createApi({
     }),
     getOcularassesmentByPatientId: builder.query({
       query: (patientId) => ({
-        url: `/visionassessment/patient/${patientId}`,
+        url: `/visionassessment/${patientId}`,
         method: "GET",
       }),
       providesTags: ["Patient"],
@@ -93,7 +93,7 @@ export const ocularExamApi = createApi({
     }),
     getOcularDiagonosisByPatientId: builder.query({
       query: (patientId) => ({
-        url: `/oculardiagnostics/patient/${patientId}`,
+        url: `/oculardiagnostics/${patientId}`,
         method: "GET",
       }),
       providesTags: ["Patient"],
@@ -113,4 +113,12 @@ export const {
   useDeleteOcularExamMutation,
   useGetOcularExamByPatientIdQuery,
   useUpdateOcularExamMutation,
+  useCreateOcularassesmentMutation,
+  useUpdateOcularassesmentMutation,
+  useGetOcularassesmentByPatientIdQuery,
+  useDeleteOcularassesmentMutation,
+  useCreateOcularDiagonosisMutation,
+  useUpdateOcularDiagonosisMutation,
+  useGetOcularDiagonosisByPatientIdQuery,
+  useDeleteOcularDiagonosisMutation,
 } = ocularExamApi;

@@ -3,27 +3,80 @@ import "./patientmanagement.css";
 import { useSearchParams } from "react-router-dom";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
 import {
+  useCreateOcularassesmentMutation,
+  useCreateOcularDiagonosisMutation,
   useCreateOcularExamMutation,
+  useGetOcularassesmentByPatientIdQuery,
+  useGetOcularDiagonosisByPatientIdQuery,
   useGetOcularExamByPatientIdQuery,
 } from "../../../store/services/ocularExamApi";
 
 const OcularExamFinding = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
+  const tests = ["Menace Response", "Pupillary Light Reflex", "Dazzle Reflex"];
+  const [formData1, setFormData1] = useState(
+    tests.reduce((acc, test) => {
+      acc[test] = { od: "", os: "" };
+      return acc;
+    }, {})
+  );
+  const handleChange1 = (test, field, value) => {
+    setFormData1((prev) => ({
+      ...prev,
+      [test]: {
+        ...prev[test],
+        [field]: value,
+      },
+    }));
+  };
+  const [createOcularassesment, { isLoading: isLoadingocularass }] =
+    useCreateOcularassesmentMutation();
+  const [status, setStatus] = useState("pending");
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
     skip: !patientId,
   });
   const { data: ocularExam } = useGetOcularExamByPatientIdQuery(patientId, {
     skip: !patientId,
   });
+  const { data: getOcularAss } = useGetOcularassesmentByPatientIdQuery(
+    patientId,
+    {
+      skip: !patientId,
+    }
+  );
+  const { data: ocularDia } = useGetOcularDiagonosisByPatientIdQuery(
+    patientId,
+    {
+      skip: !patientId,
+    }
+  );
   const [createOcularExam, { isLoading, isSuccess, isError, error }] =
     useCreateOcularExamMutation();
+  const [createOcularDiagonosis, { isLoading: isSubmittingDiag }] =
+    useCreateOcularDiagonosisMutation();
+  const handleDiagChange = (test, eye, value) => {
+    setOcularDiagnostics((prev) => ({
+      ...prev,
+      [test]: {
+        ...prev[test],
+        [eye]: value,
+      },
+    }));
+  };
+
   const [formData, setFormData] = useState({
     od_right_eye: "",
     os_left_eye: "",
     document: null,
     status: "active",
   });
+  const [ocularDiagnostics, setOcularDiagnostics] = useState({
+    schirmer: { od: "", os: "" },
+    fluorescein: { od: "", os: "" },
+    pressure: { od: "", os: "" },
+  });
+
   const handleChange = (e) => {
     const { name, value, files } = e.target;
     setFormData((prev) => ({
@@ -31,6 +84,35 @@ const OcularExamFinding = () => {
       [name]: files ? files[0] : value,
     }));
   };
+  const handleSubmit1 = async () => {
+    try {
+      for (const testName of tests) {
+        const testData = formData1[testName]; // ✅ Fix here
+
+        if (!testData) {
+          console.warn(`Missing form data for: ${testName}`);
+          continue;
+        }
+
+        const payload = {
+          patient_id: patientId,
+          test_name: testName,
+          od_right_eye: testData.od,
+          os_left_eye: testData.os,
+          status,
+        };
+
+        console.log("Sending payload:", payload); // Optional debug
+        await createOcularassesment(payload).unwrap();
+      }
+
+      alert("Ocular assessments submitted successfully!");
+    } catch (error) {
+      alert("Submission failed");
+      console.error("API Error:", error);
+    }
+  };
+
   const handleSubmit = async () => {
     const data = new FormData();
     data.append("patient_id", patientId);
@@ -54,7 +136,51 @@ const OcularExamFinding = () => {
       console.error("Submission failed:", err);
     }
   };
-  console.log({ ocularExam: ocularExam?.data });
+  const handleDiagSubmit = async () => {
+    try {
+      const allTests = [
+        {
+          test_name: "Schirmer Tear Test",
+          od_right_eye: ocularDiagnostics.schirmer.od,
+          os_left_eye: ocularDiagnostics.schirmer.os,
+        },
+        {
+          test_name: "Fluorescein Stain Test",
+          od_right_eye: ocularDiagnostics.fluorescein.od,
+          os_left_eye: ocularDiagnostics.fluorescein.os,
+        },
+        {
+          test_name: "Intraocular Pressure",
+          od_right_eye: ocularDiagnostics.pressure.od,
+          os_left_eye: ocularDiagnostics.pressure.os,
+        },
+      ];
+
+      const filledTests = allTests.filter(
+        (test) => test.od_right_eye || test.os_left_eye
+      );
+
+      if (filledTests.length === 0) {
+        alert("Please fill at least one test before submitting.");
+        return;
+      }
+
+      for (const test of filledTests) {
+        await createOcularDiagonosis({
+          patient_id: patientId,
+          ...test,
+          status: "pending",
+        }).unwrap();
+      }
+
+      alert("Submitted only filled Ocular Diagnostics successfully!");
+    } catch (error) {
+      alert("Submission failed");
+      console.error(error);
+    }
+  };
+
+  console.log({ ocularDia: ocularDia?.data });
 
   return (
     <div className="container-fluid p-4">
@@ -114,33 +240,19 @@ const OcularExamFinding = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>Oct 15, 2023</td>
-                      <td>Schirmer Tear Test</td>
-                      <td>15mm/min</td>
-                      <td>14mm/min</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Oct 25, 2023</td>
-                      <td>Fluorescein Stain Test</td>
-                      <td>Negative</td>
-                      <td>Negative</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Sep 20, 2023</td>
-                      <td>Intraocular Pressure</td>
-                      <td>18mmHg</td>
-                      <td>19mmHg</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
+                    {getOcularAss?.data?.map((assessment, index) => (
+                      <tr key={index}>
+                        <td>{assessment?.createdAt}</td>
+                        <td>{assessment?.test_name}</td>
+                        <td>{assessment?.od_right_eye}</td>
+                        <td>{assessment?.os_left_eye}</td>
+                        <td>
+                          <span className="badge bg-success">
+                            {assessment?.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -163,33 +275,19 @@ const OcularExamFinding = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>Oct 15, 2023</td>
-                      <td>Schirmer Tear Test</td>
-                      <td>15mm/min</td>
-                      <td>14mm/min</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Oct 25, 2023</td>
-                      <td>Fluorescein Stain Test</td>
-                      <td>Negative</td>
-                      <td>Negative</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Sep 20, 2023</td>
-                      <td>Intraocular Pressure</td>
-                      <td>18mmHg</td>
-                      <td>19mmHg</td>
-                      <td>
-                        <span className="badge bg-success">Normal</span>
-                      </td>
-                    </tr>
+                    {ocularDia?.data?.map((diagnosis, index) => (
+                      <tr key={index}>
+                        <td>{diagnosis?.createdAt}</td>
+                        <td>{diagnosis?.test_name}</td>
+                        <td>{diagnosis?.od_right_eye}</td>
+                        <td>{diagnosis?.os_left_eye}</td>
+                        <td>
+                          <span className="badge bg-success">
+                            {diagnosis?.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -289,78 +387,59 @@ const OcularExamFinding = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td className="fw-semibold">Menace Response</td>
-                      <td>
-                        <input
-                          type="text"
-                          className="form-control"
-                          id="menace-od"
-                          aria-describedby="text"
-                          placeholder="Enter..."
-                        />
-                      </td>
-                      <td>
-                        <input
-                          type="text"
-                          className="form-control"
-                          id="menace-os"
-                          aria-describedby="text"
-                          placeholder="Enter..."
-                        />
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="fw-semibold">Pupillary Light Reflex</td>
-                      <td>
-                        <input
-                          type="text"
-                          className="form-control"
-                          id="pupil-od"
-                          aria-describedby="text"
-                          placeholder="Enter..."
-                        />
-                      </td>
-                      <td>
-                        <input
-                          type="text"
-                          className="form-control"
-                          id="pupil-os"
-                          aria-describedby="text"
-                          placeholder="Enter..."
-                        />
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="fw-semibold">Dazzle Reflex</td>
-                      <td>
-                        <input
-                          type="text"
-                          className="form-control"
-                          id="dazzle-od"
-                          aria-describedby="text"
-                          placeholder="Enter..."
-                        />
-                      </td>
-                      <td>
-                        <input
-                          type="text"
-                          className="form-control"
-                          id="dazzle-os"
-                          aria-describedby="text"
-                          placeholder="Enter..."
-                        />
-                      </td>
-                    </tr>
+                    {Object.entries(formData1).map(([test, values]) => (
+                      <tr key={test}>
+                        <td className="fw-semibold">{test}</td>
+                        <td>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={values.od}
+                            onChange={(e) =>
+                              handleChange1(test, "od", e.target.value)
+                            }
+                            placeholder="Enter..."
+                          />
+                        </td>
+                        <td>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={values.os}
+                            onChange={(e) =>
+                              handleChange1(test, "os", e.target.value)
+                            }
+                            placeholder="Enter..."
+                          />
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
-                <div className="text-end me-1 mt-3">
+
+                <div className="d-flex justify-content-between align-items-center mt-3">
+                  <div>
+                    <label>Status: </label>
+                    <select
+                      className="form-select w-auto d-inline ms-2"
+                      value={status}
+                      onChange={(e) => setStatus(e.target.value)}
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="completed">Completed</option>
+                      <option value="normal">Normal</option>
+                      <option value="abnormal">Abnormal</option>
+                    </select>
+                  </div>
+
                   <button
                     type="button"
-                    class="btn text-white"
+                    className="btn text-white"
                     style={{ backgroundColor: "#4a90a4" }}
+                    onClick={() => handleSubmit1()}
+                    disabled={isLoadingocularass}
                   >
-                    Add
+                    {isLoadingocularass ? "Submitting..." : "Add"}
                   </button>
                 </div>
               </div>
@@ -368,110 +447,117 @@ const OcularExamFinding = () => {
             <hr />
 
             {/* Ocular Diagnostics Section */}
-            <div className="ocular-exam-card border">
+            <div className="ocular-exam-card border mt-4">
               <h6 className="fw-bold text-primary mb-3">Ocular Diagnostics</h6>
-              <div className="row">
+
+              {/* Schirmer Tear Test */}
+              <div className="row mb-3">
                 <div className="col-md-4">
-                  <div className="my-3">
-                    <label htmlFor="test-name" className="fw-semibold">
-                      Test Name
-                    </label>
-                    <p className="my-3">Schirmer Tear Test (mm/min)</p>
-                  </div>
+                  <p className="fw-semibold mb-1">
+                    Schirmer Tear Test (mm/min)
+                  </p>
                 </div>
                 <div className="col-md-4">
-                  <div className="my-3">
-                    <label htmlFor="schirmer-od-value" className="fw-semibold">
-                      OD (Right Eye)
-                    </label>
-                    <input
-                      type="text"
-                      id="schirmer-od-value"
-                      className="mt-3 input-lab-test-size form-control"
-                      placeholder="Right eye value"
-                    />
-                  </div>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="OD (Right Eye)"
+                    value={ocularDiagnostics.schirmer.od}
+                    onChange={(e) =>
+                      handleDiagChange("schirmer", "od", e.target.value)
+                    }
+                  />
                 </div>
                 <div className="col-md-4">
-                  <div className="my-3">
-                    <label htmlFor="schirmer-os-value" className="fw-semibold">
-                      OS (Left Eye)
-                    </label>
-                    <input
-                      type="text"
-                      id="schirmer-os-value"
-                      className="mt-3 input-lab-test-size form-control"
-                      placeholder="Left eye value"
-                    />
-                  </div>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="OS (Left Eye)"
+                    value={ocularDiagnostics.schirmer.os}
+                    onChange={(e) =>
+                      handleDiagChange("schirmer", "os", e.target.value)
+                    }
+                  />
                 </div>
               </div>
 
-              <div className="row">
+              {/* Fluorescein Stain Test */}
+              <div className="row mb-3">
                 <div className="col-md-4">
-                  <div>
-                    <p className="my-3">Fluorescein Stain Test</p>
-                  </div>
+                  <p className="fw-semibold mb-1">Fluorescein Stain Test</p>
                 </div>
                 <div className="col-md-4">
                   <select
-                    className="form-select p-2"
-                    aria-label="Fluorescein OD"
+                    className="form-select"
+                    value={ocularDiagnostics.fluorescein.od}
+                    onChange={(e) =>
+                      handleDiagChange("fluorescein", "od", e.target.value)
+                    }
                   >
-                    <option selected>Select Results</option>
-                    <option value="1">Negative</option>
-                    <option value="2">Positive</option>
-                    <option value="3">Stippled</option>
+                    <option value="">Select OD</option>
+                    <option value="Negative">Negative</option>
+                    <option value="Positive">Positive</option>
+                    <option value="Stippled">Stippled</option>
                   </select>
                 </div>
                 <div className="col-md-4">
                   <select
-                    className="form-select p-2"
-                    aria-label="Fluorescein OS"
+                    className="form-select"
+                    value={ocularDiagnostics.fluorescein.os}
+                    onChange={(e) =>
+                      handleDiagChange("fluorescein", "os", e.target.value)
+                    }
                   >
-                    <option selected>Select Results</option>
-                    <option value="1">Negative</option>
-                    <option value="2">Positive</option>
-                    <option value="3">Stippled</option>
+                    <option value="">Select OS</option>
+                    <option value="Negative">Negative</option>
+                    <option value="Positive">Positive</option>
+                    <option value="Stippled">Stippled</option>
                   </select>
                 </div>
               </div>
 
-              <div className="row">
+              {/* Intraocular Pressure */}
+              <div className="row mb-3">
                 <div className="col-md-4">
-                  <div>
-                    <p className="my-3">Intraocular Pressure (mmHg)</p>
-                  </div>
-                </div>
-                <div className="col-md-4">
-                  <div>
-                    <input
-                      type="text"
-                      id="pressure-od-value"
-                      className="mt-3 input-lab-test-size form-control"
-                      placeholder="Right eye value"
-                    />
-                  </div>
+                  <p className="fw-semibold mb-1">
+                    Intraocular Pressure (mmHg)
+                  </p>
                 </div>
                 <div className="col-md-4">
-                  <div>
-                    <input
-                      type="text"
-                      id="pressure-os-value"
-                      className="mt-3 input-lab-test-size form-control"
-                      placeholder="Left eye value"
-                    />
-                  </div>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="OD (Right Eye)"
+                    value={ocularDiagnostics.pressure.od}
+                    onChange={(e) =>
+                      handleDiagChange("pressure", "od", e.target.value)
+                    }
+                  />
                 </div>
-                <div className="text-end me-1 mt-3">
-                  <button
-                    type="button"
-                    class="btn text-white"
-                    style={{ backgroundColor: "#4a90a4" }}
-                  >
-                    Add
-                  </button>
+                <div className="col-md-4">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="OS (Left Eye)"
+                    value={ocularDiagnostics.pressure.os}
+                    onChange={(e) =>
+                      handleDiagChange("pressure", "os", e.target.value)
+                    }
+                  />
                 </div>
+              </div>
+
+              {/* Submit Button */}
+              <div className="text-end">
+                <button
+                  type="button"
+                  className="btn text-white"
+                  style={{ backgroundColor: "#4a90a4" }}
+                  onClick={handleDiagSubmit}
+                  disabled={isSubmittingDiag}
+                >
+                  {isSubmittingDiag ? "Submitting..." : "Add"}
+                </button>
               </div>
             </div>
           </div>
