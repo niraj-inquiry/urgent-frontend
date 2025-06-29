@@ -23,7 +23,7 @@ const Medications = () => {
     useCreatePetMedicationMutation();
   const { data: medicine } = useGetAllLaboratoryInventoryQuery();
   const [form, setForm] = React.useState({
-    medication_name: "",
+    medication_id: "",
     dosage: "",
     frequency: "Once daily",
     duration: "",
@@ -31,12 +31,14 @@ const Medications = () => {
     prescription_date: new Date().toISOString().slice(0, 10), // YYYY-MM-DD
     user_id: "",
   });
+  console.log({ form });
+
   const totalAmount = Number(form.unitPrice || 0) * Number(form.quantity || 0);
   console.log({ medication: medication?.data });
   React.useEffect(() => {
     setForm((prev) => ({
       ...prev,
-      user: { id: patientId ? Number(patientId) : "" },
+      user_id: patientId ? Number(patientId) : "",
     }));
   }, [patientId]);
 
@@ -55,7 +57,7 @@ const Medications = () => {
     if (!patientId) return;
     try {
       const payload = {
-        medication_name: form.medication_name,
+        medication_id: form.medication_id,
         dosage: form.dosage,
         frequency: form.frequency,
         duration: form.duration,
@@ -63,16 +65,18 @@ const Medications = () => {
         prescription_date: form.prescription_date,
         user_id: Number(patientId),
       };
+      console.log({ payload });
+
       await createPetMedication(payload).unwrap();
       setOpen(false);
       setForm({
-        medication_name: "",
+        medication_id: "",
         dosage: "",
         frequency: "Once daily",
         duration: "",
         special_instructions: "",
-        prescription_date: new Date().toISOString().slice(0, 10),
-        user: { id: patientId ? Number(patientId) : "" },
+        prescription_date: "",
+        user_id: "",
       });
     } catch (error) {
       console.error("Failed to create medication", error);
@@ -84,6 +88,7 @@ const Medications = () => {
     setOpen(false);
     // Optionally reset form here
   };
+  console.log({ id: medicine?.data });
 
   return (
     <>
@@ -120,12 +125,12 @@ const Medications = () => {
                         <label className="form-label">Medication Name</label>
                         <select
                           className="form-select"
-                          name="medication_name"
-                          value={form.medication_name}
+                          name="medication_id"
+                          value={form.medication_id}
                           onChange={handleChange}
                           required
                         >
-                          <option>Select Medicine</option>
+                          <option value="">Select Medicine</option>
                           {medicine?.data?.map((item, index) => (
                             <option key={index} value={item.id}>
                               {item?.item_name}

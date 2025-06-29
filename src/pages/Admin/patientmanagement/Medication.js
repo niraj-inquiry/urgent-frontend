@@ -25,7 +25,7 @@ const Medication = () => {
 
   // Form state for Add Medication Modal
   const [form, setForm] = React.useState({
-    medication_name: "",
+    medication_id: "",
     dosage: "",
     frequency: "Once daily",
     duration: "",
@@ -42,7 +42,7 @@ const Medication = () => {
   React.useEffect(() => {
     setForm((prev) => ({
       ...prev,
-      user: { id: patientId ? Number(patientId) : "" },
+      user_id: patientId ? Number(patientId) : "",
     }));
   }, [patientId]);
 
@@ -61,7 +61,7 @@ const Medication = () => {
     if (!patientId) return;
     try {
       const payload = {
-        medication_name: form.medication_name,
+        medication_id: form.medication_id,
         dosage: form.dosage,
         frequency: form.frequency,
         duration: form.duration,
@@ -213,8 +213,8 @@ const Medication = () => {
                   <label className="form-label">Medication Name</label>
                   <select
                     className="form-select"
-                    name="medication_name"
-                    value={form.medication_name}
+                    name="medication_id"
+                    value={form.medication_id}
                     onChange={handleChange}
                     required
                   >

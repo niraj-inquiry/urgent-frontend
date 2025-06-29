@@ -86,7 +86,7 @@ const Refferals = () => {
     });
   };
 
-  // console.log({ referal: referal?.data });
+  console.log({ referal: todayVisit?.data });
 
   return (
     <>
@@ -126,14 +126,14 @@ const Refferals = () => {
                     <div>
                       <span className="text-muted">Visit ID:</span> <br />
                       <span className="fw-semibold">
-                        {todayVisit?.data[0]?.id}
+                        {todayVisit?.data?.id || "N/A"}
                       </span>
                     </div>
                     <div>
                       <span className="text-muted">Visit Date:</span> <br />
                       <span className="fw-semibold">
-                        {todayVisit?.data[0]?.visit_time} ,
-                        {todayVisit?.data[0]?.visit_date}
+                        {todayVisit?.data?.visit_time || "N/A"} ,
+                        {todayVisit?.data?.visit_date || "N/A"}
                       </span>
                     </div>
                   </div>
@@ -141,7 +141,7 @@ const Refferals = () => {
                 <div className="pet-details-info mt-2">
                   <span className="text-muted">Visit Type</span> <br />
                   <span className="fw-semibold">
-                    {todayVisit?.data[0]?.type}
+                    {todayVisit?.data?.type || "N/A"}
                   </span>
                 </div>
               </div>

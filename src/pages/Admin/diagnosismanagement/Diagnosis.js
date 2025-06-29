@@ -55,7 +55,8 @@ const Diagnosis = () => {
       await createDiagnosis({
         diagnosis_body_part: bodyPart,
         diagnosis_name: diagnosisNames,
-        notes: notes
+        notes: notes,
+        user_id: patientId ? Number(patientId) : null,
       }).unwrap();
 
       // Reset form

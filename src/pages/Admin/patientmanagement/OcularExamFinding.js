@@ -1,14 +1,59 @@
-import React from "react";
-import "./patientmanagement.css"
+import React, { useState } from "react";
+import "./patientmanagement.css";
+import { useSearchParams } from "react-router-dom";
+import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
+import { useCreateOcularExamMutation } from "../../../store/services/ocularExamApi";
 
 const OcularExamFinding = () => {
+  const [param] = useSearchParams();
+  const patientId = param.get("patientId");
+  const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+    skip: !patientId,
+  });
+  const [createOcularExam, { isLoading, isSuccess, isError, error }] =
+    useCreateOcularExamMutation();
+  const [formData, setFormData] = useState({
+    od_right_eye: "",
+    os_left_eye: "",
+    document: null,
+    status: "active",
+  });
+  const handleChange = (e) => {
+    const { name, value, files } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: files ? files[0] : value,
+    }));
+  };
+  const handleSubmit = async () => {
+    const data = new FormData();
+    data.append("patient_id", patientId);
+    data.append("od_right_eye", formData.od_right_eye);
+    data.append("os_left_eye", formData.os_left_eye);
+    data.append("status", formData.status);
+    if (formData.document) {
+      data.append("document", formData.document);
+    }
+
+    try {
+      await createOcularExam(data).unwrap();
+      alert("Ocular Exam created");
+      setFormData({
+        od_right_eye: "",
+        os_left_eye: "",
+        document: null,
+        status: "active",
+      });
+    } catch (err) {
+      console.error("Submission failed:", err);
+    }
+  };
   return (
     <div className="container-fluid p-4">
       <div className="row">
         {/* Left Column */}
         <div className="col-md-6 mb-4">
           <div className="card p-3">
-
             <div className="bg-light rounded shadow-sm p-3 mt-4">
               <h6 className="fw-bold text-primary mb-3">
                 Previous Ocular Exam
@@ -49,7 +94,6 @@ const OcularExamFinding = () => {
               </div>
             </div>
 
-
             {/* Previous Vision Assessment Table */}
             <div className="ocular-exam-card border mt-5">
               <h6 className="fw-bold text-primary mb-3">
@@ -72,29 +116,32 @@ const OcularExamFinding = () => {
                       <td>Schirmer Tear Test</td>
                       <td>15mm/min</td>
                       <td>14mm/min</td>
-                      <td><span className="badge bg-success">Normal</span></td>
+                      <td>
+                        <span className="badge bg-success">Normal</span>
+                      </td>
                     </tr>
                     <tr>
                       <td>Oct 25, 2023</td>
                       <td>Fluorescein Stain Test</td>
                       <td>Negative</td>
                       <td>Negative</td>
-                      <td><span className="badge bg-success">Normal</span></td>
+                      <td>
+                        <span className="badge bg-success">Normal</span>
+                      </td>
                     </tr>
                     <tr>
                       <td>Sep 20, 2023</td>
                       <td>Intraocular Pressure</td>
                       <td>18mmHg</td>
                       <td>19mmHg</td>
-                      <td><span className="badge bg-success">Normal</span></td>
+                      <td>
+                        <span className="badge bg-success">Normal</span>
+                      </td>
                     </tr>
                   </tbody>
-
                 </table>
               </div>
             </div>
-
-
 
             {/* Previous Ocular Diagnostics Table */}
             <div className="ocular-exam-card border mt-5">
@@ -118,24 +165,29 @@ const OcularExamFinding = () => {
                       <td>Schirmer Tear Test</td>
                       <td>15mm/min</td>
                       <td>14mm/min</td>
-                      <td><span className="badge bg-success">Normal</span></td>
+                      <td>
+                        <span className="badge bg-success">Normal</span>
+                      </td>
                     </tr>
                     <tr>
                       <td>Oct 25, 2023</td>
                       <td>Fluorescein Stain Test</td>
                       <td>Negative</td>
                       <td>Negative</td>
-                      <td><span className="badge bg-success">Normal</span></td>
+                      <td>
+                        <span className="badge bg-success">Normal</span>
+                      </td>
                     </tr>
                     <tr>
                       <td>Sep 20, 2023</td>
                       <td>Intraocular Pressure</td>
                       <td>18mmHg</td>
                       <td>19mmHg</td>
-                      <td><span className="badge bg-success">Normal</span></td>
+                      <td>
+                        <span className="badge bg-success">Normal</span>
+                      </td>
                     </tr>
                   </tbody>
-
                 </table>
               </div>
             </div>
@@ -163,43 +215,11 @@ const OcularExamFinding = () => {
               <hr />
 
               {/* Visit Details */}
-              {/* <div className="bg-light rounded shadow-sm p-3 mb-4">
-                <h6 className="fw-bold text-primary mb-3">
-                  Today's Visit Details
-                </h6>
-                <div className="row">
-                  <div className="col-md-6 mb-2">
-                    <p className="mb-0 fw-semibold text-muted">Patient Name</p>
-                    <p className="mb-2 text-dark">Max Johnson</p>
-
-                    <p className="mb-0 fw-semibold text-muted">Visit Date</p>
-                    <p className="mb-2 text-dark">April 15, 2025</p>
-
-                    <p className="mb-0 fw-semibold text-muted">
-                      Chief Complaint
-                    </p>
-                    <p className="mb-0 text-dark">
-                      Excessive tearing in right eye
-                    </p>
-                  </div>
-                  <div className="col-md-6 mb-2">
-                    <p className="mb-0 fw-semibold text-muted">Species</p>
-                    <p className="mb-2 text-dark">Canine</p>
-
-                    <p className="mb-0 fw-semibold text-muted">Visit Type</p>
-                    <p className="mb-2 text-dark">Ocular Examination</p>
-
-                    <p className="mb-0 fw-semibold text-muted">
-                      Attending Doctor
-                    </p>
-                    <p className="mb-0 text-dark">Dr. Sarah Wilson</p>
-                  </div>
-                </div>
-              </div> */}
 
               {/* Ocular Exam Inputs */}
               <div className="bg-light rounded shadow-sm p-3">
                 <h6 className="fw-bold text-primary mb-3">Ocular Exam</h6>
+
                 <div className="mb-3">
                   <label className="form-label fw-semibold">
                     OD (Right Eye):
@@ -207,9 +227,13 @@ const OcularExamFinding = () => {
                   <textarea
                     className="form-control"
                     rows="3"
+                    name="od_right_eye"
                     placeholder="Enter OD findings"
-                  ></textarea>
+                    value={formData.od_right_eye}
+                    onChange={handleChange}
+                  />
                 </div>
+
                 <div className="mb-3">
                   <label className="form-label fw-semibold">
                     OS (Left Eye):
@@ -217,17 +241,33 @@ const OcularExamFinding = () => {
                   <textarea
                     className="form-control"
                     rows="3"
+                    name="os_left_eye"
                     placeholder="Enter OS findings"
-                  ></textarea>
+                    value={formData.os_left_eye}
+                    onChange={handleChange}
+                  />
                 </div>
-                <label className="form-label fw-semibold">
-                  Upload Picture
-                </label>
-                <div class="input-group mb-3">
-                  <input type="file" class="form-control" id="inputGroupFile01" />
+
+                <label className="form-label fw-semibold">Upload Picture</label>
+                <div className="input-group mb-3">
+                  <input
+                    type="file"
+                    className="form-control"
+                    name="document"
+                    onChange={handleChange}
+                  />
                 </div>
+
                 <div className="text-end">
-                  <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
+                  <button
+                    type="button"
+                    className="btn text-white"
+                    style={{ backgroundColor: "#4a90a4" }}
+                    onClick={handleSubmit}
+                    disabled={isLoading}
+                  >
+                    {isLoading ? "Saving..." : "Add"}
+                  </button>
                 </div>
               </div>
             </div>
@@ -312,7 +352,13 @@ const OcularExamFinding = () => {
                   </tbody>
                 </table>
                 <div className="text-end me-1 mt-3">
-                  <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
+                  <button
+                    type="button"
+                    class="btn text-white"
+                    style={{ backgroundColor: "#4a90a4" }}
+                  >
+                    Add
+                  </button>
                 </div>
               </div>
             </div>
@@ -415,7 +461,13 @@ const OcularExamFinding = () => {
                   </div>
                 </div>
                 <div className="text-end me-1 mt-3">
-                  <button type="button" class="btn text-white" style={{ backgroundColor: "#4a90a4" }}>Add</button>
+                  <button
+                    type="button"
+                    class="btn text-white"
+                    style={{ backgroundColor: "#4a90a4" }}
+                  >
+                    Add
+                  </button>
                 </div>
               </div>
             </div>
