@@ -13,7 +13,7 @@ export const doctornotesApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["Patient"],
+  tagTypes: ["DoctorNotes"],
   endpoints: (builder) => ({
     createDoctorNote: builder.mutation({
       query: (data) => ({
@@ -21,9 +21,16 @@ export const doctornotesApi = createApi({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ["DoctorNotes"],
+    }),
+    getDoctorNotes: builder.query({
+      query: (patientId) => `/doctor_notes/${patientId}`,
+      providesTags: ["DoctorNotes"],
     }),
   }),
 });
 
-export const { useCreateDoctorNoteMutation } = doctornotesApi;
+export const { 
+  useCreateDoctorNoteMutation,
+  useGetDoctorNotesQuery 
+} = doctornotesApi;
