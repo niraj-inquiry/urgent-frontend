@@ -4,7 +4,7 @@ const SurgeryVisit = () => {
     return (
         <>
             <div class="card shadow-sm p-3 rounded">
-                <h4 class="mb-3">Surgery Visit</h4>
+                <h4 class="mb-3">Surgery History</h4>
                 <div class="table table-responsive">
                     <table class="table table-bordered ">
                         <thead>

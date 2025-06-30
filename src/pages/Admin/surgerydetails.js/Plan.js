@@ -23,8 +23,8 @@ const Plan = () => {
                             className="form-control"
                             placeholder="Select IV catheter"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>
@@ -37,8 +37,8 @@ const Plan = () => {
                             className="form-control"
                             placeholder="Select premedication"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>
@@ -51,8 +51,8 @@ const Plan = () => {
                             className="form-control"
                             placeholder="Select induction drug"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>
@@ -65,8 +65,8 @@ const Plan = () => {
                             className="form-control"
                             placeholder="Select intra-op drug"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>
@@ -95,8 +95,8 @@ const Plan = () => {
                             className="form-control"
                             placeholder="Select IV fluid"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>

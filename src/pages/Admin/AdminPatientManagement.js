@@ -42,9 +42,8 @@ const AdminPatientManagement = () => {
       const years = now.diff(dob, "years");
       const months = now.diff(dob, "months") % 12;
 
-      const age = `${years} year${years !== 1 ? "s" : ""} ${months} month${
-        months !== 1 ? "s" : ""
-      }`;
+      const age = `${years} year${years !== 1 ? "s" : ""} ${months} month${months !== 1 ? "s" : ""
+        }`;
 
       setFormData((prev) => ({
         ...prev,
@@ -737,6 +736,7 @@ const AdminPatientManagement = () => {
                           <input
                             type="email"
                             className="form-control"
+                            placeholder="Enter email"
                             name="email"
                             onChange={handleChange}
                           />
@@ -783,9 +783,51 @@ const AdminPatientManagement = () => {
                             <option value="" hidden>
                               Select Vaccine
                             </option>
-                            <option value="Done">Done</option>
-                            <option value="Pending">Pending</option>
+                            <option value="Done">Up to Date</option>
+                            <option value="Pending">Not Up to Date</option>
                           </select>
+                        </div>
+                      </div>
+
+                      <div className="row">
+                        <div className="col mb-3">
+                          <label className="form-label">Address</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Enter address"
+                            required
+                          />
+                        </div>
+                        <div className="col mb-3">
+                          <label className="form-label">City</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Enter city"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div className="row">
+                        <div className="col mb-3">
+                          <label className="form-label">State</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Enter state"
+                            required
+                          />
+                        </div>
+                        <div className="col mb-3">
+                          <label className="form-label">Zip Code</label>
+                          <input
+                            type="number"
+                            className="form-control"
+                            placeholder="Enter zip code"
+                            required
+                          />
                         </div>
                       </div>
 
