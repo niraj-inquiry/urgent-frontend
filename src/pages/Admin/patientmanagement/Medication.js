@@ -181,8 +181,15 @@ const Medication = () => {
                           <button
                             className="btn btn-sm text-white"
                             style={{ backgroundColor: "#4a90a4" }}
+                            onClick={() => setOpen(true)}
                           >
-                            Print
+                            Refill
+                          </button>
+                          <button
+                            className="btn btn-sm text-white ms-3"
+                            style={{ backgroundColor: "#b8b9b9" }}
+                          >
+                            Re-Print
                           </button>
                         </td>
                       </tr>
@@ -267,6 +274,14 @@ const Medication = () => {
                     required
                   />
                 </div>
+              </div>
+              <div className="my-3 text-end">
+                <button
+                  className="btn btn-sm text-white"
+                  style={{ backgroundColor: "#4a90a4" }}
+                >
+                  <i class="fa-solid fa-plus"></i> Add
+                </button>
               </div>
               <div className="row g-3 mb-3">
                 <div className="col-md-6">
