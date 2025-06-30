@@ -275,6 +275,32 @@ const Medication = () => {
                   />
                 </div>
               </div>
+              <div className="row g-3 mb-3">
+                <div className="col-md-6">
+                  <label className="form-label">Unit Price</label>
+                  <input
+                    type="number"
+                    className="form-control"
+                    name="unitPrice"
+                    placeholder={0.0}
+                    value={form.unitPrice}
+                    onChange={handleChange}
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label">Quantity</label>
+                  <input
+                    type="number"
+                    className="form-control"
+                    name="quantity"
+                    value={form.quantity}
+                    onChange={handleChange}
+                    min="0"
+                  />
+                </div>
+              </div>
               <div className="my-3 text-end">
                 <button
                   className="btn btn-sm text-white"
@@ -307,33 +333,6 @@ const Medication = () => {
                     <option value="Injection">Injection</option>
                     <option value="Topical">Topical</option>
                   </select>
-                </div>
-              </div>
-              <h6 className="mt-3 mb-2 fw-bold">Billing Information</h6>
-              <div className="row g-3 mb-3">
-                <div className="col-md-6">
-                  <label className="form-label">Unit Price</label>
-                  <input
-                    type="number"
-                    className="form-control"
-                    name="unitPrice"
-                    placeholder={0.0}
-                    value={form.unitPrice}
-                    onChange={handleChange}
-                    min="0"
-                    step="0.01"
-                  />
-                </div>
-                <div className="col-md-6">
-                  <label className="form-label">Quantity</label>
-                  <input
-                    type="number"
-                    className="form-control"
-                    name="quantity"
-                    value={form.quantity}
-                    onChange={handleChange}
-                    min="0"
-                  />
                 </div>
               </div>
               <h5>Total Amount: ${totalAmount.toFixed(2)}</h5>
