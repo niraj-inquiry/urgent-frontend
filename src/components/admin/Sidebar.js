@@ -23,6 +23,7 @@ import AnalyticsIcon from "@mui/icons-material/Analytics";
 import SmsIcon from "@mui/icons-material/Sms";
 import { useSelector } from "react-redux";
 import { useNavigate, useLocation } from "react-router-dom";
+import dvmVision from "../../../src/assets/dvmVision.png"
 
 const drawerWidth = 280;
 
@@ -103,13 +104,28 @@ const Sidebar = () => {
         },
       }}
     >
-      <Toolbar sx={{ justifyContent: "center" }}>
-        <Typography variant="h6" sx={{ fontWeight: 600, color: "#5b3d91" }}>
-          <span role="img" aria-label="logo">
-            🐾
-          </span>{" "}
-          {common.menu && "dvmVision"}
-        </Typography>
+      <Toolbar
+        disableGutters
+        sx={{
+          justifyContent: "center",
+          px: 0,
+          py: 1,
+          minHeight: "50px !important",
+        }}
+      >
+        <img
+          src={dvmVision}
+          alt="dvmVision"
+          style={{
+            width: "210px",
+            maxHeight: "60px",
+            objectFit: "cover",
+            display: "block",
+            position: "relative",
+            top: "20px",
+            right: "30px"
+          }}
+        />
       </Toolbar>
 
       <Box sx={{ overflow: "auto" }}>
