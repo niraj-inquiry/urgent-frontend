@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Objective from "./Objective";
 import Assessment from "./Assessment";
@@ -14,8 +14,30 @@ const Subjective = () => {
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
     skip: !patientId,
   });
-  console.log({ getPatient: getPatient?.data });
+  const [textValue, setTextValue] = useState("");
 
+  useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
+    if (saved?.reason_for_visit) {
+      setTextValue(saved.reason_for_visit);
+    }
+  }, []);
+
+  const handleChange = (e) => {
+    setTextValue(e.target.value);
+  };
+
+  const handleNext = () => {
+    const existing = JSON.parse(localStorage.getItem("PatientVisitForm")) || {};
+    const updated = {
+      ...existing,
+      reason_for_visit: textValue,
+    };
+    localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
+  };
+
+
+  console.log(textValue, ":textValue console ")
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -291,12 +313,15 @@ const Subjective = () => {
                   <label className="form-label fw-semibold">
                     Reason for Visit
                   </label>
-                  <textarea className="form-control" />
+                  <textarea className="form-control" value={textValue}
+                    onChange={handleChange} />
                 </div>
                 <div className="d-flex justify-content-end">
                   <button
                     className="btn fw-semibold"
                     style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+                    onClick={handleNext}
+
                   >
                     Next <i className="fa-solid fa-arrow-right ms-1" />
                   </button>

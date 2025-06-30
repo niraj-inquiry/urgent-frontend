@@ -1,6 +1,63 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react';
 
 const Plan = () => {
+    const [formData, setFormData] = useState({
+        surgicalProcedure: 'Dental cleaning with extraction of loose teeth (208, 209, 309).',
+        ivCatheter: '',
+        premedication: '',
+        inductionDrug: '',
+        intraOpDrugs: '',
+        takeHomeMeds: '',
+        ivFluids: '',
+        postOpExam: '',
+        comments: '',
+    });
+
+    // Load data from localStorage on mount
+    useEffect(() => {
+        const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
+        if (saved) {
+            setFormData({
+                surgicalProcedure: saved.surgical_procedure || "",
+                ivCatheter: saved.intravenous_catheter || "",
+                premedication: saved.premedication || "",
+                inductionDrug: saved.induction_drug || "",
+                intraOpDrugs: saved.intra_op_drugs || "",
+                takeHomeMeds: saved.medications_take_home || "",
+                ivFluids: saved.intravenous_fluids || "",
+                postOpExam: saved.post_operative_physical_exam || "",
+                comments: saved.comments || "",
+            });
+        }
+    }, []);
+
+    const handleNext = () => {
+        const existing = JSON.parse(localStorage.getItem("PatientVisitForm")) || {};
+        const updated = {
+            ...existing,
+            surgical_procedure: formData.surgicalProcedure,
+            intravenous_catheter: formData.ivCatheter,
+            premedication: formData.premedication,
+            induction_drug: formData.inductionDrug,
+            intra_op_drugs: formData.intraOpDrugs,
+            medications_take_home: formData.takeHomeMeds,
+            intravenous_fluids: formData.ivFluids,
+            post_operative_physical_exam: formData.postOpExam,
+            comments: formData.comments,
+        };
+        localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
+    };
+
+
+    // Handle input change
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
     return (
         <div className="container my-4">
             <h5 className="fw-semibold mb-4">Plan</h5>
@@ -11,9 +68,12 @@ const Plan = () => {
                     <input
                         type="text"
                         className="form-control text-muted"
-                        defaultValue="Dental cleaning with extraction of loose teeth (208, 209, 309)."
+                        name="surgicalProcedure"
+                        value={formData.surgicalProcedure}
+                        onChange={handleChange}
                     />
                 </div>
+
                 {/* Intravenous Catheter */}
                 <div className="col-md-6">
                     <label className="form-label fw-semibold">Intravenous Catheter</label>
@@ -21,6 +81,9 @@ const Plan = () => {
                         <input
                             type="text"
                             className="form-control"
+                            name="ivCatheter"
+                            value={formData.ivCatheter}
+                            onChange={handleChange}
                             placeholder="Select IV catheter"
                         />
                         <span className="input-group-text bg-white">
@@ -28,6 +91,7 @@ const Plan = () => {
                         </span>
                     </div>
                 </div>
+
                 {/* Premedication */}
                 <div className="col-md-6">
                     <label className="form-label fw-semibold">Premedication</label>
@@ -35,6 +99,9 @@ const Plan = () => {
                         <input
                             type="text"
                             className="form-control"
+                            name="premedication"
+                            value={formData.premedication}
+                            onChange={handleChange}
                             placeholder="Select premedication"
                         />
                         <span className="input-group-text bg-white">
@@ -42,6 +109,7 @@ const Plan = () => {
                         </span>
                     </div>
                 </div>
+
                 {/* Induction Drug */}
                 <div className="col-md-6">
                     <label className="form-label fw-semibold">Induction Drug</label>
@@ -49,6 +117,9 @@ const Plan = () => {
                         <input
                             type="text"
                             className="form-control"
+                            name="inductionDrug"
+                            value={formData.inductionDrug}
+                            onChange={handleChange}
                             placeholder="Select induction drug"
                         />
                         <span className="input-group-text bg-white">
@@ -56,6 +127,7 @@ const Plan = () => {
                         </span>
                     </div>
                 </div>
+
                 {/* Intra-op Drugs */}
                 <div className="col-md-6">
                     <label className="form-label fw-semibold">Intra-op Drugs</label>
@@ -63,6 +135,9 @@ const Plan = () => {
                         <input
                             type="text"
                             className="form-control"
+                            name="intraOpDrugs"
+                            value={formData.intraOpDrugs}
+                            onChange={handleChange}
                             placeholder="Select intra-op drug"
                         />
                         <span className="input-group-text bg-white">
@@ -70,6 +145,7 @@ const Plan = () => {
                         </span>
                     </div>
                 </div>
+
                 {/* Medications (Take Home) */}
                 <div className="col-md-6">
                     <label className="form-label fw-semibold">Medications (Take Home)</label>
@@ -77,6 +153,9 @@ const Plan = () => {
                         <input
                             type="text"
                             className="form-control"
+                            name="takeHomeMeds"
+                            value={formData.takeHomeMeds}
+                            onChange={handleChange}
                             placeholder="Select medication"
                         />
                         <span className="input-group-text bg-white">
@@ -86,6 +165,7 @@ const Plan = () => {
                         </span>
                     </div>
                 </div>
+
                 {/* Intravenous Fluids */}
                 <div className="col-md-6">
                     <label className="form-label fw-semibold">Intravenous Fluids</label>
@@ -93,6 +173,9 @@ const Plan = () => {
                         <input
                             type="text"
                             className="form-control"
+                            name="ivFluids"
+                            value={formData.ivFluids}
+                            onChange={handleChange}
                             placeholder="Select IV fluid"
                         />
                         <span className="input-group-text bg-white">
@@ -100,27 +183,34 @@ const Plan = () => {
                         </span>
                     </div>
                 </div>
+
                 {/* Post-op Physical Exam */}
                 <div className="col-md-6">
-                    <label className="form-label fw-semibold">
-                        Post-operative Physical Exam
-                    </label>
+                    <label className="form-label fw-semibold">Post-operative Physical Exam</label>
                     <input
                         type="text"
                         className="form-control"
+                        name="postOpExam"
+                        value={formData.postOpExam}
+                        onChange={handleChange}
                         placeholder="Enter post-operative exam findings..."
                     />
                 </div>
             </div>
-            {/* Assessment Comments */}
+
+            {/* Additional Comments */}
             <div className="my-4">
                 <label className="form-label fw-semibold">Additional Comments</label>
                 <textarea
                     className="form-control"
                     rows={4}
+                    name="comments"
+                    value={formData.comments}
+                    onChange={handleChange}
                     placeholder="Enter additional comments..."
                 />
             </div>
+
             {/* Buttons */}
             <div className="d-flex justify-content-end gap-2 mt-4">
                 <button
@@ -132,13 +222,13 @@ const Plan = () => {
                 <button
                     className="btn fw-semibold"
                     style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+                    onClick={handleNext}
                 >
                     Next <i className="fa-solid fa-arrow-right ms-1" />
                 </button>
             </div>
         </div>
+    );
+};
 
-    )
-}
-
-export default Plan
+export default Plan;
