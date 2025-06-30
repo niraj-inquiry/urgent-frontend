@@ -330,8 +330,8 @@ const Medications = () => {
                         <span className="badge paid mt-1">Paid</span>
                         <div className="icons" style={{ cursor: "pointer" }}>
                           <i className="fa-solid fa-print text-success" />
-                          <i className="fa-solid fa-circle-info text-primary mx-2" />
-                          <i className="fa-solid fa-ellipsis-vertical text-dark" />
+                          <i class="fa-solid fa-pen-to-square mx-3" data-bs-toggle="modal" data-bs-target="#editModal" style={{ color: "#d9a440" }}></i>
+                          <i class="fa-solid fa-trash text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"></i>
                         </div>
                       </div>
                     </div>
@@ -385,11 +385,10 @@ const Medications = () => {
                         </div>
                       </div>
                       <div className="d-flex justify-content-between my-3">
-                        <span className="badge paid mt-1">Paid</span>
+                        <span className="badge bg-success mt-1">Paid</span>
                         <div className="icons" style={{ cursor: "pointer" }}>
-                          <i className="fa-solid fa-print text-success" />
-                          <i className="fa-solid fa-circle-info text-primary mx-2" />
-                          <i className="fa-solid fa-ellipsis-vertical text-dark" />
+                          <i className="fa-solid fa-print text-success me-3" />
+                         <i class="fa-solid fa-trash text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"></i>
                         </div>
                       </div>
                     </div>
@@ -400,6 +399,55 @@ const Medications = () => {
           ) : (
             "No	complete medications found."
           )}
+        </div>
+
+        {/* <!-- Edit Modal --> */}
+        <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Edit Medications</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <form>
+                  <div class="mb-3">
+                    <label for="medication" class="form-label">Medication Name</label>
+                    <input type="text" class="form-control" id="medication" aria-describedby="medication" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="medication" class="form-label">Date</label>
+                    <input type="date" class="form-control" id="medication" aria-describedby="medication" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="medication" class="form-label">Note</label>
+                    <input type="text" class="form-control" id="medication" aria-describedby="medication" />
+                  </div>
+                  <button type="button" class="btn text-white" data-bs-dismiss="modal"  style={{ backgroundColor: "#b8b9b9" }}>Close</button>
+                  <button type="submit" class="btn text-white ms-3"  style={{ backgroundColor: "#4a90a4" }}>Submit</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* <!-- Delete Modal --> */}
+        <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                Are you sure you want to delete this medication?
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn text-white" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
+                <button type="button" class="btn btn-danger">Delete</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </>

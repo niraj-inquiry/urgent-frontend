@@ -574,7 +574,7 @@ const AdminPatientManagement = () => {
                             onChange={handleImageChange}
                           />
                         </div>
-                        <p className="text-center mt-2">Upload Staff photo</p>
+                        <p className="text-center mt-2">Upload pet photo</p>
                       </div>
 
                       <div className="row">

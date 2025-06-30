@@ -50,6 +50,18 @@ const Overview = () => {
   };
   console.log({ getPatient: getPatient?.data });
 
+
+  // Phone Number Formate
+  const formatPhoneNumber = (number) => {
+    if (!number) return "";
+    const cleaned = number.replace(/\D/g, ""); // Remove non-digits
+    const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+    if (match) {
+      return `${match[1]}-${match[2]}-${match[3]}`;
+    }
+    return number; // return original if not 10 digits
+  };
+
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -218,7 +230,7 @@ const Overview = () => {
                     <div className="d-flex justify-content-between mb-2">
                       <span className="text-muted">DOB:</span>
                       <strong>
-                        {moment(getPatient?.data?.pet_dob).format("YYYY-MM-DD")}
+                        {moment(getPatient?.data?.pet_dob).format("MM-DD-YYYY")}
                       </strong>
                     </div>
                     <div className="d-flex justify-content-between mb-2">
@@ -249,7 +261,7 @@ const Overview = () => {
                     </p>
                     <p className="d-flex justify-content-between">
                       <span className="text-muted">Owner number:</span>
-                      <strong>{getPatient?.data?.phone_number}</strong>
+                      <strong>{formatPhoneNumber(getPatient?.data?.phone_number)}</strong>
                     </p>
                     <p className="d-flex justify-content-between">
                       <span className="text-muted">Owner mailing address:</span>
@@ -539,22 +551,22 @@ const Overview = () => {
                   {visitLoading
                     ? "Loading..."
                     : visit?.data?.data?.map((item, index) => (
-                        <div
-                          className="bg-light p-3 rounded mb-3"
-                          index={index}
-                        >
-                          <div className="d-flex justify-content-between">
-                            <strong>General Checkup</strong>
-                            <small className="text-muted">{`${item?.visit_date}, ${item?.visit_time} `}</small>
-                          </div>
-                          <hr />
-                          <p className="text-muted mb-1">Visit ID:{item?.id}</p>
-                          <p className="text-muted mb-1">Type: {item?.type}</p>
-                          <p>
-                            <strong>Notes:</strong> {item?.reason}
-                          </p>
+                      <div
+                        className="bg-light p-3 rounded mb-3"
+                        index={index}
+                      >
+                        <div className="d-flex justify-content-between">
+                          <strong>General Checkup</strong>
+                          <small className="text-muted">{`${item?.visit_date}, ${item?.visit_time} `}</small>
                         </div>
-                      ))}
+                        <hr />
+                        <p className="text-muted mb-1">Visit ID:{item?.id}</p>
+                        <p className="text-muted mb-1">Type: {item?.type}</p>
+                        <p>
+                          <strong>Notes:</strong> {item?.reason}
+                        </p>
+                      </div>
+                    ))}
                 </div>
               </div>
             </div>
