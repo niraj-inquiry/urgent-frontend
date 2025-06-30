@@ -26,7 +26,19 @@ export const visitApi = createApi({
       }),
       providesTags: ["Auth"],
     }),
+    createVisit: builder.mutation({
+      query: (visitData) => ({
+        url: "/visits",
+        method: "POST",
+        body: visitData,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
   }),
 });
 
-export const { useGetVisitsByPatientIdQuery, useGetTodayVisitQuery } = visitApi;
+export const {
+  useGetVisitsByPatientIdQuery,
+  useGetTodayVisitQuery,
+  useCreateVisitMutation,
+} = visitApi;

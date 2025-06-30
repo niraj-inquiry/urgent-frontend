@@ -10,19 +10,39 @@ import Diagnosis from "./Diagnosis";
 import DoctorNotes from "./DoctorNotes";
 import imgpath from "../../../api/imagepath";
 import { useGetPetMedicationByIdQuery } from "../../../store/services/petmedicationApi";
-import { useGetVisitsByPatientIdQuery } from "../../../store/services/visitApi";
+import {
+	useCreateVisitMutation,
+	useGetVisitsByPatientIdQuery,
+} from "../../../store/services/visitApi";
 import { goBack } from "../../../components/common/backbtn";
 import CommonModal from "../../../components/common/modal";
 import moment from "moment";
+import { useUpdatePatientMutation } from "../../../store/services/authApi";
+import { useGetAllMedicalRecordQuery } from "../../../store/services/historyApi";
 const Overview = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
   const [visitModal, setVisitModal] = useState(null);
   const [note, setNote] = useState(null);
   const [showConsent, setShowConsent] = useState(false);
-  const { data: getPatient } = useGetPatientByIdQuery(patientId, {
-    skip: !patientId,
-  });
+	const [visitDate, setVisitDate] = useState("13-05-2025");
+	const [visitTime, setVisitTime] = useState("01:56");
+	const [visitType, setVisitType] = useState("GENERAL");
+	const [visitReason, setVisitReason] = useState("TESITNG DATA");
+	const [wieghtModal, setWieghtModal] = useState(false);
+	const [wieght, setWieght] = useState("");
+	const [emgModal, setEmgModal] = useState(false);
+
+	const { data: getPatient, refetch: patientRefetch } = useGetPatientByIdQuery(
+		patientId,
+		{
+			skip: !patientId,
+			}
+		);
+	const [name, setName] = useState(getPatient?.data?.name || "");
+	const [phoneNumber, setPhoneNumber] = useState(
+		getPatient?.data?.phone_number || ""
+	);
   const { data: medication } = useGetPetMedicationByIdQuery(patientId, {
     skip: !patientId,
   });
@@ -32,7 +52,13 @@ const Overview = () => {
       skip: !patientId,
     }
   );
-  // console.log({ datasssss: medication?.data });
+	const { data: history, refetch: historyRefetch } =
+		useGetAllMedicalRecordQuery(patientId, {
+			skip: !patientId,
+		});
+	const [createVisit, { isLoading: isCreating }] = useCreateVisitMutation();
+	const [updatePatient, { isLoading: isUpdating }] = useUpdatePatientMutation();
+	console.log({ datasssss: history?.data });
 
   const goToTab = (tabId) => {
     const tabTrigger = document.querySelector(
@@ -45,11 +71,22 @@ const Overview = () => {
 
   const [weightType, setWeightType] = useState("");
 
-  const handleWeightChange = (e) => {
-    setWeightType(e.target.value);
+	const handleWeightChange = async (e) => {
+		try {
+			const payload = {
+				pet_weight: wieght,
+				weight_unit: weightType,
+			};
+			await updatePatient({ patientId, ...payload });
+			setWieghtModal(false);
+			setWieght("");
+			setWeightType("");
+			patientRefetch();
+		} catch (error) {
+			console.error("Failed to update weight", error);
+		}
   };
   console.log({ getPatient: getPatient?.data });
-
 
   // Phone Number Formate
   const formatPhoneNumber = (number) => {
@@ -61,6 +98,42 @@ const Overview = () => {
     }
     return number; // return original if not 10 digits
   };
+
+	const handleVisitSubmit = async () => {
+		try {
+			const payload = {
+				patient_id: Number(patientId),
+				visit_date: visitDate,
+				visit_time: visitTime,
+				type: visitType,
+				reason: visitReason,
+			};
+			await createVisit(payload);
+			setVisitModal(false);
+			setVisitDate("");
+			setVisitTime("");
+			setVisitType("");
+			setVisitReason("");
+		} catch (error) {
+			console.error("Failed to create visit", error);
+		}
+	};
+
+	const handleEmergencyContact = async () => {
+		try {
+			const payload = {
+				name: name,
+				phone_number: phoneNumber,
+			};
+			await updatePatient({ patientId, ...payload });
+			setEmgModal(false);
+			setName("");
+			setPhoneNumber("");
+			patientRefetch();
+		} catch (error) {
+			console.error("Failed to add emergency contact", error);
+		}
+	};
 
   return (
     <>
@@ -202,8 +275,7 @@ const Overview = () => {
                     <button
                       type="button"
                       class="btn text-white mt-3"
-                      data-bs-toggle="modal"
-                      data-bs-target="#emergencymodal"
+												onClick={() => setEmgModal(true)}
                       style={{ backgroundColor: "#4a90a4" }}
                     >
                       Add Emergency Contact
@@ -261,7 +333,9 @@ const Overview = () => {
                     </p>
                     <p className="d-flex justify-content-between">
                       <span className="text-muted">Owner number:</span>
-                      <strong>{formatPhoneNumber(getPatient?.data?.phone_number)}</strong>
+												<strong>
+													{formatPhoneNumber(getPatient?.data?.phone_number)}
+												</strong>
                     </p>
                     <p className="d-flex justify-content-between">
                       <span className="text-muted">Owner email address:</span>
@@ -269,7 +343,9 @@ const Overview = () => {
                     </p>
                     <p className="d-flex justify-content-between">
                       <span className="text-muted">Owner mailing address:</span>
-                      <strong>17829 Murdock Cir, Port Charlotte, FL 33948</strong>
+												<strong>
+													17829 Murdock Cir, Port Charlotte, FL 33948
+												</strong>
                     </p>
                   </div>
                   <hr />
@@ -357,7 +433,9 @@ const Overview = () => {
                             <span className="text-muted">
                               Office mailing address:
                             </span>
-                            <strong>17829 Murdock Cir, Port Charlotte, FL 33948</strong>
+															<strong>
+																17829 Murdock Cir, Port Charlotte, FL 33948
+															</strong>
                           </p>
                         </div>
                       </div>
@@ -415,8 +493,7 @@ const Overview = () => {
                       <a
                         routerlink="/admin/comminucation"
                         className="pet-details-action-card pet-details-action-red"
-                        data-bs-toggle="modal"
-                        data-bs-target="#showemergencymodal"
+													onClick={() => setEmgModal(true)}
                         style={{ cursor: "pointer" }}
                       >
                         <div className="pet-details-action-icon">
@@ -455,8 +532,7 @@ const Overview = () => {
                       <a
                         className="pet-details-action-card pet-details-action-cyan"
                         style={{ cursor: "pointer" }}
-                        data-bs-toggle="modal"
-                        data-bs-target="#weightModal"
+													onClick={() => setWieghtModal(true)}
                       >
                         <div className="pet-details-action-icon">
                           <i class="fa-solid fa-weight-scale"></i>
@@ -468,74 +544,52 @@ const Overview = () => {
                 </div>
 
                 {/* <!-- Modal --> */}
-                <div
-                  class="modal fade"
-                  id="weightModal"
-                  tabindex="-1"
-                  aria-labelledby="exampleModalLabel"
-                  aria-hidden="true"
-                >
-                  <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                      <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">
-                          Change Weight
-                        </h5>
-                        <button
-                          type="button"
-                          class="btn-close"
-                          data-bs-dismiss="modal"
-                          aria-label="Close"
-                        ></button>
-                      </div>
-                      <div class="modal-body">
-                        <label className="form-label">Pet Weight</label>
-                        <select
-                          className="form-select"
-                          name="pet_weight_type"
-                          required
-                          onChange={handleWeightChange}
-                          value={weightType}
-                        >
-                          <option value="">Select Weight</option>
-                          <option value="Kg">Kg</option>
-                          <option value="Pound">Pound</option>
-                        </select>
+									<CommonModal
+										open={wieghtModal}
+										setOpen={setWieghtModal}
+										width={500}
+									>
+										<h5 class="modal-title" id="exampleModalLabel">
+											Change Weight
+										</h5>
+										<div class="modal-body">
+											<label className="form-label">Pet Weight</label>
+											<select
+												className="form-select"
+												name="pet_weight_type"
+												required
+												onChange={(e) => setWeightType(e.target.value)}
+												value={weightType}
+											>
+												<option value="">Select Weight</option>
+												<option value="Kg">Kg</option>
+												<option value="Pound">Pound</option>
+											</select>
 
-                        {/* Conditional Input Field */}
-                        {weightType && (
-                          <div className="mt-3">
-                            <label>Enter Weight ({weightType})</label>
-                            <input
-                              type="number"
-                              name="pet_weight_value"
-                              className="form-control"
-                              placeholder={`Enter weight in ${weightType}`}
-                              required
-                            />
-                          </div>
-                        )}
-                      </div>
-                      <div class="modal-footer">
-                        <button
-                          type="button"
-                          class="btn text-white"
-                          data-bs-dismiss="modal"
-                          style={{ backgroundColor: "#b8b9b9" }}
-                        >
-                          Close
-                        </button>
-                        <button
-                          type="button"
-                          class="btn text-white"
-                          style={{ backgroundColor: "#4a90a4" }}
-                        >
-                          Change
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+											{/* Conditional Input Field */}
+											{weightType && (
+												<div className="mt-3">
+													<label>Enter Weight ({weightType})</label>
+													<input
+														type="number"
+														className="form-control"
+														placeholder={`Enter weight in ${weightType}`}
+														required
+														value={wieght}
+														onChange={(e) => setWieght(e.target.value)}
+													/>
+												</div>
+											)}
+										</div>
+										<button
+											type="button"
+											class="btn text-white"
+											onClick={handleWeightChange}
+											style={{ backgroundColor: "#4a90a4" }}
+										>
+											Change
+										</button>
+									</CommonModal>
 
                 {/* Medical History */}
                 <div className="card p-3">
@@ -555,22 +609,22 @@ const Overview = () => {
                   {visitLoading
                     ? "Loading..."
                     : visit?.data?.data?.map((item, index) => (
-                      <div
-                        className="bg-light p-3 rounded mb-3"
-                        index={index}
-                      >
-                        <div className="d-flex justify-content-between">
-                          <strong>General Checkup</strong>
-                          <small className="text-muted">{`${item?.visit_date}, ${item?.visit_time} `}</small>
-                        </div>
-                        <hr />
-                        <p className="text-muted mb-1">Visit ID:{item?.id}</p>
-                        <p className="text-muted mb-1">Type: {item?.type}</p>
-                        <p>
-                          <strong>Notes:</strong> {item?.reason}
-                        </p>
-                      </div>
-                    ))}
+																					<div
+																						className="bg-light p-3 rounded mb-3"
+																						index={index}
+																					>
+																						<div className="d-flex justify-content-between">
+																							<strong>General Checkup</strong>
+																							<small className="text-muted">{`${item?.visit_date}, ${item?.visit_time} `}</small>
+																						</div>
+																						<hr />
+																						<p className="text-muted mb-1">Visit ID:{item?.id}</p>
+																						<p className="text-muted mb-1">Type: {item?.type}</p>
+																						<p>
+																							<strong>Notes:</strong> {item?.reason}
+																						</p>
+																					</div>
+																				))}
                 </div>
               </div>
             </div>
@@ -626,8 +680,8 @@ const Overview = () => {
               <input
                 type="date"
                 className="form-control"
-                id="visitDate"
-                defaultValue="2025-06-26"
+									value={visitDate}
+									onChange={(e) => setVisitDate(e.target.value)}
               />
             </div>
             <div className="col-md-6">
@@ -637,8 +691,8 @@ const Overview = () => {
               <input
                 type="time"
                 className="form-control"
-                id="visitTime"
-                defaultValue="10:30"
+									value={visitTime}
+									onChange={(e) => setVisitTime(e.target.value)}
               />
             </div>
           </div>
@@ -651,8 +705,9 @@ const Overview = () => {
               <input
                 type="text"
                 className="form-control"
-                id="visitType"
-                defaultValue="Follow-up"
+									value={visitType}
+									onChange={(e) => setVisitType(e.target.value)}
+									placeholder="e.g. General Checkup, Emergency, etc."
               />
             </div>
             <div className="col-md-6">
@@ -661,8 +716,10 @@ const Overview = () => {
               </label>
               <textarea
                 className="form-control"
-                id="visitReason"
-                defaultValue={"Routine vaccination"}
+									value={visitReason}
+									onChange={(e) => setVisitReason(e.target.value)}
+									placeholder="Describe the reason for the visit"
+									rows={3}
               />
             </div>
           </div>
@@ -716,7 +773,11 @@ const Overview = () => {
                 </div>
                 <div className="col-md-6">
                   <label className="form-label">Phone Number</label>
-                  <input type="tel" className="form-control" placeholder="123-456-7890" />
+										<input
+											type="tel"
+											className="form-control"
+											placeholder="123-456-7890"
+										/>
                 </div>
                 <div className="col-md-6">
                   <label className="form-label">Pet’s Name</label>
@@ -728,7 +789,11 @@ const Overview = () => {
                 </div>
                 <div className="col-md-6">
                   <label className="form-label">Age / DOB</label>
-                  <input type="text" className="form-control" placeholder="MM/DD/YYYY" />
+										<input
+											type="text"
+											className="form-control"
+											placeholder="MM/DD/YYYY"
+										/>
                 </div>
                 <div className="col-md-6">
                   <label className="form-label">Sex</label>
@@ -767,19 +832,28 @@ const Overview = () => {
               <hr className="my-4" />
               <h5>Risks &amp; Authorization</h5>
               <p>
-                I authorize the veterinarian and staff of Visionary Vet Hospital to perform
-                the described procedure(s). I understand the risks of anesthesia, unforeseen
-                conditions, and agree to pain management and emergency actions as necessary.
+									I authorize the veterinarian and staff of Visionary Vet Hospital
+									to perform the described procedure(s). I understand the risks of
+									anesthesia, unforeseen conditions, and agree to pain management
+									and emergency actions as necessary.
               </p>
               {/* Options */}
               <div className="form-check mb-2">
-                <input className="form-check-input" type="checkbox" id="bloodwork" />
+									<input
+										className="form-check-input"
+										type="checkbox"
+										id="bloodwork"
+									/>
                 <label className="form-check-label" htmlFor="bloodwork">
                   Pre-surgical bloodwork approved
                 </label>
               </div>
               <div className="form-check mb-2">
-                <input className="form-check-input" type="checkbox" id="fluids" />
+									<input
+										className="form-check-input"
+										type="checkbox"
+										id="fluids"
+									/>
                 <label className="form-check-label" htmlFor="fluids">
                   IV fluids approved
                 </label>
@@ -789,7 +863,11 @@ const Overview = () => {
               <div className="row">
                 <div className="col-md-3">
                   <div className="form-check">
-                    <input className="form-check-input" type="checkbox" id="chip" />
+											<input
+												className="form-check-input"
+												type="checkbox"
+												id="chip"
+											/>
                     <label className="form-check-label" htmlFor="chip">
                       Microchip
                     </label>
@@ -797,7 +875,11 @@ const Overview = () => {
                 </div>
                 <div className="col-md-3">
                   <div className="form-check">
-                    <input className="form-check-input" type="checkbox" id="nails" />
+											<input
+												className="form-check-input"
+												type="checkbox"
+												id="nails"
+											/>
                     <label className="form-check-label" htmlFor="nails">
                       Nail Trim
                     </label>
@@ -805,7 +887,11 @@ const Overview = () => {
                 </div>
                 <div className="col-md-3">
                   <div className="form-check">
-                    <input className="form-check-input" type="checkbox" id="ears" />
+											<input
+												className="form-check-input"
+												type="checkbox"
+												id="ears"
+											/>
                     <label className="form-check-label" htmlFor="ears">
                       Ear Cleaning
                     </label>
@@ -816,13 +902,23 @@ const Overview = () => {
               <hr className="my-4" />
               <h5>Emergency CPR Instructions</h5>
               <div className="form-check mb-2">
-                <input className="form-check-input" type="radio" name="cpr" id="cprYes" />
+									<input
+										className="form-check-input"
+										type="radio"
+										name="cpr"
+										id="cprYes"
+									/>
                 <label className="form-check-label" htmlFor="cprYes">
                   Perform CPR if needed (additional cost may apply)
                 </label>
               </div>
               <div className="form-check mb-2">
-                <input className="form-check-input" type="radio" name="cpr" id="cprNo" />
+									<input
+										className="form-check-input"
+										type="radio"
+										name="cpr"
+										id="cprNo"
+									/>
                 <label className="form-check-label" htmlFor="cprNo">
                   Do not perform CPR
                 </label>
@@ -869,15 +965,14 @@ const Overview = () => {
                   Download as PDF
                 </button>
               </div>
-            </div>
-
+							</div>
           )}
 
           <div className="mt-3 text-end">
-            <button
-              type="button"
+							<button
               className="btn"
               style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+								onClick={() => handleVisitSubmit()}
             >
               Save changes
             </button>
@@ -1018,53 +1113,42 @@ const Overview = () => {
         </div>
 
         {/* <!--Show Emergency Modal --> */}
-        <div
-          class="modal fade"
-          id="showemergencymodal"
-          tabindex="-1"
-          aria-labelledby="exampleModalLabel"
-          aria-hidden="true"
-        >
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">
-                  Emergency Contact
-                </h5>
-                <button
-                  type="button"
-                  class="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                ></button>
-              </div>
-              <div class="modal-body">
-                <div className="medication-card mt-2 card mb-3 p-3">
-                  <div className="notes">
-                    <p>
-                      <strong>First name:</strong> Emily
-                    </p>
-                  </div>
-                  <div className="discription">
-                    <p>
-                      <strong>Last name:</strong> Smith
-                    </p>
-                  </div>
-                  <div className="discription">
-                    <p>
-                      <strong>Cell phone number:</strong> 333-333-3333
-                    </p>
-                  </div>
-                  <div className="discription">
-                    <p>
-                      <strong>Secondary number:</strong> 333-333-3333
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+					<CommonModal open={emgModal} setOpen={setEmgModal} width={500}>
+						<h5 class="modal-title" id="exampleModalLabel">
+							Emergency Contact
+						</h5>
+						<div className="mb-3">
+							<label className="form-label">Name</label>
+							<input
+								type="text"
+								className="form-control"
+								value={name}
+								onChange={(e) => setName(e.target.value)}
+								placeholder="Enter your name"
+								required
+							/>
           </div>
-        </div>
+
+						<div className="mb-3">
+							<label className="form-label">Phone Number</label>
+							<input
+								type="tel"
+								className="form-control"
+								value={phoneNumber}
+								onChange={(e) => setPhoneNumber(e.target.value)}
+								placeholder="Enter phone number"
+								required
+							/>
+						</div>
+
+						<button
+							type="submit"
+							className="btn btn-primary"
+							onClick={() => handleEmergencyContact()}
+						>
+							{isUpdating ? "Submiting..." : "Submit"}
+						</button>
+					</CommonModal>
       </div>
     </>
   );
