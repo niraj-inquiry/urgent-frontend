@@ -23,6 +23,8 @@ import { visitApi } from "./services/visitApi";
 import { referalApi } from "./services/referalApi";
 import { medicalReportsApi } from "./services/medicalReportsApi";
 import { ocularExamApi } from "./services/ocularExamApi";
+import { historyApi } from "./services/historyApi";
+
 export const store = configureStore({
   reducer: {
     admin: adminReducer,
@@ -49,6 +51,7 @@ export const store = configureStore({
     [referalApi.reducerPath]: referalApi.reducer,
     [medicalReportsApi.reducerPath]: medicalReportsApi.reducer,
     [ocularExamApi.reducerPath]: ocularExamApi.reducer,
+    [historyApi.reducerPath]: historyApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -76,5 +79,6 @@ export const store = configureStore({
       referalApi.middleware,
       medicalReportsApi.middleware,
       ocularExamApi.middleware,
+      historyApi.middleware,
     ]),
 });

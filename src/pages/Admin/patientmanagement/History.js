@@ -13,6 +13,7 @@ const History = () => {
     skip: !patientId,
   });
 
+  console.log("------------", medication)
   const { data: visit, isLoading: visitLoading } = useGetVisitsByPatientIdQuery(
     patientId,
     {

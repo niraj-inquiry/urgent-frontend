@@ -4,7 +4,7 @@ import Medication from "./Medication";
 import OcularExamFinding from "./OcularExamFinding";
 import AdditionalDiagnosis from "./AdditionalDiagnosis";
 import Refferals from "./Refferals";
-import { data, Link, useSearchParams } from "react-router-dom";
+import { data, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
 import Diagnosis from "./Diagnosis";
 import DoctorNotes from "./DoctorNotes";
@@ -16,6 +16,7 @@ import CommonModal from "../../../components/common/modal";
 import moment from "moment";
 const Overview = () => {
   const [param] = useSearchParams();
+    const navigate = useNavigate();
   const patientId = param.get("patientId");
   const [visitModal, setVisitModal] = useState(null);
   const [note, setNote] = useState(null);
@@ -444,15 +445,16 @@ const Overview = () => {
                         </div>
                         <div>Share Records</div>
                       </a>
-                      <a
-                        className="pet-details-action-card pet-details-action-cyan"
-                        style={{ cursor: "pointer" }}
-                      >
-                        <div className="pet-details-action-icon">
-                          <i className="fa-solid fa-print" />
-                        </div>
-                        <div>Print Report</div>
-                      </a>
+                       <a
+      className="pet-details-action-card pet-details-action-cyan"
+      style={{ cursor: "pointer" }}
+      onClick={() => navigate(`/admin/print-history/${patientId}`)}
+    >
+      <div className="pet-details-action-icon">
+        <i className="fa-solid fa-print" />
+      </div>
+      <div>Print Report</div>
+    </a>
                       <a
                         className="pet-details-action-card pet-details-action-cyan"
                         style={{ cursor: "pointer" }}
