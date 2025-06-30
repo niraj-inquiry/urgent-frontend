@@ -1,3 +1,3 @@
-const imgpath = "https://pet-medical-dev-1.onrender.com";
+const imgpath = "http://54.83.166.118:8000";
 
-export default imgpath
+export default imgpath;
