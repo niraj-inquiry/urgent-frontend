@@ -148,7 +148,7 @@ const Sidebar = () => {
                   <ListItemText
                     primary={item.text}
                     primaryTypographyProps={{
-                      fontSize: 14,
+                      fontSize: 16,
                       fontWeight: isActive ? 600 : 500,
                     }}
                   />

@@ -11,10 +11,15 @@ import DoctorNotes from "./DoctorNotes";
 import imgpath from "../../../api/imagepath";
 import { useGetPetMedicationByIdQuery } from "../../../store/services/petmedicationApi";
 import { useGetVisitsByPatientIdQuery } from "../../../store/services/visitApi";
-
+import { goBack } from "../../../components/common/backbtn";
+import CommonModal from "../../../components/common/modal";
+import moment from "moment";
 const Overview = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
+  const [visitModal, setVisitModal] = useState(null);
+  const [note, setNote] = useState(null);
+  const [showConsent, setShowConsent] = useState(false);
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
     skip: !patientId,
   });
@@ -43,6 +48,7 @@ const Overview = () => {
   const handleWeightChange = (e) => {
     setWeightType(e.target.value);
   };
+  console.log({ getPatient: getPatient?.data });
 
   return (
     <>
@@ -54,22 +60,21 @@ const Overview = () => {
             <div>
               {/* Trigger Modal */}
               <button
-                data-bs-toggle="modal"
-                data-bs-target="#newVisit"
+                onClick={() => setVisitModal(true)}
                 className="btn me-2"
                 style={{ backgroundColor: "#4a90a4", color: "#fff" }}
               >
                 New Visit
               </button>
               {/* Back Button */}
-              <Link to="/admin/patient-management">
-                <button
-                  className="btn"
-                  style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
-                >
-                  <i className="fa-solid fa-arrow-left" /> Back
-                </button>
-              </Link>
+
+              <button
+                className="btn"
+                style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
+                onClick={() => goBack()}
+              >
+                <i className="fa-solid fa-arrow-left" /> Back
+              </button>
             </div>
           </div>
           {/* Tab Navigation */}
@@ -152,90 +157,6 @@ const Overview = () => {
           </div>
         </div>
 
-        {/* Modal */}
-        <div
-          className="modal fade"
-          id="newVisit"
-          tabIndex={-1}
-          aria-labelledby="exampleModalLabel"
-          aria-hidden="true"
-        >
-          <div className="modal-dialog modal-lg modal-dialog-centered">
-            <div className="modal-content">
-              <div className="modal-header">
-                <h1 className="modal-title fs-5" id="exampleModalLabel">
-                  Add New Visit
-                </h1>
-                <button
-                  type="button"
-                  className="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                />
-              </div>
-              <div className="modal-body">
-                <form>
-                  <div className="row">
-                    <div className="col-md-6">
-                      <label htmlFor="visitDate">Visit Date</label>
-                      <input
-                        type="date"
-                        className="form-control"
-                        id="visitDate"
-                        defaultValue="2025-06-26"
-                      />
-                    </div>
-                    <div className="col-md-6">
-                      <label htmlFor="visitTime">Visit Time</label>
-                      <input
-                        type="time"
-                        className="form-control"
-                        id="visitTime"
-                        defaultValue="10:30"
-                      />
-                    </div>
-                  </div>
-                  <div className="row mt-2">
-                    <div className="col-md-6">
-                      <label htmlFor="visitType">Visit Type</label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        id="visitType"
-                        defaultValue="Follow-up"
-                      />
-                    </div>
-                    <div className="col-md-6">
-                      <label htmlFor="visitReason">Visit Reason</label>
-                      <textarea
-                        className="form-control"
-                        id="visitReason"
-                        defaultValue={"Routine vaccination"}
-                      />
-                    </div>
-                  </div>
-                </form>
-              </div>
-              <div className="modal-footer">
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  data-bs-dismiss="modal"
-                >
-                  Close
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                >
-                  Save changes
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div class="tab-content">
           {/* overview Tab Content */}
           <div className="tab-pane fade show active" id="overview">
@@ -289,11 +210,16 @@ const Overview = () => {
                     </div>
                     <div className="d-flex justify-content-between mb-2">
                       <span className="text-muted">Pet Weight (initial):</span>
-                      <strong>{getPatient?.data?.pet_weight}</strong>
+                      <strong>
+                        {getPatient?.data?.pet_weight}
+                        {getPatient?.data?.weight_unit || " Kg"}
+                      </strong>
                     </div>
                     <div className="d-flex justify-content-between mb-2">
                       <span className="text-muted">DOB:</span>
-                      <strong>{getPatient?.data?.pet_dob}</strong>
+                      <strong>
+                        {moment(getPatient?.data?.pet_dob).format("YYYY-MM-DD")}
+                      </strong>
                     </div>
                     <div className="d-flex justify-content-between mb-2">
                       <span className="text-muted">Gender:</span>
@@ -443,7 +369,7 @@ const Overview = () => {
                       <a
                         className="pet-details-action-card pet-details-action-green"
                         style={{ cursor: "pointer" }}
-                        onClick={() => goToTab("medications")}
+                        onClick={() => setNote(true)}
                       >
                         <div className="pet-details-action-icon">
                           <i className="bi bi-journal-plus" />
@@ -669,6 +595,148 @@ const Overview = () => {
             <Refferals />
           </div>
         </div>
+
+        {/* Modal */}
+        <CommonModal open={visitModal} setOpen={setVisitModal} width={600}>
+          <h1 className="modal-title fs-5 mb-2" id="exampleModalLabel">
+            Add New Visit
+          </h1>
+
+          <div className="row">
+            <div className="col-md-6">
+              <label htmlFor="visitDate" className="mb-2">
+                Visit Date
+              </label>
+              <input
+                type="date"
+                className="form-control"
+                id="visitDate"
+                defaultValue="2025-06-26"
+              />
+            </div>
+            <div className="col-md-6">
+              <label htmlFor="visitTime" className="mb-2">
+                Visit Time
+              </label>
+              <input
+                type="time"
+                className="form-control"
+                id="visitTime"
+                defaultValue="10:30"
+              />
+            </div>
+          </div>
+
+          <div className="row mt-2">
+            <div className="col-md-6">
+              <label htmlFor="visitType" className="mb-2">
+                Visit Type
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                id="visitType"
+                defaultValue="Follow-up"
+              />
+            </div>
+            <div className="col-md-6">
+              <label htmlFor="visitReason" className="mb-2">
+                Visit Reason
+              </label>
+              <textarea
+                className="form-control"
+                id="visitReason"
+                defaultValue={"Routine vaccination"}
+              />
+            </div>
+          </div>
+
+          <div className="row mt-2">
+            <div className="col-md-12">
+              <div className="form-check">
+                <input
+                  className="form-check-input"
+                  type="checkbox"
+                  id="consentCheckbox"
+                  checked={showConsent}
+                  onChange={() => setShowConsent(!showConsent)}
+                />
+                <label className="form-check-label" htmlFor="consentCheckbox">
+                  Include Consent Form
+                </label>
+              </div>
+            </div>
+          </div>
+
+          {showConsent && (
+            <div className="row mt-2">
+              <div className="col-md-12">
+                <label htmlFor="consentText" className="mb-2">
+                  Consent Form Details
+                </label>
+                <textarea
+                  className="form-control"
+                  id="consentText"
+                  rows={4}
+                  placeholder="Enter consent details here..."
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="mt-3 text-end">
+            <button
+              type="button"
+              className="btn"
+              style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+            >
+              Save changes
+            </button>
+          </div>
+        </CommonModal>
+
+        <CommonModal open={note} setOpen={setNote} width={600}>
+          <h5 className="mb-3">Medical Note</h5>
+
+          <div className="mb-3">
+            <label className="form-label">Date</label>
+            <input type="date" name="date" className="form-control" />
+          </div>
+
+          <div className="mb-3">
+            <label className="form-label">Diagnosis</label>
+            <input type="text" name="diagnosis" className="form-control" />
+          </div>
+
+          <div className="mb-3">
+            <label className="form-label">Treatment</label>
+            <textarea
+              name="treatment"
+              className="form-control"
+              rows={3}
+            ></textarea>
+          </div>
+
+          <div className="mb-3">
+            <label className="form-label">Follow-Up Instructions</label>
+            <textarea
+              name="followUp"
+              className="form-control"
+              rows={2}
+            ></textarea>
+          </div>
+
+          <div className="mb-3">
+            <label className="form-label">Additional Notes</label>
+            <textarea name="notes" className="form-control" rows={3}></textarea>
+          </div>
+
+          <div className="text-end">
+            <button type="submit" className="btn btn-primary">
+              Save Note
+            </button>
+          </div>
+        </CommonModal>
 
         {/* <!--Emergency Modal --> */}
         <div

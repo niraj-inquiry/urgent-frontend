@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { useGetAllPatientsQuery } from "../../store/services/patientApi";
 import api from "../../api/api";
 import imgpath from "../../api/imagepath";
-import { Box, CircularProgress } from "@mui/material";
+import { Box, Button, CircularProgress } from "@mui/material";
+import { goBack } from "../../components/common/backbtn";
 
 const AdminDiagnosisManagement = () => {
   const { data: getPatientList, isLoading } = useGetAllPatientsQuery();
@@ -11,7 +12,12 @@ const AdminDiagnosisManagement = () => {
 
   return (
     <div className="diagnosis-management" style={{ marginTop: "70px" }}>
-      <h4>Diagnosis Management</h4>
+      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <h4>Diagnosis Management</h4>{" "}
+        <Button ml={2} onClick={() => goBack()}>
+          Go Back
+        </Button>
+      </Box>
       <div className="row mt-4">
         <div className="col-md-12 col-sm-12 mb-4">
           <div className="card p-3 border">

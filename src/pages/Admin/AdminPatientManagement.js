@@ -6,9 +6,12 @@ import CommonModal from "../../components/common/modal";
 import {
   useDeletePatientMutation,
   usePatientAuthMutation,
+  useUpdatePatientMutation,
 } from "../../store/services/authApi";
 import { useGetAllDoctorsQuery } from "../../store/services/doctorApi";
-
+import { Box, Button } from "@mui/material";
+import { goBack } from "../../components/common/backbtn";
+import moment from "moment";
 const AdminPatientManagement = () => {
   const {
     data: patientsList,
@@ -18,15 +21,62 @@ const AdminPatientManagement = () => {
   const [deleteModal, setDeleteModal] = useState(false);
   const [addPatientModal, setaddPatientModal] = useState(false);
   const [deletePatient, { isLoading: isDeleting }] = useDeletePatientMutation();
+  const [updatePatient, { isLoading: isUpdating }] = useUpdatePatientMutation();
   const { data: doctor } = useGetAllDoctorsQuery();
   const [did, setDid] = useState(null);
-
+  const [patientId, setPatientId] = useState(null);
   const [formData, setFormData] = useState({});
   const [registerPatient] = usePatientAuthMutation();
+  const [editData, setEditData] = useState({});
+  const [editModal, setEditModal] = useState(false);
   // const { patientAuth } = usePatientAuthMutation()
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    // Separate logic for pet_dob → calculate pet_age
+    if (name === "pet_dob") {
+      const dob = moment(value);
+      const now = moment();
+
+      const years = now.diff(dob, "years");
+      const months = now.diff(dob, "months") % 12;
+
+      const age = `${years} year${years !== 1 ? "s" : ""} ${months} month${
+        months !== 1 ? "s" : ""
+      }`;
+
+      setFormData((prev) => ({
+        ...prev,
+        pet_dob: value,
+        pet_age: age,
+      }));
+
+      return; // exit here so others don’t run
+    }
+
+    // Separate logic for phone_Number → format as 999-856-8976
+    if (name === "phone_Number") {
+      const digits = value.replace(/\D/g, "").substring(0, 10); // max 10 digits
+      let formatted = digits;
+
+      if (digits.length > 6) {
+        formatted = `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(
+          6
+        )}`;
+      } else if (digits.length > 3) {
+        formatted = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+      }
+
+      setFormData((prev) => ({
+        ...prev,
+        phone_Number: formatted,
+      }));
+
+      return; // exit here so others don’t run
+    }
+
+    // All other fields
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -74,7 +124,7 @@ const AdminPatientManagement = () => {
       form.append("password", formData.password || "");
       form.append("phone_Number", formData.phone_Number || "");
       form.append("role", "user");
-
+      form.append("weight_unit", weightType);
       form.append("pet_name", formData.pet_name || "");
       form.append("pet_age", formData.pet_age || "");
       form.append("pet_dob", formData.pet_dob || "");
@@ -106,14 +156,52 @@ const AdminPatientManagement = () => {
     }
   };
 
+  const handleEdit = (item) => {
+    console.log({ item });
+    setPatientId(item.id);
+    setEditModal(true);
+    setEditData({
+      pet_name: item.pet_name,
+      pet_species: item.pet_species,
+      pet_breed: item.pet_breed,
+      name: item.name,
+      phone_number: item.phone_number,
+      email: item.email,
+      pet_weight: item.pet_weight,
+      status: item.status,
+    });
+  };
+  const handleEditChange = (e) => {
+    const { name, value } = e.target;
+    setEditData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleUpdatePatient = async () => {
+    try {
+      const res = await updatePatient({ patientId, ...editData });
+      console.log("Patient updated successfully", { res });
+      setEditModal(false);
+      patientRefetch();
+      setEditData({});
+    } catch (error) {
+      console.error("Failed to update patient:", error);
+    }
+  };
+
   console.log({ doctor: doctor?.data?.data });
 
   return (
     <>
       <div className="container py-4 mt-5">
-        <div className="pet-mgmt-header">
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <h2>Patient Management</h2>
-        </div>
+          <Button ml={2} onClick={() => goBack()}>
+            Go Back
+          </Button>
+        </Box>
         <div className="card p-3 my-4 border">
           <div className="row my-2">
             <div className="col-md-8 my-2">
@@ -208,9 +296,8 @@ const AdminPatientManagement = () => {
                               </Link>
                             </button>
                             <button
-                              data-bs-toggle="modal"
-                              data-bs-target="#editModal"
                               className="pet-mgmt-action-btn"
+                              onClick={() => handleEdit(item)}
                             >
                               <i
                                 className="fa-solid fa-pen-to-square mx-2"
@@ -308,146 +395,131 @@ const AdminPatientManagement = () => {
       </CommonModal>
 
       {/* Edit patient */}
-      <div className="modal fade" id="editModal" tabIndex={-1}>
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content">
-            <div className="modal-header">
-              <h5 className="modal-title">Edit Patient</h5>
-              <button
-                type="button"
-                className="btn-close"
-                data-bs-dismiss="modal"
+      <CommonModal open={editModal} setOpen={setEditModal} width={500}>
+        <h5 className="modal-title">Edit Patient</h5>
+
+        <div className="modal-body">
+          <div className="mb-3">
+            <label htmlFor="name" className="form-label">
+              Pet Name
+            </label>
+            <input
+              type="text"
+              name="pet_name"
+              value={editData?.pet_name || ""}
+              className="form-control"
+              onChange={handleEditChange}
+            />
+          </div>
+
+          <div className="row mb-3">
+            <div className="col">
+              <label htmlFor="type" className="form-label">
+                Pet Species
+              </label>
+              <input
+                type="text"
+                name="pet_species"
+                value={editData.pet_species || ""}
+                className="form-control"
+                onChange={handleEditChange}
               />
             </div>
-            <form>
-              <div className="modal-body">
-                <div className="mb-3">
-                  <label htmlFor="name" className="form-label">
-                    Pet Name
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="name"
-                    name="editName"
-                    required=""
-                  />
-                </div>
-                <div className="row mb-3">
-                  <div className="col">
-                    <label htmlFor="type" className="form-label">
-                      Pet Species
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="pet_species"
-                      name="editpet_species"
-                      required=""
-                    />
-                  </div>
-                  <div className="col">
-                    <label htmlFor="breed" className="form-label">
-                      Pet Breed
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="breed"
-                      name="editpet_breed"
-                      required=""
-                    />
-                  </div>
-                </div>
-                <div className="mb-3">
-                  <label htmlFor="owner" className="form-label">
-                    Owner
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="owner"
-                    name="editname"
-                    required=""
-                  />
-                </div>
-                <div className="row mb-3">
-                  <div className="col">
-                    <label htmlFor="phone" className="form-label">
-                      Phone
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="phone"
-                      name="editnumber"
-                      required=""
-                    />
-                  </div>
-                  <div className="col">
-                    <label htmlFor="email" className="form-label">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      className="form-control"
-                      id="email"
-                      name="email"
-                      required=""
-                      readOnly=""
-                    />
-                  </div>
-                </div>
-                <div className="row mb-3">
-                  <div className="col">
-                    <label htmlFor="lastVisit" className="form-label">
-                      Pet Weight ( Pound ){" "}
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="lastVisit"
-                      name="pet_weight"
-                      required=""
-                    />
-                  </div>
-                  <div className="col">
-                    <label htmlFor="status" className="form-label">
-                      Status
-                    </label>
-                    <select
-                      className="form-select"
-                      id="status"
-                      name="status"
-                      required=""
-                    >
-                      <option value="active">Active</option>
-                      <option value="inactive">In-Active</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-              <div className="modal-footer">
-                <button
-                  type="button"
-                  className="btn"
-                  data-bs-dismiss="modal"
-                  style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="btn fw-semibold"
-                  style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                >
-                  Save Changes
-                </button>
-              </div>
-            </form>
+            <div className="col">
+              <label htmlFor="breed" className="form-label">
+                Pet Breed
+              </label>
+              <input
+                type="text"
+                name="pet_breed"
+                value={editData.pet_breed || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+          </div>
+
+          <div className="mb-3">
+            <label htmlFor="owner" className="form-label">
+              Owner
+            </label>
+            <input
+              type="text"
+              name="name"
+              value={editData.name || ""}
+              className="form-control"
+              disabled
+              onChange={handleEditChange}
+            />
+          </div>
+
+          <div className="row mb-3">
+            <div className="col">
+              <label htmlFor="phone" className="form-label">
+                Phone
+              </label>
+              <input
+                type="text"
+                name="phone_number"
+                value={editData.phone_number || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+            <div className="col">
+              <label htmlFor="email" className="form-label">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={editData.email || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+          </div>
+
+          <div className="row mb-3">
+            <div className="col">
+              <label htmlFor="lastVisit" className="form-label">
+                Pet Weight (Pound)
+              </label>
+              <input
+                type="text"
+                name="pet_weight"
+                value={editData.pet_weight || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+            <div className="col">
+              <label htmlFor="status" className="form-label">
+                Status
+              </label>
+              <select
+                name="status"
+                className="form-select"
+                value={editData.status || ""}
+                onChange={handleEditChange}
+              >
+                <option value="active">Active</option>
+                <option value="inactive">In-Active</option>
+              </select>
+            </div>
           </div>
         </div>
-      </div>
+
+        <div className="modal-footer">
+          <button
+            className="btn fw-semibold"
+            style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+            onClick={handleUpdatePatient}
+          >
+            Save Changes
+          </button>
+        </div>
+      </CommonModal>
 
       {/* Add patient */}
       <CommonModal
@@ -525,6 +597,8 @@ const AdminPatientManagement = () => {
                             name="pet_age"
                             placeholder="Enter pet age"
                             onChange={handleChange}
+                            value={formData.pet_age || ""}
+                            readOnly
                             required
                           />
                         </div>
@@ -539,6 +613,7 @@ const AdminPatientManagement = () => {
                             type="date"
                             className="form-control"
                             name="pet_dob"
+                            value={formData.pet_dob || ""}
                             onChange={handleChange}
                             required
                           />
@@ -648,7 +723,8 @@ const AdminPatientManagement = () => {
                             type="tel"
                             className="form-control"
                             name="phone_Number"
-                            placeholder="Enter phone number"
+                            placeholder="999-856-8976"
+                            value={formData.phone_Number || ""}
                             onChange={handleChange}
                             required
                           />

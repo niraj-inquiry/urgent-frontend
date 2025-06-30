@@ -25,7 +25,7 @@ export const authApi = createApi({
       invalidatesTags: ["Auth"],
     }),
     updatePatient: builder.mutation({
-      query: ({ data, patientId }) => ({
+      query: ({ patientId, ...data }) => ({
         url: `/auth/patients/${patientId}`,
         method: "PUT",
         body: data,

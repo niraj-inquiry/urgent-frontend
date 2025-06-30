@@ -113,7 +113,7 @@ const RecheckRecommendation = () => {
             </div>
           </div>
           {/* Recheck Categories */}
-          <div className="border rounded p-3 mb-4 bg-light">
+          {/* <div className="border rounded p-3 mb-4 bg-light">
             <h6 className="fw-bold mb-3">Recheck Categories</h6>
             <div className="row g-3">
               <div className="col-md-3">
@@ -149,9 +149,9 @@ const RecheckRecommendation = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
           {/* Recent Recheck Completions */}
-          <div className="border rounded p-3 mb-4 bg-white">
+          {/* <div className="border rounded p-3 mb-4 bg-white">
             <h6 className="fw-bold mb-3">Recent Recheck Completions</h6>
             <div className="mb-2 d-flex justify-content-between align-items-center">
               <div className="d-flex align-items-center">
@@ -183,7 +183,7 @@ const RecheckRecommendation = () => {
               </div>
               <small className="text-muted">Date - 2025-06-24 04:30 PM</small>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </>

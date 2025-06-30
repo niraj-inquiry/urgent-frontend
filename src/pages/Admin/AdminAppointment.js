@@ -5,12 +5,14 @@ import {
   useGetAllSlotsQuery,
 } from "../../store/services/slotApi";
 import CommonModal from "../../components/common/modal";
+import { Box, Button } from "@mui/material";
+import { goBack } from "../../components/common/backbtn";
 const AdminAppointment = () => {
   const [duration, setDuration] = useState("");
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState(false);
   const [createSlot, { isLoading }] = useCreateSlotMutation();
-
+  const { data: slot } = useGetAllSlotsQuery();
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -38,20 +40,28 @@ const AdminAppointment = () => {
       alert("Failed to add slot");
     }
   };
+  console.log({ slot: slot?.data?.data });
+
   return (
     <>
       <div className="appointment">
         {/* Header */}
         <div className="appointment-header d-flex justify-content-between mb-3 mt-3">
           <h4>Book Appointment</h4>
-          <button
-            className="btn fw-semibold shadow-sm"
-            data-bs-toggle="modal"
-            data-bs-target="#appointmentModal"
-            style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-          >
-            Add Appointment
-          </button>
+
+          <Box>
+            <button
+              className="btn fw-semibold shadow-sm"
+              data-bs-toggle="modal"
+              data-bs-target="#appointmentModal"
+              style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+            >
+              Add Appointment
+            </button>
+            <Button ml={2} onClick={() => goBack()}>
+              Go Back
+            </Button>
+          </Box>
         </div>
         <div className="row">
           {/* Left Column */}
@@ -370,7 +380,11 @@ const AdminAppointment = () => {
                   </div>
                 </div>
                 <div className="modal-footer">
-                  <button className="btn" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9", color: "#fff" }}>
+                  <button
+                    className="btn"
+                    data-bs-dismiss="modal"
+                    style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
+                  >
                     Close
                   </button>
                   <button
@@ -415,7 +429,11 @@ const AdminAppointment = () => {
                   </select>
                 </div>
                 <div className="modal-footer">
-                  <button className="btn" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9", color: "#fff" }}>
+                  <button
+                    className="btn"
+                    data-bs-dismiss="modal"
+                    style={{ backgroundColor: "#b8b9b9", color: "#fff" }}
+                  >
                     Cancel
                   </button>
                   <button
