@@ -86,8 +86,8 @@ const Plan = () => {
                             onChange={handleChange}
                             placeholder="Select IV catheter"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>
@@ -104,8 +104,8 @@ const Plan = () => {
                             onChange={handleChange}
                             placeholder="Select premedication"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>
@@ -122,8 +122,8 @@ const Plan = () => {
                             onChange={handleChange}
                             placeholder="Select induction drug"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>
@@ -140,8 +140,8 @@ const Plan = () => {
                             onChange={handleChange}
                             placeholder="Select intra-op drug"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>
@@ -178,8 +178,8 @@ const Plan = () => {
                             onChange={handleChange}
                             placeholder="Select IV fluid"
                         />
-                        <span className="input-group-text bg-white">
-                            <i className="fa-solid fa-box-open me-1 text-muted" /> Inventory
+                        <span className="input-group-text bg-white" style={{cursor: "pointer"}}>
+                            <i class="fa-solid fa-plus me-1"></i> Add
                         </span>
                     </div>
                 </div>

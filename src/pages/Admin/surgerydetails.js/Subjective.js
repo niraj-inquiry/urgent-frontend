@@ -257,7 +257,7 @@ const Subjective = () => {
                   data-bs-toggle="pill"
                   href="#surgeryvisit1"
                 >
-                  Surgery Visit
+                  Surgery History
                 </a>
               </li>
             </ul>

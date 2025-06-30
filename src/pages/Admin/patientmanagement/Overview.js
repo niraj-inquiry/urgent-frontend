@@ -264,8 +264,12 @@ const Overview = () => {
                       <strong>{formatPhoneNumber(getPatient?.data?.phone_number)}</strong>
                     </p>
                     <p className="d-flex justify-content-between">
-                      <span className="text-muted">Owner mailing address:</span>
+                      <span className="text-muted">Owner email address:</span>
                       <strong>{getPatient?.data?.email}</strong>
+                    </p>
+                    <p className="d-flex justify-content-between">
+                      <span className="text-muted">Owner mailing address:</span>
+                      <strong>17829 Murdock Cir, Port Charlotte, FL 33948</strong>
                     </p>
                   </div>
                   <hr />
@@ -306,7 +310,7 @@ const Overview = () => {
                               Office mailing address:
                             </span>
                             <strong>
-                              {getPatient?.data?.primarly_doctor_email}
+                              17829 Murdock Cir, Port Charlotte, FL 33948
                             </strong>
                           </p>
                         </div>
@@ -353,7 +357,7 @@ const Overview = () => {
                             <span className="text-muted">
                               Office mailing address:
                             </span>
-                            <strong>emily@clinic.com</strong>
+                            <strong>17829 Murdock Cir, Port Charlotte, FL 33948</strong>
                           </p>
                         </div>
                       </div>
@@ -681,19 +685,192 @@ const Overview = () => {
           </div>
 
           {showConsent && (
-            <div className="row mt-2">
-              <div className="col-md-12">
-                <label htmlFor="consentText" className="mb-2">
-                  Consent Form Details
-                </label>
-                <textarea
-                  className="form-control"
-                  id="consentText"
-                  rows={4}
-                  placeholder="Enter consent details here..."
+            <div className="container bg-white p-5 shadow rounded">
+              <div className="d-flex justify-content-center">
+                <img
+                  src="https://i.ibb.co/Xk758LS2/Visionary-Vet-Services-Logo-Black.png"
+                  alt=""
+                  width="150px"
                 />
               </div>
+              <h2 className="text-center mb-5">Veterinary Consent Form</h2>
+              {/* Clinic Info */}
+              <div className="mb-4">
+                <p>
+                  <strong>Clinic Name:</strong> Visionary Vet Hospital
+                </p>
+                <p>
+                  <strong>Email:</strong> medicalrecords@visionaryvet.com
+                </p>
+              </div>
+              {/* Owner & Pet Info */}
+              <h5 className="mb-3">Owner &amp; Patient Information</h5>
+              <div className="row g-3">
+                <div className="col-md-6">
+                  <label className="form-label">Owner’s Full Name</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter owner name"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label">Phone Number</label>
+                  <input type="tel" className="form-control" placeholder="123-456-7890" />
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label">Pet’s Name</label>
+                  <input type="text" className="form-control" />
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label">Species / Breed</label>
+                  <input type="text" className="form-control" />
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label">Age / DOB</label>
+                  <input type="text" className="form-control" placeholder="MM/DD/YYYY" />
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label">Sex</label>
+                  <select className="form-select">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Neutered</option>
+                    <option>Spayed</option>
+                  </select>
+                </div>
+              </div>
+              {/* Procedure */}
+              <hr className="my-4" />
+              <h5>Scheduled Procedure</h5>
+              <textarea
+                className="form-control mb-3"
+                rows={3}
+                placeholder="Describe the procedure(s)"
+                defaultValue={""}
+              />
+              <div className="row g-3">
+                <div className="col-md-4">
+                  <label className="form-label">Procedure Date</label>
+                  <input type="date" className="form-control" />
+                </div>
+                <div className="col-md-4">
+                  <label className="form-label">Attending Veterinarian</label>
+                  <input type="text" className="form-control" />
+                </div>
+                <div className="col-md-4">
+                  <label className="form-label">Estimated Discharge</label>
+                  <input type="text" className="form-control" />
+                </div>
+              </div>
+              {/* Risks */}
+              <hr className="my-4" />
+              <h5>Risks &amp; Authorization</h5>
+              <p>
+                I authorize the veterinarian and staff of Visionary Vet Hospital to perform
+                the described procedure(s). I understand the risks of anesthesia, unforeseen
+                conditions, and agree to pain management and emergency actions as necessary.
+              </p>
+              {/* Options */}
+              <div className="form-check mb-2">
+                <input className="form-check-input" type="checkbox" id="bloodwork" />
+                <label className="form-check-label" htmlFor="bloodwork">
+                  Pre-surgical bloodwork approved
+                </label>
+              </div>
+              <div className="form-check mb-2">
+                <input className="form-check-input" type="checkbox" id="fluids" />
+                <label className="form-check-label" htmlFor="fluids">
+                  IV fluids approved
+                </label>
+              </div>
+              {/* Add-ons */}
+              <h6 className="mt-4">Additional Services</h6>
+              <div className="row">
+                <div className="col-md-3">
+                  <div className="form-check">
+                    <input className="form-check-input" type="checkbox" id="chip" />
+                    <label className="form-check-label" htmlFor="chip">
+                      Microchip
+                    </label>
+                  </div>
+                </div>
+                <div className="col-md-3">
+                  <div className="form-check">
+                    <input className="form-check-input" type="checkbox" id="nails" />
+                    <label className="form-check-label" htmlFor="nails">
+                      Nail Trim
+                    </label>
+                  </div>
+                </div>
+                <div className="col-md-3">
+                  <div className="form-check">
+                    <input className="form-check-input" type="checkbox" id="ears" />
+                    <label className="form-check-label" htmlFor="ears">
+                      Ear Cleaning
+                    </label>
+                  </div>
+                </div>
+              </div>
+              {/* CPR */}
+              <hr className="my-4" />
+              <h5>Emergency CPR Instructions</h5>
+              <div className="form-check mb-2">
+                <input className="form-check-input" type="radio" name="cpr" id="cprYes" />
+                <label className="form-check-label" htmlFor="cprYes">
+                  Perform CPR if needed (additional cost may apply)
+                </label>
+              </div>
+              <div className="form-check mb-2">
+                <input className="form-check-input" type="radio" name="cpr" id="cprNo" />
+                <label className="form-check-label" htmlFor="cprNo">
+                  Do not perform CPR
+                </label>
+              </div>
+              {/* Signature */}
+              <hr className="my-4" />
+              <h5>Consent &amp; Signature</h5>
+              <div className="mb-3">
+                <label className="form-label">Owner/Agent Signature</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="Type full name as digital signature"
+                />
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Date</label>
+                <input type="date" className="form-control" />
+              </div>
+              {/* Emergency Contact */}
+              <h5 className="mt-4">Emergency Contact During Procedure</h5>
+              <div className="row g-3">
+                <div className="col-md-6">
+                  <label className="form-label">Name</label>
+                  <input type="text" className="form-control" />
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label">Phone</label>
+                  <input type="tel" className="form-control" />
+                </div>
+              </div>
+              {/* Submit */}
+              <div className="text-center mt-5">
+                <button
+                  className="btn text-white px-4"
+                  style={{ backgroundColor: "#4a90a4" }}
+                >
+                  Submit Consent
+                </button>
+                <button
+                  className="btn text-white ms-2 px-4"
+                  style={{ backgroundColor: "#b8b9b9" }}
+                >
+                  Download as PDF
+                </button>
+              </div>
             </div>
+
           )}
 
           <div className="mt-3 text-end">
