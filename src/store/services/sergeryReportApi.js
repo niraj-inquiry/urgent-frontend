@@ -31,6 +31,19 @@ export const sergeryReportApi = createApi({
         method: "GET",
       }),
     }),
+getAllSurgeryVisitsByPatient: builder.query({
+  query: (patientId) => ({
+    url: `/surgery-visits/patient/${patientId}`,
+    method: "GET",
+  }),
+}),
+    getLastSurgeryVisit: builder.query({
+      query: (patientId) => ({
+        url: `/surgery-visits/last-visit/${patientId}`,
+        method: "GET",
+      }),
+    }),
+
 
     // ✅ Get All Reports
     getAllSurgeryReports: builder.query({
@@ -58,4 +71,7 @@ export const {
   useGetAllSurgeryReportsQuery,
   useGetPatientSergerReportQuery,
   useCreateSurgeryVisitMutation,
+  useGetLastSurgeryVisitQuery,
+useGetAllSurgeryVisitsByPatientQuery,
+
 } = sergeryReportApi;

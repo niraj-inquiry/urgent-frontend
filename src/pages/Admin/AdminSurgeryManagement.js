@@ -6,7 +6,6 @@ import imgpath from "../../api/imagepath";
 
 const AdminSurgeryManagement = () => {
   const { data: getPatientList } = useGetAllPatientsQuery();
-  console.log({ data: getPatientList?.data?.data });
   return (
     <div style={{ marginTop: "70px" }}>
       <h4 className="mb-4">Surgery Management</h4>
