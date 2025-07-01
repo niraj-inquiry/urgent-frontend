@@ -4,6 +4,7 @@ import html2pdf from "html2pdf.js";
 import { useGetPetMedicationByIdQuery } from "../../../store/services/petmedicationApi";
 import { useGetVisitsByPatientIdQuery } from "../../../store/services/visitApi";
 import { useSearchParams } from "react-router-dom";
+import { useGetAllMedicalRecordQuery } from "../../../store/services/historyApi";
 
 const History = () => {
   const [param] = useSearchParams();
@@ -12,8 +13,8 @@ const History = () => {
   const { data: medication } = useGetPetMedicationByIdQuery(patientId, {
     skip: !patientId,
   });
-
-  console.log("------------", medication)
+   const { data, isLoading } = useGetAllMedicalRecordQuery(patientId);
+console.log("----------------------",data)
   const { data: visit, isLoading: visitLoading } = useGetVisitsByPatientIdQuery(
     patientId,
     {
