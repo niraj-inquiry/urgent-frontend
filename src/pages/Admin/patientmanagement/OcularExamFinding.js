@@ -10,11 +10,25 @@ import {
   useGetOcularDiagonosisByPatientIdQuery,
   useGetOcularExamByPatientIdQuery,
 } from "../../../store/services/ocularExamApi";
+import moment from "moment";
 
 const OcularExamFinding = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
   const tests = ["Menace Response", "Pupillary Light Reflex", "Dazzle Reflex"];
+  // For sorting
+  const [sortOrder, setSortOrder] = useState("desc");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [sortOrderAss, setSortOrderAss] = useState("desc");
+  const [currentPageAss, setCurrentPageAss] = useState(1);
+  const [sortOrderDia, setSortOrderDia] = useState("desc");
+  const [currentPageDia, setCurrentPageDia] = useState(1);
+  const itemsPerPage = 5;
+  const itemsPerPageAss = 5;
+  const itemsPerPageDia = 5;
+
+
+
   const [formData1, setFormData1] = useState(
     tests.reduce((acc, test) => {
       acc[test] = { od: "", os: "" };
@@ -51,6 +65,38 @@ const OcularExamFinding = () => {
       skip: !patientId,
     }
   );
+
+  const sortedOcularExam = [...(ocularExam?.data || [])].sort((a, b) => {
+    return sortOrder === "asc"
+      ? new Date(a.created_at) - new Date(b.created_at)
+      : new Date(b.created_at) - new Date(a.created_at);
+  });
+
+  const sortedAssessment = [...(getOcularAss?.data || [])].sort((a, b) => {
+    return sortOrderAss === "asc"
+      ? new Date(a.createdAt) - new Date(b.createdAt)
+      : new Date(b.createdAt) - new Date(a.createdAt);
+  });
+
+  const paginateAssessment = (data) => {
+    const start = (currentPageAss - 1) * itemsPerPageAss;
+    return data.slice(start, start + itemsPerPageAss);
+  };
+  const sortedDiagnostics = [...(ocularDia?.data || [])].sort((a, b) => {
+    return sortOrderDia === "asc"
+      ? new Date(a.createdAt) - new Date(b.createdAt)
+      : new Date(b.createdAt) - new Date(a.createdAt);
+  });
+
+  const paginateDiagnostics = (data) => {
+    const start = (currentPageDia - 1) * itemsPerPageDia;
+    return data.slice(start, start + itemsPerPageDia);
+  };
+
+  const paginate = (data) => {
+    const start = (currentPage - 1) * itemsPerPage;
+    return data.slice(start, start + itemsPerPage);
+  };
   const [createOcularExam, { isLoading, isSuccess, isError, error }] =
     useCreateOcularExamMutation();
   const [createOcularDiagonosis, { isLoading: isSubmittingDiag }] =
@@ -115,7 +161,7 @@ const OcularExamFinding = () => {
 
   const handleSubmit = async () => {
     const data = new FormData();
-    data.append("patient_id", patientId);
+    data.append("patient_id", parseInt(patientId));
     data.append("od_right_eye", formData.od_right_eye);
     data.append("os_left_eye", formData.os_left_eye);
     data.append("status", formData.status);
@@ -203,14 +249,15 @@ const OcularExamFinding = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {ocularExam?.data?.map((exam, index) => (
+                    {paginate(sortedOcularExam).map((exam, index) => (
                       <tr key={index}>
-                        <td>{exam?.created_at}</td>
-                        <td>{exam?.od_right_eye}</td>
                         <td>
-                          {exam?.os_left_eye ||
-                            "Normal, no abnormalities detected"}
+                          {exam?.created_at
+                            ? moment(exam.created_at).format("MM-DD-YYYY")
+                            : "N/A"}
                         </td>
+                        <td>{exam?.od_right_eye}</td>
+                        <td>{exam?.os_left_eye || "Normal, no abnormalities detected"}</td>
                         <td>
                           <span className="badge rounded-pill bg-success bg-opacity-25 text-white px-3 py-2">
                             {exam?.status}
@@ -220,7 +267,43 @@ const OcularExamFinding = () => {
                     ))}
                   </tbody>
                 </table>
+
+                {/* Pagination and Sort Controls */}
+                <div className="d-flex justify-content-between align-items-center mt-2">
+                  <div className="d-flex align-items-center gap-2">
+                    <button
+                      className="btn btn-sm btn-outline-primary"
+                      onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                      disabled={currentPage === 1}
+                    >
+                      Prev
+                    </button>
+                    <span className="fw-semibold">Page {currentPage}</span>
+                    <button
+                      className="btn btn-sm btn-outline-primary"
+                      onClick={() => setCurrentPage((prev) => prev + 1)}
+                      disabled={
+                        currentPage * itemsPerPage >= (ocularExam?.data?.length || 0)
+                      }
+                    >
+                      Next
+                    </button>
+                  </div>
+
+                  <div>
+                    <button
+                      className="btn btn-sm text-muted"
+                      onClick={() => {
+                        setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
+                        setCurrentPage(1); // Reset to first page on sort change
+                      }}
+                    >
+                      Sort by Date: {sortOrder === "asc" ? "↑" : "↓"}
+                    </button>
+                  </div>
+                </div>
               </div>
+
             </div>
 
             {/* Previous Vision Assessment Table */}
@@ -232,7 +315,18 @@ const OcularExamFinding = () => {
                 <table className="table ocular-exam-table table-hover table-bordered my-4">
                   <thead>
                     <tr>
-                      <th>Test Date</th>
+                      <th>
+                        Test Date{" "}
+                        <button
+                          className="btn btn-sm btn-link text-decoration-none"
+                          onClick={() => {
+                            setSortOrderAss(sortOrderAss === "asc" ? "desc" : "asc");
+                            setCurrentPageAss(1);
+                          }}
+                        >
+                          {sortOrderAss === "asc" ? "↑" : "↓"}
+                        </button>
+                      </th>
                       <th>Test Name</th>
                       <th>OD (Right Eye)</th>
                       <th>OS (Left Eye)</th>
@@ -240,9 +334,13 @@ const OcularExamFinding = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {getOcularAss?.data?.map((assessment, index) => (
+                    {paginateAssessment(sortedAssessment).map((assessment, index) => (
                       <tr key={index}>
-                        <td>{assessment?.createdAt}</td>
+                        <td>
+                          {assessment?.createdAt
+                            ? moment(assessment.createdAt).format("MM-DD-YYYY")
+                            : "N/A"}
+                        </td>
                         <td>{assessment?.test_name}</td>
                         <td>{assessment?.od_right_eye}</td>
                         <td>{assessment?.os_left_eye}</td>
@@ -255,8 +353,35 @@ const OcularExamFinding = () => {
                     ))}
                   </tbody>
                 </table>
+
+                {/* Pagination Controls */}
+                <div className="d-flex justify-content-between align-items-center mt-2">
+                  <div>
+                    <button
+                      className="btn btn-sm btn-outline-primary me-2"
+                      onClick={() =>
+                        setCurrentPageAss((prev) => Math.max(prev - 1, 1))
+                      }
+                      disabled={currentPageAss === 1}
+                    >
+                      Prev
+                    </button>
+                    <span>Page {currentPageAss}</span>
+                    <button
+                      className="btn btn-sm btn-outline-primary ms-2"
+                      onClick={() => setCurrentPageAss((prev) => prev + 1)}
+                      disabled={
+                        currentPageAss * itemsPerPageAss >=
+                        (getOcularAss?.data?.length || 0)
+                      }
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
+
 
             {/* Previous Ocular Diagnostics Table */}
             <div className="ocular-exam-card border mt-5">
@@ -267,7 +392,18 @@ const OcularExamFinding = () => {
                 <table className="table ocular-exam-table table-hover table-bordered my-4">
                   <thead>
                     <tr>
-                      <th>Test Date</th>
+                      <th>
+                        Test Date{" "}
+                        <button
+                          className="btn btn-sm btn-link text-decoration-none"
+                          onClick={() => {
+                            setSortOrderDia(sortOrderDia === "asc" ? "desc" : "asc");
+                            setCurrentPageDia(1);
+                          }}
+                        >
+                          {sortOrderDia === "asc" ? "↑" : "↓"}
+                        </button>
+                      </th>
                       <th>Test Name</th>
                       <th>OD (Right Eye)</th>
                       <th>OS (Left Eye)</th>
@@ -275,21 +411,46 @@ const OcularExamFinding = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {ocularDia?.data?.map((diagnosis, index) => (
+                    {paginateDiagnostics(sortedDiagnostics).map((diagnosis, index) => (
                       <tr key={index}>
-                        <td>{diagnosis?.createdAt}</td>
+                        <td>
+                          {diagnosis?.createdAt
+                            ? moment(diagnosis.createdAt).format("MM-DD-YYYY")
+                            : "N/A"}
+                        </td>
                         <td>{diagnosis?.test_name}</td>
                         <td>{diagnosis?.od_right_eye}</td>
                         <td>{diagnosis?.os_left_eye}</td>
                         <td>
-                          <span className="badge bg-success">
-                            {diagnosis?.status}
-                          </span>
+                          <span className="badge bg-success">{diagnosis?.status}</span>
                         </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
+
+                {/* Pagination Controls */}
+                <div className="d-flex justify-content-between align-items-center mt-2">
+                  <div>
+                    <button
+                      className="btn btn-sm btn-outline-primary me-2"
+                      onClick={() => setCurrentPageDia((prev) => Math.max(prev - 1, 1))}
+                      disabled={currentPageDia === 1}
+                    >
+                      Prev
+                    </button>
+                    <span>Page {currentPageDia}</span>
+                    <button
+                      className="btn btn-sm btn-outline-primary ms-2"
+                      onClick={() => setCurrentPageDia((prev) => prev + 1)}
+                      disabled={
+                        currentPageDia * itemsPerPageDia >= (ocularDia?.data?.length || 0)
+                      }
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 

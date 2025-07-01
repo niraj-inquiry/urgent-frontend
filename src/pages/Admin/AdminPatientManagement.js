@@ -30,6 +30,8 @@ const AdminPatientManagement = () => {
   const [editData, setEditData] = useState({});
   const [editModal, setEditModal] = useState(false);
   // const { patientAuth } = usePatientAuthMutation()
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedSpecies, setSelectedSpecies] = useState(""); // "Dog" or "Cat"
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -210,12 +212,17 @@ const AdminPatientManagement = () => {
                   type="text"
                   className="form-control pet-mgmt-search-input"
                   placeholder="Search patients..."
-                  defaultValue=""
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)} // Updates searchTerm
                 />
               </div>
             </div>
             <div className="col-md-2 my-2">
-              <select className="form-select me-3">
+              <select
+                className="form-select me-3"
+                value={selectedSpecies}
+                onChange={(e) => setSelectedSpecies(e.target.value)} // Updates selectedSpecies
+              >
                 <option value="">Pet Type</option>
                 <option value="Dog">Dog</option>
                 <option value="Cat">Cat</option>
@@ -244,80 +251,88 @@ const AdminPatientManagement = () => {
                   <th className="text-end">Actions</th>
                 </tr>
               </thead>
-              <tbody>
-                {loadingPatients ? (
-                  <>Loading...</>
-                ) : (
-                  <>
-                    {patientsList?.data?.data?.map((item) => {
-                      return (
-                        <tr>
-                          <td>{item.pet_id}</td>
-                          <td>
-                            <div className="d-flex align-items-center">
-                              <img
-                                src={item?.pet_image}
-                                className="pet-mgmt-pet-img me-3"
-                                alt="Max"
-                                width={40}
-                                height={40}
-                              />
-                              <div>
-                                <div className="fw-semibold">
-                                  {item?.pet_name} ({item?.pet_species})
-                                </div>
-                                <small className="text-muted">
-                                  {item?.pet_breed}
-                                </small>
-                              </div>
-                            </div>
-                          </td>
-                          <td>{item?.name}</td>
-                          <td>
-                            <div>{item?.phone_number}</div>
-                            <small className="text-muted">{item?.email}</small>
-                          </td>
-                          <td>March 15, 2024</td>
-                          <td>
-                            <span className="pet-mgmt-status pet-mgmt-status-active">
-                              {item?.status}
-                            </span>
-                          </td>
-                          <td className="text-end">
-                            <button className="pet-mgmt-action-btn">
-                              <Link
-                                to={`/admin/patient-details?patientId=${item.id}`}
-                              >
-                                <i
-                                  className="fa-solid fa-eye"
-                                  style={{ color: "#4a90a4" }}
-                                />
-                              </Link>
-                            </button>
-                            <button
-                              className="pet-mgmt-action-btn"
-                              onClick={() => handleEdit(item)}
-                            >
-                              <i
-                                className="fa-solid fa-pen-to-square mx-2"
-                                style={{ color: "#d9a440" }}
-                              />
-                            </button>
-                            <button
-                              onClick={() => (
-                                setDeleteModal(true), setDid(item?.id)
-                              )}
-                              className="pet-mgmt-action-btn"
-                            >
-                              <i className="fa-solid fa-trash text-danger" />
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </>
-                )}
-              </tbody>
+              {console.log("patientsList?.data?.data", patientsList?.data?.data)}
+             <tbody>
+  {loadingPatients ? (
+    <>Loading...</>
+  ) : (
+    <>
+      {patientsList?.data?.data
+        .filter((item) => {
+          // Filter based on search term (case-insensitive)
+          const searchMatch =
+            item?.pet_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            item?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            item?.pet_species?.toLowerCase().includes(searchTerm.toLowerCase());
+
+          // Filter based on selected species
+          const speciesMatch =
+            selectedSpecies === "" || item?.pet_species === selectedSpecies;
+
+          // Return only if both conditions are met
+          return searchMatch && speciesMatch;
+        })
+        .map((item) => {
+          return (
+            <tr key={item.pet_id}>
+              <td>{item.pet_id}</td>
+              <td>
+                <div className="d-flex align-items-center">
+                  <img
+                    src={item?.pet_image}
+                    className="pet-mgmt-pet-img me-3"
+                    alt="Max"
+                    width={40}
+                    height={40}
+                  />
+                  <div>
+                    <div className="fw-semibold">
+                      {item?.pet_name} ({item?.pet_species})
+                    </div>
+                    <small className="text-muted">{item?.pet_breed}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{item?.name}</td>
+              <td>
+                <div>{item?.phone_number}</div>
+                <small className="text-muted">{item?.email}</small>
+              </td>
+              <td>March 15, 2024</td>
+              <td>
+                <span className="pet-mgmt-status pet-mgmt-status-active">
+                  {item?.status}
+                </span>
+              </td>
+              <td className="text-end">
+                <button className="pet-mgmt-action-btn">
+                  <Link to={`/admin/patient-details?patientId=${item.id}`}>
+                    <i className="fa-solid fa-eye" style={{ color: "#4a90a4" }} />
+                  </Link>
+                </button>
+                <button
+                  className="pet-mgmt-action-btn"
+                  onClick={() => handleEdit(item)}
+                >
+                  <i
+                    className="fa-solid fa-pen-to-square mx-2"
+                    style={{ color: "#d9a440" }}
+                  />
+                </button>
+                <button
+                  onClick={() => (setDeleteModal(true), setDid(item?.id))}
+                  className="pet-mgmt-action-btn"
+                >
+                  <i className="fa-solid fa-trash text-danger" />
+                </button>
+              </td>
+            </tr>
+          );
+        })}
+    </>
+  )}
+</tbody>
+
             </table>
           </div>
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pet-mgmt-pagination">

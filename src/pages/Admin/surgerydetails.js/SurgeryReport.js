@@ -9,14 +9,16 @@ const SurgeryReport = () => {
   const [createSurgeryReport, { isLoading, isSuccess, isError }] = useCreateSurgeryReportMutation();
   const [searchParams] = useSearchParams();
   const patientId = searchParams.get("patientId");
+  
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
     if (saved) setData(saved);
   }, []);
+
   const handleComplete = async () => {
     const payload = {
-      ...data, // form values from localStorage
-      surgery_report: reportText, // textarea content
+      ...data, 
+      surgery_report: reportText, 
       patient_id: patientId
     };
 

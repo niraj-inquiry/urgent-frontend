@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import Objective from "./Objective";
 import Assessment from "./Assessment";
 import Plan from "./Plan";
@@ -11,8 +11,111 @@ import CommonModal from "../../../components/common/modal";
 import { useGetAllDoctorsQuery } from "../../../store/services/doctorApi"
 import { useCreateSurgeryVisitMutation } from "../../../store/services/sergeryReportApi";
 import { toast, ToastContainer } from "react-toastify";
+import { current } from "@reduxjs/toolkit";
+
+
+
+const SubjectiveTab = () => {
+  const [param] = useSearchParams()
+  const [textValue, setTextValue] = useState("");
+    const handleChange = (e) => {
+    setTextValue(e.target.value);
+  };
+
+  const handleNext = () => {
+    const existing = JSON.parse(localStorage.getItem("PatientVisitForm")) || {};
+    const updated = {
+      ...existing,
+      reason_for_visit: textValue,
+    };
+    localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
+  };
+  const patientId = param.get("patientId");
+  const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+    skip: !patientId,
+  });
+  return (
+    <div className="tab-pane fade show active" id="subjective">
+      <div className="container my-4">
+        <div className="card p-4 shadow-sm border-0">
+          <div className="row mb-3">
+            <div className="col-md-3">
+              <small className="text-muted">Pet Name</small>
+              <p className="mb-2 fw-semibold">
+                {getPatient?.data?.pet_name || "N/A"}
+              </p>
+              <small className="text-muted">Vaccine Status</small>
+              <p className="mb-2 fw-semibold text-success">
+                {getPatient?.data?.vaccine_status || "N/A"}
+              </p>
+            </div>
+            <div className="col-md-3">
+              <small className="text-muted">Species / Breed</small>
+              <p className="mb-2 fw-semibold">
+                {getPatient?.data?.pet_species || "N/A"} /{" "}
+                {getPatient?.data?.pet_breed || "N/A"}
+              </p>
+              <small className="text-muted">Owner</small>
+              <p className="mb-2 fw-semibold">
+                {getPatient?.data?.name || "N/A"}
+              </p>
+            </div>
+            <div className="col-md-3">
+              <small className="text-muted">Age / Gender</small>
+              <p className="mb-2 fw-semibold">
+                {getPatient?.data?.pet_age} years /{" "}
+                {getPatient?.data?.pet_gender} (
+                {getPatient?.data?.pet_reproduction_status || "N/A"})
+              </p>
+              <small className="text-muted">Patient ID</small>
+              <p className="mb-2 fw-semibold">{getPatient?.data?.id}</p>
+            </div>
+            <div className="col-md-3">
+              <small className="text-muted">Weight</small>
+              <p className="mb-2 fw-semibold">
+                {getPatient?.data?.pet_weight} kg
+              </p>
+              <small className="text-muted">Last Visit</small>
+              <p className="mb-2 fw-semibold">2025-03-15</p>
+            </div>
+          </div>
+          <div className="mb-4">
+            <label className="form-label fw-semibold">
+              Reason for Visit
+            </label>
+            <textarea className="form-control" value={textValue}
+              onChange={handleChange} />
+          </div>
+          <div className="d-flex justify-content-end">
+            <button
+              className="btn fw-semibold"
+              style={{ backgroundColor: "#4a90a4", color: "#fff" }}
+              onClick={handleNext}
+
+            >
+              Next <i className="fa-solid fa-arrow-right ms-1" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+const tabMap = {
+  0: <SubjectiveTab />,
+  1: <Objective />,
+  2: <Assessment />,
+  3: <Plan />,
+  4: <SurgeryReport/>,
+  5:<DischargeSummary/>,
+  6:<SurgeryVisit/>
+}
+
 const Subjective = () => {
   const [addVisitModal, setaddVisitModal] = useState(false)
+  const [currentTab, setCurrentTab] = useState(0)
   const { data: doctorsList } = useGetAllDoctorsQuery()
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
@@ -35,18 +138,7 @@ const Subjective = () => {
     }
   }, []);
 
-  const handleChange = (e) => {
-    setTextValue(e.target.value);
-  };
 
-  const handleNext = () => {
-    const existing = JSON.parse(localStorage.getItem("PatientVisitForm")) || {};
-    const updated = {
-      ...existing,
-      reason_for_visit: textValue,
-    };
-    localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
-  };
 
   // console.log(doctorsList, "dostors list ")
   const [surgeons, setSurgeons] = useState([]);
@@ -68,22 +160,22 @@ const Subjective = () => {
     form.append("surgeon_id", formData.surgeon_id);
     form.append("document", formData.document);
     const res = await createSurgeryVisit(formData);
-    if(res.data.statusCode == 201){
+    if (res.data.statusCode == 201) {
       toast.success(res.data.message)
       setaddVisitModal(false)
-    } 
-    else{
+    }
+    else {
       toast.error(res.data.message || "something went Wrong!")
     }
-   
+
   };
 
-  console.log(surgeons, "surgeons")
+  console.log(currentTab, "currenttab")
   return (
     <>
       <div style={{ marginTop: "70px" }}>
         <div className="d-flex justify-content-between">
-          <ToastContainer/>
+          <ToastContainer />
           <h4>Surgery Management</h4>
           <Link to="/admin/surgery-management">
             <button
@@ -266,9 +358,10 @@ const Subjective = () => {
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary active"
-                  id="diagnosis-tab"
+                  // id="diagnosis-tab"
                   data-bs-toggle="pill"
-                  href="#subjective"
+                  // href="#subjective"
+                  onClick={() => setCurrentTab(0)}
                 >
                   Subjective
                 </a>
@@ -276,9 +369,10 @@ const Subjective = () => {
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary"
-                  id="historic-tab"
+                  // id="historic-tab"
                   data-bs-toggle="pill"
-                  href="#objective"
+                  // href="#objective"
+                  onClick={() => setCurrentTab(1)}
                 >
                   Objective
                 </a>
@@ -286,9 +380,10 @@ const Subjective = () => {
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary"
-                  id="medications-tab"
+                  // id="medications-tab"
                   data-bs-toggle="pill"
-                  href="#assessment"
+                  onClick={() => setCurrentTab(2)}
+                  // href="#assessment"
                 >
                   Assessment
                 </a>
@@ -298,7 +393,8 @@ const Subjective = () => {
                   className="nav-link text-secondary"
                   id="notes-tab"
                   data-bs-toggle="pill"
-                  href="#plan"
+                  // href="#plan"
+                   onClick={() => setCurrentTab(3)}
                 >
                   Plan
                 </a>
@@ -306,9 +402,10 @@ const Subjective = () => {
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary"
-                  id="information-tab"
+                  // id="information-tab"
                   data-bs-toggle="pill"
-                  href="#surgeryreport"
+                  // href="#surgeryreport"
+                   onClick={() => setCurrentTab(4)}
                 >
                   Surgery Report
                 </a>
@@ -316,9 +413,10 @@ const Subjective = () => {
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary"
-                  id="recommendations-tab"
+                  // id="recommendations-tab"
                   data-bs-toggle="pill"
-                  href="#dischargesummary"
+                  // href="#dischargesummary"
+                    onClick={() => setCurrentTab(5)}
                 >
                   Discharge Summary
                 </a>
@@ -326,9 +424,10 @@ const Subjective = () => {
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary"
-                  id="surgeryvisit1-tab"
+                  // id="surgeryvisit1-tab"
                   data-bs-toggle="pill"
-                  href="#surgeryvisit1"
+                  // href="#surgeryvisit1"
+                    onClick={() => setCurrentTab(6)}
                 >
                   Surgery History
                 </a>
@@ -338,100 +437,38 @@ const Subjective = () => {
         </div>
         <div class="tab-content">
           {/* Subjective Tab Content */}
-          <div className="tab-pane fade show active" id="subjective">
-            <div className="container my-4">
-              <div className="card p-4 shadow-sm border-0">
-                <div className="row mb-3">
-                  <div className="col-md-3">
-                    <small className="text-muted">Pet Name</small>
-                    <p className="mb-2 fw-semibold">
-                      {getPatient?.data?.pet_name || "N/A"}
-                    </p>
-                    <small className="text-muted">Vaccine Status</small>
-                    <p className="mb-2 fw-semibold text-success">
-                      {getPatient?.data?.vaccine_status || "N/A"}
-                    </p>
-                  </div>
-                  <div className="col-md-3">
-                    <small className="text-muted">Species / Breed</small>
-                    <p className="mb-2 fw-semibold">
-                      {getPatient?.data?.pet_species || "N/A"} /{" "}
-                      {getPatient?.data?.pet_breed || "N/A"}
-                    </p>
-                    <small className="text-muted">Owner</small>
-                    <p className="mb-2 fw-semibold">
-                      {getPatient?.data?.name || "N/A"}
-                    </p>
-                  </div>
-                  <div className="col-md-3">
-                    <small className="text-muted">Age / Gender</small>
-                    <p className="mb-2 fw-semibold">
-                      {getPatient?.data?.pet_age} years /{" "}
-                      {getPatient?.data?.pet_gender} (
-                      {getPatient?.data?.pet_reproduction_status || "N/A"})
-                    </p>
-                    <small className="text-muted">Patient ID</small>
-                    <p className="mb-2 fw-semibold">{getPatient?.data?.id}</p>
-                  </div>
-                  <div className="col-md-3">
-                    <small className="text-muted">Weight</small>
-                    <p className="mb-2 fw-semibold">
-                      {getPatient?.data?.pet_weight} kg
-                    </p>
-                    <small className="text-muted">Last Visit</small>
-                    <p className="mb-2 fw-semibold">2025-03-15</p>
-                  </div>
-                </div>
-                <div className="mb-4">
-                  <label className="form-label fw-semibold">
-                    Reason for Visit
-                  </label>
-                  <textarea className="form-control" value={textValue}
-                    onChange={handleChange} />
-                </div>
-                <div className="d-flex justify-content-end">
-                  <button
-                    className="btn fw-semibold"
-                    style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                    onClick={handleNext}
 
-                  >
-                    Next <i className="fa-solid fa-arrow-right ms-1" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          {tabMap[currentTab]}
 
           {/* Objective Tab Content */}
           <div class="tab-pane fade" id="objective">
-            <Objective />
+            {/* {currentTab == 0 && <Objective />} */}
           </div>
 
           {/* Assessment Tab Content */}
-          <div class="tab-pane fade" id="assessment">
+          {/* <div class="tab-pane fade" id="assessment">
             <Assessment />
-          </div>
+          </div> */}
 
           {/* Plan Tab Content */}
-          <div class="tab-pane fade" id="plan">
+          {/* <div class="tab-pane fade" id="plan">
             <Plan />
-          </div>
+          </div> */}
 
           {/* Surgeryreport Tab Content */}
-          <div class="tab-pane fade" id="surgeryreport">
+          {/* <div class="tab-pane fade" id="surgeryreport">
             <SurgeryReport />
-          </div>
+          </div> */}
 
           {/* Dischargesummary Tab Content */}
-          <div class="tab-pane fade" id="dischargesummary">
+          {/* <div class="tab-pane fade" id="dischargesummary">
             <DischargeSummary />
-          </div>
+          </div> */}
 
           {/* Surgeryvisit1 Tab Content */}
-          <div className="tab-pane fade" id="surgeryvisit1">
+          {/* <div className="tab-pane fade" id="surgeryvisit1">
             <SurgeryVisit />
-          </div>
+          </div> */}
         </div>
       </div>
     </>
