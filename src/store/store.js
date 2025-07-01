@@ -85,6 +85,5 @@ export const store = configureStore({
       ocularExamApi.middleware,
       historyApi.middleware,
       sergeryReportApi.middleware,
-      historyApi.middleware,
     ]),
 });
