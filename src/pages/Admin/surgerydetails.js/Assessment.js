@@ -117,7 +117,7 @@ const Assessment = () => {
           <button
             className="btn fw-semibold text"
             style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-            onClick={handleBoth}
+            onClick={handleNext}
           >
             Next <i className="fa-solid fa-arrow-right ms-1" />
           </button>
