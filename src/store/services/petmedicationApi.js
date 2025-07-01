@@ -35,8 +35,12 @@ export const petmedicationApi = createApi({
       query: () => `/petMedication`,
       providesTags: ["Auth"],
     }),
-    getPetMedicationById: builder.query({
+    getPetMedicationById: builder.query({        //by parent id
       query: (id) => `/petMedication/${id}`,
+      providesTags: ["Auth"],
+    }),
+    getPetMedicationByActualId: builder.query({
+      query: (id) => `/petMedication/byid/${id}`,
       providesTags: ["Auth"],
     }),
     deletePetMedication: builder.mutation({
@@ -54,6 +58,7 @@ export const {
 	useDeletePetMedicationMutation,
 	useGetAllPetMedicationsQuery,
 	useGetPetMedicationByIdQuery,
+  useGetPetMedicationByActualIdQuery,
 	useUpdatePetMedicationMutation,
 	
 } = petmedicationApi;
