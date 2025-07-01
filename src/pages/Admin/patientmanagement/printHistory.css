@@ -144,3 +144,32 @@ th {
   border-bottom: 1px solid #ccc;
   padding-bottom: 5px;
 }
+
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-header,
+  .print-footer,
+  .container,
+  .container * {
+    visibility: visible;
+  }
+
+  .container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .d-print-none {
+    display: none !important;
+  }
+
+  .d-print-block {
+    display: block !important;
+  }
+}
