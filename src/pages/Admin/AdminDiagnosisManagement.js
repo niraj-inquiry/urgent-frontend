@@ -1,14 +1,22 @@
-import React from "react";
+import React,{useState} from "react";
 import { Link } from "react-router-dom";
 import { useGetAllPatientsQuery } from "../../store/services/patientApi";
-import api from "../../api/api";
 import imgpath from "../../api/imagepath";
 import { Box, Button, CircularProgress } from "@mui/material";
 import { goBack } from "../../components/common/backbtn";
 
 const AdminDiagnosisManagement = () => {
   const { data: getPatientList, isLoading } = useGetAllPatientsQuery();
-  console.log({ data: getPatientList?.data?.data });
+  const [searchTerm, setSearchTerm] = useState("");
+  const patients = getPatientList?.data?.data || [];
+  const filteredPatients = patients.filter((item) => {
+    const term = searchTerm.toLowerCase();
+    return (
+      item?.pet_name?.toLowerCase().includes(term) ||
+      item?.name?.toLowerCase().includes(term) ||
+      item?.pet_gender?.toLowerCase().includes(term)
+    );
+  });
 
   return (
     <div className="diagnosis-management" style={{ marginTop: "70px" }}>
@@ -29,7 +37,9 @@ const AdminDiagnosisManagement = () => {
               <input
                 type="text"
                 className="form-control mb-3 w-50"
-                placeholder="Search pet, owner, phone..."
+                placeholder="Search by pet name, owner name, or gender"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             <div className="card p-3 border">
@@ -51,7 +61,7 @@ const AdminDiagnosisManagement = () => {
                         <CircularProgress />
                       </Box>
                     ) : (
-                      getPatientList?.data?.data?.map((item, index) => (
+                      filteredPatients?.map((item, index) => (
                         <tr key={index}>
                           <td>
                             {item?.pet_image ? (

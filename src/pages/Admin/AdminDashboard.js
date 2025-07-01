@@ -3,16 +3,16 @@ import "../style/adminDashboard.css";
 import { Link } from "react-router-dom";
 import { useGetAllStaffQuery } from "../../store/services/stffApi";
 import CommonModal from "../../components/common/modal";
-
+import { useGetDashboardDataQuery } from "../../store/services/dashboardApi";
+import { useGetAllAppointmentsQuery } from "../../store/services/appointmentApi"
 const AdminDashboard = () => {
   const [open, setOpen] = useState(false);
-  const { data: staffData, isLoading: isStaffLoading } = useGetAllStaffQuery();
   return (
     <>
       {/* Main Dashboard Template (cleaned: no functions or dynamic data) */}
       <div className="mt-5 py-4" id="mainContent">
         {/* Alert */}
-        <div
+        {/* <div
           className="alert alert-danger d-flex align-items-center d-none"
           role="alert"
           id="clockOutAlert"
@@ -20,13 +20,13 @@ const AdminDashboard = () => {
           <i className="bi bi-exclamation-triangle-fill me-2" />
           <div>You are clocked-out</div>
         </div>
-        {/* Header */}
+        Header
         <div
           className="d-flex justify-content-between align-items-center mb-4"
           onClick={() => setOpen(true)}
         >
-          <h3 className="mb-0">Dashboard</h3>
-        </div>
+        </div> */}
+        <h3 className="mb-4">Dashboard</h3>
         {/* Stats Cards */}
         <div className="row g-3 mb-4">
           <div className="col-12 col-sm-6 col-lg-3">
@@ -42,7 +42,7 @@ const AdminDashboard = () => {
                     </div>
                     <div className="ms-3">
                       <h6 className="mb-1">Total Appointments</h6>
-                      <h3 className="mb-0">0</h3>
+                      <h3 className="mb-0">{analyticsData?.data?.totalAppointments}</h3>
                     </div>
                   </div>
                 </div>
@@ -62,7 +62,7 @@ const AdminDashboard = () => {
                     </div>
                     <div className="ms-3">
                       <h6 className="mb-1">Upcoming</h6>
-                      <h3 className="mb-0">0</h3>
+                      <h3 className="mb-0">{analyticsData?.data?.upcomingAppointments}</h3>
                     </div>
                   </div>
                 </div>
@@ -72,7 +72,7 @@ const AdminDashboard = () => {
           <div className="col-12 col-sm-6 col-lg-3">
             <div className="card h-100 dashboard-stats-card">
               <Link
-                to="/admin/diagonosis-management"
+                to="/admin/doctor-management"
                 className="text-decoration-none text-dark"
               >
                 <div className="card-body border">
@@ -82,7 +82,7 @@ const AdminDashboard = () => {
                     </div>
                     <div className="ms-3">
                       <h6 className="mb-1">Doctors</h6>
-                      <h3 className="mb-0">0</h3>
+                      <h3 className="mb-0">{analyticsData?.data?.totalDoctors}</h3>
                     </div>
                   </div>
                 </div>
@@ -102,7 +102,7 @@ const AdminDashboard = () => {
                     </div>
                     <div className="ms-3">
                       <h6 className="mb-1">Patients</h6>
-                      <h3 className="mb-0">0</h3>
+                      <h3 className="mb-0">{analyticsData?.data?.totalUsers}</h3>
                     </div>
                   </div>
                 </div>
@@ -134,7 +134,10 @@ const AdminDashboard = () => {
                   type="text"
                   className="form-control mb-3"
                   placeholder="Search..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value.toLowerCase())}
                 />
+
                 <div className="table-responsive">
                   <table className="table table-hover">
                     <thead>
@@ -146,12 +149,23 @@ const AdminDashboard = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>--</td>
-                        <td>--</td>
-                        <td>--</td>
-                        <td>--</td>
-                      </tr>
+                      {isAppointmentsLoading ? <> Loading... </> : <>
+                        {appointmentsList?.data
+                          ?.filter((item) => {
+                            const nameMatch = item?.patient_name?.toLowerCase().includes(searchQuery);
+                            const typeMatch = item?.appointment_type?.toLowerCase().includes(searchQuery);
+                            return nameMatch || typeMatch;
+                          })
+                          ?.map((item) => (
+                            <tr key={item.id}>
+                              <td>{item.time}</td>
+                              <td>{item.patient_name}</td>
+                              <td>{item.appointment_type}</td>
+                              <td>{item.status}</td>
+                            </tr>
+                          ))}
+
+                      </>}
                     </tbody>
                   </table>
                 </div>
@@ -165,40 +179,19 @@ const AdminDashboard = () => {
               <div className="card-body">
                 <h5 className="card-title mb-4">Staff Availability</h5>
                 <div className="dashboard-staff-list">
-                  {isStaffLoading ? (
-                    "Loading..."
-                  ) : (
-                    <>
-                      {staffData?.data?.data
-                        ?.slice(0, 2)
-                        .map((staff, index) => (
-                          <div
-                            className="dashboard-staff-item d-flex justify-content-between align-items-center mb-3 p-2 border-bottom"
-                            key={index}
-                          >
-                            <div className="d-flex align-items-center">
-                              <div
-                                className="rounded-circle border border-dark bg-secondary"
-                                style={{ width: 40, height: 40 }}
-                              />
-                              <div className="staff-info ms-3">
-                                <h6 className="mb-0">Staff Name</h6>
-                                <span className="text-muted small">ST-000</span>
-                              </div>
-                            </div>
-                            <span className="badge bg-success">Available</span>
-                          </div>
-                        ))}
-
-                      {/* View More Button */}
-
-                      <div className="text-end">
-                        <button className="btn btn-outline-primary btn-sm mt-2">
-                          View More
-                        </button>
+                  <div className="dashboard-staff-item d-flex justify-content-between align-items-center mb-3 p-2 border-bottom">
+                    <div className="d-flex align-items-center">
+                      <div
+                        className="rounded-circle border border-dark bg-secondary"
+                        style={{ width: 40, height: 40 }}
+                      />
+                      <div className="staff-info ms-3">
+                        <h6 className="mb-0">Staff Name</h6>
+                        <span className="text-muted small">ST-000</span>
                       </div>
-                    </>
-                  )}
+                    </div>
+                    <span className="badge bg-success">Available</span>
+                  </div>
                 </div>
               </div>
             </div>

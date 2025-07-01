@@ -4,7 +4,7 @@ import Medication from "./Medication";
 import OcularExamFinding from "./OcularExamFinding";
 import AdditionalDiagnosis from "./AdditionalDiagnosis";
 import Refferals from "./Refferals";
-import { data, Link, useSearchParams } from "react-router-dom";
+import { data, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
 import Diagnosis from "./Diagnosis";
 import DoctorNotes from "./DoctorNotes";
@@ -21,45 +21,25 @@ import { useUpdatePatientMutation } from "../../../store/services/authApi";
 import { useGetAllMedicalRecordQuery } from "../../../store/services/historyApi";
 import GeneratePDFButton from "../../../components/common/GeneratePDFButton";
 const Overview = () => {
-	const [param] = useSearchParams();
-	const patientId = param.get("patientId");
-	const [visitModal, setVisitModal] = useState(null);
-	const [note, setNote] = useState(null);
-	const [showConsent, setShowConsent] = useState(false);
-	const [visitDate, setVisitDate] = useState("13-05-2025");
-	const [visitTime, setVisitTime] = useState("01:56");
-	const [visitType, setVisitType] = useState("GENERAL");
-	const [visitReason, setVisitReason] = useState("TESITNG DATA");
-	const [wieghtModal, setWieghtModal] = useState(false);
-	const [wieght, setWieght] = useState("");
-	const [emgModal, setEmgModal] = useState(false);
-	const [printModal, setPrintModal] = useState(false)
-	const { data: getPatient, refetch: patientRefetch } = useGetPatientByIdQuery(
-		patientId,
-		{
-			skip: !patientId,
-		}
-	);
-	const [name, setName] = useState(getPatient?.data?.name || "");
-	const [phoneNumber, setPhoneNumber] = useState(
-		getPatient?.data?.phone_number || ""
-	);
-	const { data: medication } = useGetPetMedicationByIdQuery(patientId, {
-		skip: !patientId,
-	});
-	const { data: visit, isLoading: visitLoading } = useGetVisitsByPatientIdQuery(
-		patientId,
-		{
-			skip: !patientId,
-		}
-	);
-	const { data: history, refetch: historyRefetch } =
-		useGetAllMedicalRecordQuery(patientId, {
-			skip: !patientId,
-		});
-	const [createVisit, { isLoading: isCreating }] = useCreateVisitMutation();
-	const [updatePatient, { isLoading: isUpdating }] = useUpdatePatientMutation();
-	console.log({ datasssss: history?.data });
+  const [param] = useSearchParams();
+    const navigate = useNavigate();
+  const patientId = param.get("patientId");
+  const [visitModal, setVisitModal] = useState(null);
+  const [note, setNote] = useState(null);
+  const [showConsent, setShowConsent] = useState(false);
+  const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+    skip: !patientId,
+  });
+  const { data: medication } = useGetPetMedicationByIdQuery(patientId, {
+    skip: !patientId,
+  });
+  const { data: visit, isLoading: visitLoading } = useGetVisitsByPatientIdQuery(
+    patientId,
+    {
+      skip: !patientId,
+    }
+  );
+  console.log({ datasssss: medication?.data });
 
 	const goToTab = (tabId) => {
 		const tabTrigger = document.querySelector(
@@ -230,169 +210,305 @@ const Overview = () => {
 								</a>
 							</li>
 
-							<li className="nav-item">
-								<a
-									className="nav-link text-secondary"
-									data-bs-toggle="pill"
-									href="#referrals"
-								>
-									Referrals
-								</a>
-							</li>
-						</ul>
-					</div>
-				</div>
+        <div class="tab-content">
+          {/* overview Tab Content */}
+          <div className="tab-pane fade show active" id="overview">
+            <div className="row">
+              {/* Left Column */}
+              <div className="col-md-4">
+                <div className="card">
+                  {console.log("tt,getPatient?.data?", getPatient?.data)}
+                  <div className="pet-details-profile mt-5 text-center">
+                    {getPatient?.data?.pet_image ? (
+                      <img
+                        src={`${imgpath}${getPatient?.data?.pet_image}`}
+                        alt="Pet Image"
+                        className="pet-details-avatar border"
+                      />
+                    ) : (
+                      <img
+                        src="https://i.ibb.co/dYW4rvc/51-Vx-Ll-Jsf6-L.jpg"
+                        alt="Pet Image"
+                        className="pet-details-avatar border"
+                      />
+                    )}
 
-				<div class="tab-content">
-					{/* overview Tab Content */}
-					<div className="tab-pane fade show active" id="overview">
-						<div className="row">
-							{/* Left Column */}
-							<div className="col-md-4">
-								<div className="card">
-									<div className="pet-details-profile mt-5 text-center">
-										{getPatient?.data?.pet_image ? (
-											<img
-												src={`${imgpath}${getPatient?.data?.pet_image}`}
-												alt="Pet Image"
-												className="pet-details-avatar border"
-											/>
-										) : (
-											<img
-												src="https://i.ibb.co/dYW4rvc/51-Vx-Ll-Jsf6-L.jpg"
-												alt="Pet Image"
-												className="pet-details-avatar border"
-											/>
-										)}
+                    <h5 className="mb-1">{getPatient?.data?.pet_name}</h5>
+                    <p className="text-muted mb-2">
+                      Patient ID: <span>{getPatient?.data?.pet_id}</span>
+                    </p>
+                    <span className="pet-details-badge pet-details-badge-success fw-semibold">
+                      {getPatient?.data?.status}
+                    </span>
+                    <br />
+                    <button
+                      type="button"
+                      class="btn text-white mt-3"
+                      data-bs-toggle="modal"
+                      data-bs-target="#emergencymodal"
+                      style={{ backgroundColor: "#4a90a4" }}
+                    >
+                      Add Emergency Contact
+                    </button>
+                  </div>
+                  <hr />
+                  <div className="pet-info mx-3">
+                    <h6 className="mb-3">Pet Information</h6>
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="text-muted">Pet Name:</span>
+                      <strong>{getPatient?.data?.pet_name}</strong>
+                    </div>
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="text-muted">Pet Age:</span>
+                      <strong> {getPatient?.data?.pet_age} years</strong>
+                    </div>
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="text-muted">Pet Weight (initial):</span>
+                      <strong>
+                        {getPatient?.data?.pet_weight}
+                        {/* {getPatient?.data?.weight_unit || " Kg"} */}
+                      </strong>
+                    </div>
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="text-muted">DOB:</span>
+                      <strong>
+                        {moment(getPatient?.data?.pet_dob).format("MM-DD-YYYY")}
+                      </strong>
+                    </div>
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="text-muted">Gender:</span>
+                      <strong>{getPatient?.data?.pet_gender}</strong>
+                    </div>
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="text-muted">Species:</span>
+                      <strong>{getPatient?.data?.pet_species}</strong>
+                    </div>
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="text-muted">Breed:</span>
+                      <strong>{getPatient?.data?.pet_breed}</strong>
+                    </div>
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="text-muted">Reproduction Status:</span>
+                      <strong>
+                        {getPatient?.data?.pet_reproduction_status}
+                      </strong>
+                    </div>
+                  </div>
+                  <hr />
+                  <div className="mx-3 mb-3">
+                    <h6 className="mb-3">Owner Information</h6>
+                    <p className="d-flex justify-content-between">
+                      <span className="text-muted">Owner Name:</span>
+                      <strong>{getPatient?.data?.name}</strong>
+                    </p>
+                    <p className="d-flex justify-content-between">
+                      <span className="text-muted">Owner number:</span>
+                      <strong>{formatPhoneNumber(getPatient?.data?.phone_number)}</strong>
+                    </p>
+                    <p className="d-flex justify-content-between">
+                      <span className="text-muted">Owner email address:</span>
+                      <strong>{getPatient?.data?.email}</strong>
+                    </p>
+                    <p className="d-flex justify-content-between">
+                      <span className="text-muted">Owner mailing address:</span>
+                      <strong>17829 Murdock Cir, Port Charlotte, FL 33948</strong>
+                    </p>
+                  </div>
+                  <hr />
+                  <div className="accordion" id="vetAccordion">
+                    <div className="accordion-item">
+                      <h2 className="accordion-header" id="vetHeading">
+                        <button
+                          className="accordion-button fw-semibold"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#vetCollapse"
+                        >
+                          Primary Veterinarian Information
+                        </button>
+                      </h2>
+                      <div
+                        id="vetCollapse"
+                        className="accordion-collapse collapse show"
+                        data-bs-parent="#vetAccordion"
+                      >
+                        <div className="accordion-body">
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">Office name:</span>
+                            <strong>
+                              {getPatient?.data?.primarly_doctor_name}
+                            </strong>
+                          </p>
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">
+                              Office email address:
+                            </span>
+                            <strong>
+                              {getPatient?.data?.primarly_doctor_email}
+                            </strong>
+                          </p>
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">
+                              Office mailing address:
+                            </span>
+                            <strong>
+                              17829 Murdock Cir, Port Charlotte, FL 33948
+                            </strong>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
 
-										<h5 className="mb-1">{getPatient?.data?.pet_name}</h5>
-										<p className="text-muted mb-2">
-											Patient ID: <span>{getPatient?.data?.pet_id}</span>
-										</p>
-										<span className="pet-details-badge pet-details-badge-success fw-semibold">
-											{getPatient?.data?.status}
-										</span>
-										<br />
-										<button
-											type="button"
-											class="btn text-white mt-3"
-											onClick={() => setEmgModal(true)}
-											style={{ backgroundColor: "#4a90a4" }}
-										>
-											Add Emergency Contact
-										</button>
-									</div>
-									<hr />
-									<div className="pet-info mx-3">
-										<h6 className="mb-3">Pet Information</h6>
-										<div className="d-flex justify-content-between mb-2">
-											<span className="text-muted">Pet Name:</span>
-											<strong>{getPatient?.data?.pet_name}</strong>
-										</div>
-										<div className="d-flex justify-content-between mb-2">
-											<span className="text-muted">Pet Age:</span>
-											<strong> {getPatient?.data?.pet_age} years</strong>
-										</div>
-										<div className="d-flex justify-content-between mb-2">
-											<span className="text-muted">Pet Weight (initial):</span>
-											<strong>
-												{getPatient?.data?.pet_weight}
-												{getPatient?.data?.weight_unit || " Kg"}
-											</strong>
-										</div>
-										<div className="d-flex justify-content-between mb-2">
-											<span className="text-muted">DOB:</span>
-											<strong>
-												{moment(getPatient?.data?.pet_dob).format("MM-DD-YYYY")}
-											</strong>
-										</div>
-										<div className="d-flex justify-content-between mb-2">
-											<span className="text-muted">Gender:</span>
-											<strong>{getPatient?.data?.pet_gender}</strong>
-										</div>
-										<div className="d-flex justify-content-between mb-2">
-											<span className="text-muted">Species:</span>
-											<strong>{getPatient?.data?.pet_species}</strong>
-										</div>
-										<div className="d-flex justify-content-between mb-2">
-											<span className="text-muted">Breed:</span>
-											<strong>{getPatient?.data?.pet_breed}</strong>
-										</div>
-										<div className="d-flex justify-content-between mb-2">
-											<span className="text-muted">Reproduction Status:</span>
-											<strong>
-												{getPatient?.data?.pet_reproduction_status}
-											</strong>
-										</div>
-									</div>
-									<hr />
-									<div className="mx-3 mb-3">
-										<h6 className="mb-3">Owner Information</h6>
-										<p className="d-flex justify-content-between">
-											<span className="text-muted">Owner Name:</span>
-											<strong>{getPatient?.data?.name}</strong>
-										</p>
-										<p className="d-flex justify-content-between">
-											<span className="text-muted">Owner number:</span>
-											<strong>
-												{formatPhoneNumber(getPatient?.data?.phone_number)}
-											</strong>
-										</p>
-										<p className="d-flex justify-content-between">
-											<span className="text-muted">Owner email address:</span>
-											<strong>{getPatient?.data?.email}</strong>
-										</p>
-										<p className="d-flex justify-content-between">
-											<span className="text-muted">Owner mailing address:</span>
-											<strong>
-												17829 Murdock Cir, Port Charlotte, FL 33948
-											</strong>
-										</p>
-									</div>
-									<hr />
-									<div className="accordion" id="vetAccordion">
-										<div className="accordion-item">
-											<h2 className="accordion-header" id="vetHeading">
-												<button
-													className="accordion-button fw-semibold"
-													type="button"
-													data-bs-toggle="collapse"
-													data-bs-target="#vetCollapse"
-												>
-													Primary Veterinarian Information
-												</button>
-											</h2>
-											<div
-												id="vetCollapse"
-												className="accordion-collapse collapse show"
-												data-bs-parent="#vetAccordion"
-											>
-												<div className="accordion-body">
-													<p className="d-flex justify-content-between">
-														<span className="text-muted">Office name:</span>
-														<strong>
-															{getPatient?.data?.primarly_doctor_name}
-														</strong>
-													</p>
-													<p className="d-flex justify-content-between">
-														<span className="text-muted">
-															Office email address:
-														</span>
-														<strong>
-															{getPatient?.data?.primarly_doctor_email}
-														</strong>
-													</p>
-													<p className="d-flex justify-content-between">
-														<span className="text-muted">
-															Office mailing address:
-														</span>
-														<strong>
-															17829 Murdock Cir, Port Charlotte, FL 33948
-														</strong>
-													</p>
-												</div>
-											</div>
-										</div>
+                    <div class="accordion-item mt-3">
+                      <h2 class="accordion-header" id="headingTwo">
+                        <button
+                          class="accordion-button collapsed"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseTwo"
+                          aria-expanded="false"
+                          aria-controls="collapseTwo"
+                        >
+                          Secondary Veterinarian Information
+                        </button>
+                      </h2>
+                      <div
+                        id="collapseTwo"
+                        class="accordion-collapse collapse"
+                        aria-labelledby="headingTwo"
+                        data-bs-parent="#accordionExample"
+                      >
+                        <div className="accordion-body">
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">Office name:</span>
+                            <strong>Dr. Emily Smith</strong>
+                          </p>
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">
+                              Veterinarian name:
+                            </span>
+                            <strong>Dr. Emily Smith</strong>
+                          </p>
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">
+                              Office email address:
+                            </span>
+                            <strong>emily@gmail.com</strong>
+                          </p>
+                          <p className="d-flex justify-content-between">
+                            <span className="text-muted">
+                              Office mailing address:
+                            </span>
+                            <strong>17829 Murdock Cir, Port Charlotte, FL 33948</strong>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* Right Column */}
+              <div className="col-md-8">
+                {/* Quick Actions */}
+                <div className="card mb-4">
+                  <div className="card-body">
+                    <h6 className="card-title mb-4">Quick Actions</h6>
+                    <div className="pet-details-action-grid">
+                      <Link
+                        to="/admin/appointment"
+                        routerlink="/admin/appointment"
+                        className="pet-details-action-card pet-details-action-blue"
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="bi bi-calendar-plus-fill" />
+                        </div>
+                        <div>Schedule Appointment</div>
+                      </Link>
+                      <a
+                        className="pet-details-action-card pet-details-action-green"
+                        style={{ cursor: "pointer" }}
+                        onClick={() => setNote(true)}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="bi bi-journal-plus" />
+                        </div>
+                        <div>Add Medical Note</div>
+                      </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-purple"
+                        style={{ cursor: "pointer" }}
+                        onClick={() => goToTab("medications")}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="bi bi-file-medical" />
+                        </div>
+                        <div>Prescription</div>
+                      </a>
+                      <Link
+                        to="/admin/laboratory-management"
+                        routerlink="/admin/laboratory_mangement"
+                        className="pet-details-action-card pet-details-action-yellow"
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="bi bi-file-earmark-text" />
+                        </div>
+                        <div>Request Lab Test</div>
+                      </Link>
+                      <a
+                        routerlink="/admin/comminucation"
+                        className="pet-details-action-card pet-details-action-red"
+                        data-bs-toggle="modal"
+                        data-bs-target="#showemergencymodal"
+                        style={{ cursor: "pointer" }}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="fa-solid fa-truck-medical" />
+                        </div>
+                        <div>Emergency Contact</div>
+                      </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-history"
+                        style={{ cursor: "pointer" }}
+                        onClick={() => goToTab("history")}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="fa-solid fa-clock-rotate-left" />
+                        </div>
+                        <div>View History</div>
+                      </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-records"
+                        style={{ cursor: "pointer" }}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="fa-solid fa-share-nodes" />
+                        </div>
+                        <div>Share Records</div>
+                      </a>
+                       <a
+      className="pet-details-action-card pet-details-action-cyan"
+      style={{ cursor: "pointer" }}
+      onClick={() => navigate(`/admin/print-history/${patientId}`)}
+    >
+      <div className="pet-details-action-icon">
+        <i className="fa-solid fa-print" />
+      </div>
+      <div>Print Report</div>
+    </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-cyan"
+                        style={{ cursor: "pointer" }}
+                        data-bs-toggle="modal"
+                        data-bs-target="#weightModal"
+                      >
+                        <div className="pet-details-action-icon">
+                          <i class="fa-solid fa-weight-scale"></i>
+                        </div>
+                        <div>Weight</div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
 
 										<div class="accordion-item mt-3">
 											<h2 class="accordion-header" id="headingTwo">
