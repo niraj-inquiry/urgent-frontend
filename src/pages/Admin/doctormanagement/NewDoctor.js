@@ -1,35 +1,85 @@
-import React, { useRef } from "react";
-import { Link ,useNavigate} from "react-router-dom";
-import { useCreateDoctorMutation } from "../../../store/services/authApi";
+import React, { useRef,useEffect } from "react";
+import { Link ,useNavigate,useParams} from "react-router-dom";
+import { useCreateDoctorMutation, useEditDoctorMutation } from "../../../store/services/authApi";
+import {useGetDoctorByIdQuery} from "../../../store/services/doctorApi";
+import imgpath from "../../../api/imagepath";
+
 const NewDoctor = () => {
+  const { id } = useParams();
+  const isEditMode = Boolean(id);
   const formRef = useRef(null);
   const navigate = useNavigate();
-  const [createDoctor, { isLoading, isError, isSuccess }] =
-    useCreateDoctorMutation();
+  const [createDoctor, { isLoading, isError, isSuccess }] = useCreateDoctorMutation();
+  const [editDoctor] = useEditDoctorMutation();
+  const { data: doctorData} = useGetDoctorByIdQuery(id);
 
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const form = formRef.current;
     const formData = new FormData(form);
 
-    // Convert checkbox values (working_days) to array manually
     const workingDays = Array.from(
       form.querySelectorAll('input[type="checkbox"]:checked')
     ).map((checkbox) => checkbox.value);
 
-    formData.set("working_days", JSON.stringify(workingDays)); // convert to JSON string
+    formData.set("working_days", JSON.stringify(workingDays));
 
     try {
-      console.log("Submitting form data:", formData);
-      await createDoctor(formData).unwrap();
-      alert("Doctor registered successfully!");
+      if (isEditMode) {
+        await editDoctor({ id, body: formData }).unwrap();
+        alert("Doctor updated successfully!");
+      } else {
+        await createDoctor(formData).unwrap();
+        alert("Doctor registered successfully!");
+      }
+
       form.reset();
       navigate("/admin/doctor-management");
     } catch (error) {
-      console.error("Error creating doctor:", error);
+      console.error("Form submission failed:", error);
+      alert("Something went wrong.");
     }
   };
+
+  //to prefilled form data on edit
+
+useEffect(() => {
+  if (isEditMode && doctorData && formRef.current) {
+    const form = formRef.current;
+    const doctor = doctorData.data.data[0]; // ✅ Actual doctor object
+  console.log(doctor);
+    if (!doctor) return;
+
+    // Prefill standard fields
+    Object.entries(doctor).forEach(([key, value]) => {
+      const field = form.elements.namedItem(key);
+
+      if (!field || value == null) return;
+
+      if (field.type === "checkbox") {
+        return;
+      } else if (field.type === "select-one") {
+        field.value = value;
+      }else if (field.type === "file") {
+        return;
+      } else {
+        field.value = value;
+      }
+    });
+
+    // ✅ Populate working_days checkboxes
+    const workingDaysArray = JSON.parse(doctor.working_days || "[]");
+
+    const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach((checkbox) => {
+      checkbox.checked = workingDaysArray.includes(checkbox.value);
+    });
+  }
+}, [isEditMode, doctorData]);
+
+
   return (
     <div className="container py-4 my-5">
       <div className="bg-white rounded border p-4">
@@ -115,23 +165,48 @@ const NewDoctor = () => {
                 placeholder=""
               />
             </div>
+
+            <div className="col-6 mb-3">
+              <label className="form-label fw-semibold mb-1">
+                City
+              </label>
+              <input type="text" name="city" className="form-control" />
+            </div>
+             <div className="col-6 mb-3">
+              <label className="form-label fw-semibold mb-1">
+                Address
+              </label>
+              <input type="text" name="address" className="form-control" />
+            </div>
+             <div className="col-6 mb-3">
+              <label className="form-label fw-semibold mb-1">
+               State
+              </label>
+              <input type="state" name="state" className="form-control" />
+            </div>
+             <div className="col-6 mb-3">
+              <label className="form-label fw-semibold mb-1">
+                Zip Code
+              </label>
+              <input type="text" name="zip_code" className="form-control" />
+            </div>
             {/* Profile Upload */}
             <div className="col-12">
-              <label className="form-label fw-semibold mb-1">
-                Profile Photo
-              </label>
+              <label className="form-label fw-semibold mb-1">Profile Photo</label>
               <div className="d-flex align-items-center gap-3">
-                <div
-                  className="bg-light rounded-circle d-flex justify-content-center align-items-center"
-                  style={{ width: 50, height: 50 }}
-                >
-                  <i className="fa fa-user text-muted" />
-                </div>
+                {isEditMode && doctorData?.data?.data[0]?.profile_photo && (
+                  <img
+                    src={`${imgpath}${doctorData.data.data[0].profile_photo}`}
+                    alt="Doctor"
+                    style={{ width: 50, height: 50, borderRadius: "50%", objectFit: "cover" }}
+                  />
+                )}
                 <input
                   type="file"
                   name="profile_photo"
                   id="staff-photo"
                   accept="image/*"
+                  className="form-control"
                 />
               </div>
             </div>
@@ -157,6 +232,7 @@ const NewDoctor = () => {
                 <option>Select Specialization</option>
                 <option selected="">Small Animal Medicine</option>
                 <option>Large Animal Medicine</option>
+                <option>Surgeon</option>
               </select>
             </div>
             <div className="col-md-6">

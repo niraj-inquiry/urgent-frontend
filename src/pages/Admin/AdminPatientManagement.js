@@ -30,6 +30,8 @@ const AdminPatientManagement = () => {
   const [editData, setEditData] = useState({});
   const [editModal, setEditModal] = useState(false);
   // const { patientAuth } = usePatientAuthMutation()
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedSpecies, setSelectedSpecies] = useState(""); // "Dog" or "Cat"
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -141,6 +143,11 @@ const AdminPatientManagement = () => {
       form.append("primarly_doctor_id", formData.primarly_doctor_id || "");
       form.append("vaccine_status", formData.vaccine_status || "");
       form.append("status", "active");
+      
+      form.append("address", formData.address);
+      form.append("city", formData.city);
+      form.append("state", formData.state);
+      form.append("zip_code", formData.zip_code);
 
       // Append photo only if available
       if (formData.pet_photo) {
@@ -168,6 +175,10 @@ const AdminPatientManagement = () => {
       email: item.email,
       pet_weight: item.pet_weight,
       status: item.status,
+      city:item.city,
+      address:item.address,
+      state:item.state,
+      zip_code:item.zip_code
     });
   };
   const handleEditChange = (e) => {
@@ -210,12 +221,17 @@ const AdminPatientManagement = () => {
                   type="text"
                   className="form-control pet-mgmt-search-input"
                   placeholder="Search patients..."
-                  defaultValue=""
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)} // Updates searchTerm
                 />
               </div>
             </div>
             <div className="col-md-2 my-2">
-              <select className="form-select me-3">
+              <select
+                className="form-select me-3"
+                value={selectedSpecies}
+                onChange={(e) => setSelectedSpecies(e.target.value)} // Updates selectedSpecies
+              >
                 <option value="">Pet Type</option>
                 <option value="Dog">Dog</option>
                 <option value="Cat">Cat</option>
@@ -244,80 +260,88 @@ const AdminPatientManagement = () => {
                   <th className="text-end">Actions</th>
                 </tr>
               </thead>
-              <tbody>
-                {loadingPatients ? (
-                  <>Loading...</>
-                ) : (
-                  <>
-                    {patientsList?.data?.data?.map((item) => {
-                      return (
-                        <tr>
-                          <td>{item.pet_id}</td>
-                          <td>
-                            <div className="d-flex align-items-center">
-                              <img
-                                src={item?.pet_image}
-                                className="pet-mgmt-pet-img me-3"
-                                alt="Max"
-                                width={40}
-                                height={40}
-                              />
-                              <div>
-                                <div className="fw-semibold">
-                                  {item?.pet_name} ({item?.pet_species})
-                                </div>
-                                <small className="text-muted">
-                                  {item?.pet_breed}
-                                </small>
-                              </div>
-                            </div>
-                          </td>
-                          <td>{item?.name}</td>
-                          <td>
-                            <div>{item?.phone_number}</div>
-                            <small className="text-muted">{item?.email}</small>
-                          </td>
-                          <td>March 15, 2024</td>
-                          <td>
-                            <span className="pet-mgmt-status pet-mgmt-status-active">
-                              {item?.status}
-                            </span>
-                          </td>
-                          <td className="text-end">
-                            <button className="pet-mgmt-action-btn">
-                              <Link
-                                to={`/admin/patient-details?patientId=${item.id}`}
-                              >
-                                <i
-                                  className="fa-solid fa-eye"
-                                  style={{ color: "#4a90a4" }}
-                                />
-                              </Link>
-                            </button>
-                            <button
-                              className="pet-mgmt-action-btn"
-                              onClick={() => handleEdit(item)}
-                            >
-                              <i
-                                className="fa-solid fa-pen-to-square mx-2"
-                                style={{ color: "#d9a440" }}
-                              />
-                            </button>
-                            <button
-                              onClick={() => (
-                                setDeleteModal(true), setDid(item?.id)
-                              )}
-                              className="pet-mgmt-action-btn"
-                            >
-                              <i className="fa-solid fa-trash text-danger" />
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </>
-                )}
-              </tbody>
+              {console.log("patientsList?.data?.data", patientsList?.data?.data)}
+             <tbody>
+  {loadingPatients ? (
+    <>Loading...</>
+  ) : (
+    <>
+      {patientsList?.data?.data
+        .filter((item) => {
+          // Filter based on search term (case-insensitive)
+          const searchMatch =
+            item?.pet_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            item?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            item?.pet_species?.toLowerCase().includes(searchTerm.toLowerCase());
+
+          // Filter based on selected species
+          const speciesMatch =
+            selectedSpecies === "" || item?.pet_species === selectedSpecies;
+
+          // Return only if both conditions are met
+          return searchMatch && speciesMatch;
+        })
+        .map((item) => {
+          return (
+            <tr key={item.pet_id}>
+              <td>{item.pet_id}</td>
+              <td>
+                <div className="d-flex align-items-center">
+                  <img
+                    src={item?.pet_image}
+                    className="pet-mgmt-pet-img me-3"
+                    alt="Max"
+                    width={40}
+                    height={40}
+                  />
+                  <div>
+                    <div className="fw-semibold">
+                      {item?.pet_name} ({item?.pet_species})
+                    </div>
+                    <small className="text-muted">{item?.pet_breed}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{item?.name}</td>
+              <td>
+                <div>{item?.phone_number}</div>
+                <small className="text-muted">{item?.email}</small>
+              </td>
+              <td>March 15, 2024</td>
+              <td>
+                <span className="pet-mgmt-status pet-mgmt-status-active">
+                  {item?.status}
+                </span>
+              </td>
+              <td className="text-end">
+                <button className="pet-mgmt-action-btn">
+                  <Link to={`/admin/patient-details?patientId=${item.id}`}>
+                    <i className="fa-solid fa-eye" style={{ color: "#4a90a4" }} />
+                  </Link>
+                </button>
+                <button
+                  className="pet-mgmt-action-btn"
+                  onClick={() => handleEdit(item)}
+                >
+                  <i
+                    className="fa-solid fa-pen-to-square mx-2"
+                    style={{ color: "#d9a440" }}
+                  />
+                </button>
+                <button
+                  onClick={() => (setDeleteModal(true), setDid(item?.id))}
+                  className="pet-mgmt-action-btn"
+                >
+                  <i className="fa-solid fa-trash text-danger" />
+                </button>
+              </td>
+            </tr>
+          );
+        })}
+    </>
+  )}
+</tbody>
+
             </table>
           </div>
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pet-mgmt-pagination">
@@ -507,6 +531,59 @@ const AdminPatientManagement = () => {
               </select>
             </div>
           </div>
+          <div className="row mb-3">
+            <div className="col">
+              <label htmlFor="city" className="form-label">
+                City
+              </label>
+              <input
+                type="text"
+                name="city"
+                value={editData.city || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+            <div className="col">
+              <label htmlFor="address" className="form-label">
+                Address
+              </label>
+              <input
+                type="text"
+                name="address"
+                value={editData.address || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+          </div>
+          <div className="row mb-3">
+            <div className="col">
+              <label htmlFor="state" className="form-label">
+                State
+              </label>
+              <input
+                type="text"
+                name="state"
+                value={editData.state || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+            <div className="col">
+              <label htmlFor="zip_code" className="form-label">
+                Zip Code
+              </label>
+              <input
+                type="text"
+                name="zip_code"
+                value={editData.zip_code || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+          </div>
+
         </div>
 
         <div className="modal-footer">
@@ -796,6 +873,9 @@ const AdminPatientManagement = () => {
                             type="text"
                             className="form-control"
                             placeholder="Enter address"
+                            name="address"
+                            value={formData.address || ""}
+                            onChange={handleChange}
                             required
                           />
                         </div>
@@ -805,6 +885,9 @@ const AdminPatientManagement = () => {
                             type="text"
                             className="form-control"
                             placeholder="Enter city"
+                            name="city"
+                            value={formData.city || ""}
+                            onChange={handleChange}
                             required
                           />
                         </div>
@@ -817,6 +900,9 @@ const AdminPatientManagement = () => {
                             type="text"
                             className="form-control"
                             placeholder="Enter state"
+                            name="state"
+                            value={formData.state || ""}
+                            onChange={handleChange}
                             required
                           />
                         </div>
@@ -826,6 +912,9 @@ const AdminPatientManagement = () => {
                             type="number"
                             className="form-control"
                             placeholder="Enter zip code"
+                            name="zip_code"
+                            value={formData.zip_code || ""}
+                            onChange={handleChange}
                             required
                           />
                         </div>

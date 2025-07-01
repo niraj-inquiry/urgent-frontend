@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./patientmanagement.css";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -11,7 +11,8 @@ import { useGetAllLaboratoryInventoryQuery } from "../../../store/services/labor
 const Medication = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const [refillData, setRefillData] = useState(null);
   const { data: medication, isLoading } = useGetPetMedicationByIdQuery(
     patientId,
     {
@@ -19,9 +20,10 @@ const Medication = () => {
     }
   );
   const { data: medicine } = useGetAllLaboratoryInventoryQuery();
+
   const [createPetMedication, { isLoading: isCreating }] =
     useCreatePetMedicationMutation();
-  // console.log({ medicine: medicine?.data });
+  console.log({ medicine: medicine?.data });
 
   // Form state for Add Medication Modal
   const [form, setForm] = React.useState({
@@ -33,13 +35,29 @@ const Medication = () => {
     prescription_date: new Date().toISOString().slice(0, 10), // YYYY-MM-DD
     user_id: "",
   });
-  // console.log({ form });
+  console.log("refile dafa", refillData);
 
   // Calculate total amount for display
   const totalAmount = Number(form.unitPrice || 0) * Number(form.quantity || 0);
+  useEffect(() => {
+    if (refillData) {
+      setForm({
+        medication_id: refillData.medication_id || "", // Or map by name if needed
+        dosage: refillData.dosage || "",
+        frequency: refillData.frequency || "",
+        duration: refillData.duration || "",
+        prescription_date: refillData.prescription_date?.slice(0, 10) || "", // For input type="date"
+        route: refillData.route || "Oral",
+        unitPrice: refillData.unit_price || 0,
+        quantity: refillData.quantity || 0,
+        special_instructions: refillData.special_instructions || "",
+        addToInvoice: true,
+      });
+    }
+  }, [refillData]);
 
   // Keep user.id in sync with patientId
-  React.useEffect(() => {
+  useEffect(() => {
     setForm((prev) => ({
       ...prev,
       user_id: patientId ? Number(patientId) : "",
@@ -181,7 +199,10 @@ const Medication = () => {
                           <button
                             className="btn btn-sm text-white"
                             style={{ backgroundColor: "#4a90a4" }}
-                            onClick={() => setOpen(true)}
+                            onClick={() => {
+                              setRefillData(item);
+                              setOpen(true);            // Open modal
+                            }}
                           >
                             Refill
                           </button>

@@ -9,13 +9,14 @@ import {
 } from "../../../store/services/referalApi";
 import CommonModal from "../../../components/common/modal";
 import { useGetAllDoctorsQuery } from "../../../store/services/doctorApi";
+import moment from "moment";
 
 const Refferals = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
   const [open, setOpen] = useState(false);
   const [formData, setFormData] = useState({
-    patient_id: "", // set this dynamically or as hidden field
+    patient_id: patientId || "",
     referral_type: "",
     reason: "",
     referred_to_doctor: "",
@@ -55,7 +56,7 @@ const Refferals = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const data = new FormData();
-    data.append("patient_id", Number(formData.patient_id));
+    data.append("patient_id", parseInt(formData.patient_id || patientId));
     data.append("referral_type", formData.referral_type);
     data.append("reason", formData.reason);
     data.append("referred_to_doctor", formData.referred_to_doctor);
@@ -86,7 +87,7 @@ const Refferals = () => {
     });
   };
 
-  console.log({ referal: todayVisit?.data });
+  console.log("today visit", todayVisit);
 
   return (
     <>
@@ -100,6 +101,7 @@ const Refferals = () => {
                   <img
                     src={`${imgpath}${getPatient?.data?.pet_image}`}
                     alt="Pet Image"
+                    title=""
                     className="pet-details-avatar border"
                   />
                 ) : (
@@ -112,7 +114,7 @@ const Refferals = () => {
 
                 <h5 className="mb-1">{getPatient?.data?.pet_name}</h5>
                 <p className="text-muted mb-2">
-                  Patient ID: <span>{getPatient?.data?.pet_id}</span>
+                  Patient ID: <span>{getPatient?.data?.id}</span>
                 </p>
                 <span className="pet-details-badge pet-details-badge-success fw-semibold">
                   {getPatient?.data?.status}
@@ -164,22 +166,24 @@ const Refferals = () => {
               {isLoading
                 ? "Loading"
                 : referal?.data?.map((item, index) => (
-                    <div className="medication-card mt-4 card p-3" key={index}>
-                      <div className="d-flex justify-content-between">
-                        <div className="medication-title"> Specialist</div>
-                        <div className="medication-actions" />
-                      </div>
-                      <div className="medication-details mb-2">
-                        {item?.reason}
-                      </div>
-                      <div className="medication-details">
-                        Referred to: {item?.doctor_name || "Dr. Sarah Wilson"}
-                      </div>
-                      <div className="medication-details">
-                        Date: {item?.preferred_date}
-                      </div>
+                  <div className="medication-card mt-4 card p-3" key={index}>
+                    <div className="d-flex justify-content-between">
+                      <div className="medication-title"> Specialist</div>
+                      <div className="medication-actions" />
                     </div>
-                  ))}
+                    <div className="medication-details mb-2">
+                      {item?.reason}
+                    </div>
+                    <div className="medication-details">
+                      Referred to: {item?.doctor_name || "--"}
+                    </div>
+                    <div className="medication-details">
+                      Date:{ } {item?.preferred_date
+                        ? moment(item?.preferred_date).format("MM-DD-YYYY")
+                        : "N/A"}
+                    </div>
+                  </div>
+                ))}
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import Medication from "./Medication";
 import OcularExamFinding from "./OcularExamFinding";
 import AdditionalDiagnosis from "./AdditionalDiagnosis";
 import Refferals from "./Refferals";
-import { data, Link, useSearchParams } from "react-router-dom";
+import { data, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
 import Diagnosis from "./Diagnosis";
 import DoctorNotes from "./DoctorNotes";
@@ -16,6 +16,7 @@ import CommonModal from "../../../components/common/modal";
 import moment from "moment";
 const Overview = () => {
   const [param] = useSearchParams();
+    const navigate = useNavigate();
   const patientId = param.get("patientId");
   const [visitModal, setVisitModal] = useState(null);
   const [note, setNote] = useState(null);
@@ -32,7 +33,7 @@ const Overview = () => {
       skip: !patientId,
     }
   );
-  // console.log({ datasssss: medication?.data });
+  console.log({ datasssss: medication?.data });
 
   const goToTab = (tabId) => {
     const tabTrigger = document.querySelector(
@@ -176,6 +177,7 @@ const Overview = () => {
               {/* Left Column */}
               <div className="col-md-4">
                 <div className="card">
+                  {console.log("tt,getPatient?.data?", getPatient?.data)}
                   <div className="pet-details-profile mt-5 text-center">
                     {getPatient?.data?.pet_image ? (
                       <img
@@ -224,7 +226,7 @@ const Overview = () => {
                       <span className="text-muted">Pet Weight (initial):</span>
                       <strong>
                         {getPatient?.data?.pet_weight}
-                        {getPatient?.data?.weight_unit || " Kg"}
+                        {/* {getPatient?.data?.weight_unit || " Kg"} */}
                       </strong>
                     </div>
                     <div className="d-flex justify-content-between mb-2">
@@ -443,15 +445,16 @@ const Overview = () => {
                         </div>
                         <div>Share Records</div>
                       </a>
-                      <a
-                        className="pet-details-action-card pet-details-action-cyan"
-                        style={{ cursor: "pointer" }}
-                      >
-                        <div className="pet-details-action-icon">
-                          <i className="fa-solid fa-print" />
-                        </div>
-                        <div>Print Report</div>
-                      </a>
+                       <a
+      className="pet-details-action-card pet-details-action-cyan"
+      style={{ cursor: "pointer" }}
+      onClick={() => navigate(`/admin/print-history/${patientId}`)}
+    >
+      <div className="pet-details-action-icon">
+        <i className="fa-solid fa-print" />
+      </div>
+      <div>Print Report</div>
+    </a>
                       <a
                         className="pet-details-action-card pet-details-action-cyan"
                         style={{ cursor: "pointer" }}
