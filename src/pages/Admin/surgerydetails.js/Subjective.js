@@ -30,6 +30,12 @@ const SubjectiveTab = () => {
     };
     localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
   };
+  useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
+    if (saved?.reason_for_visit) {
+      setTextValue(saved.reason_for_visit);
+    }
+  }, []);
   const patientId = param.get("patientId");
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
     skip: !patientId,
