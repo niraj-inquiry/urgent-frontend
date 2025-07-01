@@ -7,14 +7,26 @@ import SurgeryReport from "./SurgeryReport";
 import DischargeSummary from "./DischargeSummary";
 import SurgeryVisit from "./SurgerVisit";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
-
+import CommonModal from "../../../components/common/modal";
+import { useGetAllDoctorsQuery } from "../../../store/services/doctorApi"
+import { useCreateSurgeryVisitMutation } from "../../../store/services/sergeryReportApi";
+import { toast, ToastContainer } from "react-toastify";
 const Subjective = () => {
+  const [addVisitModal, setaddVisitModal] = useState(false)
+  const { data: doctorsList } = useGetAllDoctorsQuery()
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
     skip: !patientId,
   });
   const [textValue, setTextValue] = useState("");
+  const [formData, setFormData] = useState({
+    patient_id: patientId || "",
+    date: "",
+    note: "",
+    surgeon_id: "",
+    document: null,
+  });
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
@@ -36,12 +48,42 @@ const Subjective = () => {
     localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
   };
 
+  // console.log(doctorsList, "dostors list ")
+  const [surgeons, setSurgeons] = useState([]);
 
-  console.log(textValue, ":textValue console ")
+  useEffect(() => {
+    if (doctorsList?.data) {
+      const filtered = doctorsList?.data?.data?.filter((item) => item.specialization === "Surgeon");
+      setSurgeons(filtered);
+    }
+  }, [doctorsList]);
+
+  const [createSurgeryVisit] = useCreateSurgeryVisitMutation();
+
+  const handleAddSurgeryVisit = async () => {
+    const form = new FormData();
+    form.append("patient_id", formData.patient_id);
+    form.append("date", formData.date);
+    form.append("note", formData.note);
+    form.append("surgeon_id", formData.surgeon_id);
+    form.append("document", formData.document);
+    const res = await createSurgeryVisit(formData);
+    if(res.data.statusCode == 201){
+      toast.success(res.data.message)
+      setaddVisitModal(false)
+    } 
+    else{
+      toast.error(res.data.message || "something went Wrong!")
+    }
+   
+  };
+
+  console.log(surgeons, "surgeons")
   return (
     <>
       <div style={{ marginTop: "70px" }}>
         <div className="d-flex justify-content-between">
+          <ToastContainer/>
           <h4>Surgery Management</h4>
           <Link to="/admin/surgery-management">
             <button
@@ -88,8 +130,9 @@ const Subjective = () => {
               type="button"
               className="btn text-white"
               style={{ backgroundColor: "#4a90a4" }}
-              data-bs-toggle="modal"
-              data-bs-target="#surgeryvisit"
+              // data-bs-toggle="modal"
+              // data-bs-target="#surgeryvisit"
+              onClick={() => setaddVisitModal(true)}
             >
               <i className="fa-solid fa-plus me-1" />
               <span className="fw-semibold">Add New Surgery Visit</span>
@@ -98,94 +141,124 @@ const Subjective = () => {
         </div>
 
         {/* <!-- Surgery Visit Modal --> */}
-        <div
-          class="modal fade"
-          id="surgeryvisit"
-          tabindex="-1"
-          aria-labelledby="exampleModalLabel"
-          aria-hidden="true"
-        >
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">
-                  Add New Surgery Visit
-                </h5>
-                <button
-                  type="button"
-                  class="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                ></button>
-              </div>
-              <div class="modal-body">
-                <form>
-                  <div class="mb-3">
-                    <label for="name" class="form-label">
-                      Patient
-                    </label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="name"
-                      aria-describedby="name"
-                      value="Max"
-                    />
-                  </div>
-                  <div class="mb-3">
-                    <label for="date" class="form-label">
-                      Date
-                    </label>
-                    <input
-                      type="date"
-                      class="form-control"
-                      id="date"
-                      aria-describedby="date"
-                    />
-                  </div>
-                  <div class="mb-3">
-                    <label for="file" class="form-label">
-                      Attachment
-                    </label>
-                    <input
-                      type="file"
-                      class="form-control"
-                      id="file"
-                      aria-describedby="file"
-                    />
-                  </div>
-                  <div class="mb-3">
-                    <label for="date" class="form-label">
-                      Note
-                    </label>
-                    <textarea
-                      class="form-control"
-                      placeholder="Leave a note here"
-                      id="floatingTextarea2"
-                    ></textarea>
-                  </div>
-                </form>
-              </div>
-              <div class="modal-footer">
-                <button
-                  type="button"
-                  class="btn text-white"
-                  data-bs-dismiss="modal"
-                  style={{ backgroundColor: "#b8b9b9" }}
-                >
-                  Close
-                </button>
-                <button
-                  type="button"
-                  class="btn text-white"
-                  style={{ backgroundColor: "#4a90a4" }}
-                >
-                  Add
-                </button>
+        <CommonModal open={addVisitModal} setOpen={setaddVisitModal} width={600}>
+          <div
+          >
+            <div>
+              <div>
+                <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLabel">
+                    Add New Surgery Visit
+                  </h5>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    onClick={() => setaddVisitModal(false)}
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <form>
+                    <div class="mb-3">
+                      <label for="name" class="form-label">
+                        Patient
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="name"
+                        aria-describedby="name"
+                        readOnly
+                        value={getPatient?.data?.pet_name || "N/A"}
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label for="name" class="form-label">
+                        Surgen
+                      </label>
+                      <select
+                        className="form-control"
+                        value={formData.surgeon_id}
+                        onChange={(e) =>
+                          setFormData({ ...formData, surgeon_id: e.target.value })
+                        }
+                      >
+                        <option value="">Select Surgeon</option>
+                        {surgeons?.map((item) => (
+                          <option key={item.id} value={item.id}>
+                            {item.name}
+                          </option>
+                        ))}
+                      </select>
+
+                    </div>
+                    <div class="mb-3">
+                      <label for="date" class="form-label">
+                        Date
+                      </label>
+                      <input
+                        type="date"
+                        className="form-control"
+                        id="date"
+                        value={formData.date}
+                        onChange={(e) =>
+                          setFormData({ ...formData, date: e.target.value })
+                        }
+                      />
+
+                    </div>
+                    <div class="mb-3">
+                      <label for="file" class="form-label">
+                        Attachment
+                      </label>
+                      <input
+                        type="file"
+                        className="form-control"
+                        onChange={(e) =>
+                          setFormData({ ...formData, document: e.target.files[0] })
+                        }
+                      />
+
+                    </div>
+                    <div class="mb-3">
+                      <label for="date" class="form-label">
+                        Note
+                      </label>
+                      <textarea
+                        className="form-control"
+                        placeholder="Leave a note here"
+                        value={formData.note}
+                        onChange={(e) =>
+                          setFormData({ ...formData, note: e.target.value })
+                        }
+                      />
+
+                    </div>
+                  </form>
+                </div>
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn text-white"
+                    onClick={() => setaddVisitModal(false)}
+                    style={{ backgroundColor: "#b8b9b9" }}
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    className="btn text-white"
+                    style={{ backgroundColor: "#4a90a4" }}
+                    onClick={handleAddSurgeryVisit}
+                  >
+                    Add
+                  </button>
+
+                </div>
               </div>
             </div>
           </div>
-        </div>
+
+        </CommonModal>
 
         <div className="pet-details-nav mb-4">
           <div className="d-flex flex-wrap">

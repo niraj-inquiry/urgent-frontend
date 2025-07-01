@@ -1,6 +1,16 @@
 import React from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useGetPatientByIdQuery } from '../../../store/services/patientApi';
 
 const DischargeSummary = () => {
+    const [param] = useSearchParams();
+    const patientId = param.get("patientId");
+    const { data: getPatient } = useGetPatientByIdQuery(patientId, {
+        skip: !patientId,
+    });
+    const breed = getPatient?.data?.pet_breed
+    const species = getPatient?.data?.pet_species
+
     return (
         <div className="container my-5">
             <h5 className="fw-semibold mb-4">Discharge Summary</h5>
@@ -11,27 +21,27 @@ const DischargeSummary = () => {
                 <div className="row g-3">
                     <div className="col-md-4">
                         <label className="form-label text-muted">Pet Name</label>
-                        <input className="form-control" defaultValue="Max" />
+                        <input className="form-control" placeholder={getPatient?.data?.pet_name} readOnly />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Species/Breed</label>
-                        <input className="form-control" defaultValue="Dog / Labrador" />
+                        <input className="form-control" readOnly placeholder={` ${breed} / ${species}`} />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Age</label>
-                        <input className="form-control" defaultValue={5} />
+                        <input className="form-control" readOnly placeholder={getPatient?.data?.pet_age} />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Gender</label>
-                        <input className="form-control" defaultValue="Male" />
+                        <input className="form-control" readOnly placeholder={getPatient?.data?.pet_gender} />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Owner</label>
-                        <input className="form-control" defaultValue="John Doe" />
+                        <input className="form-control" readOnly placeholder={getPatient?.data?.name} />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Patient ID</label>
-                        <input className="form-control" defaultValue="PT-1025" />
+                        <input className="form-control" readOnly placeholder={getPatient?.data?.id} />
                     </div>
                 </div>
             </div>
