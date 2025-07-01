@@ -40,11 +40,11 @@ import Diagnosis from "./pages/Admin/diagnosismanagement/Diagnosis";
 import Overview from "./pages/Admin/patientmanagement/Overview";
 import StaffAttendance from "./pages/Admin/staffmanagement/StaffAttendance";
 import Subjective from "./pages/Admin/surgerydetails.js/Subjective";
-import AdminProfile from "./pages/Admin/AdminProfile";
 import AdminSetting from "./pages/Admin/AdminSetting";
 import NewDoctor from "./pages/Admin/doctormanagement/NewDoctor";
 import Unathorised from "./pages/Unathorised";
 import PrintHistoryPage from "./pages/Admin/patientmanagement/PrintHistoryPage";
+import ProfileAdmin from "./pages/Admin/ProfileAdmin";
 // import { HashRouter as Router, Routes, Route } from "react-router-dom";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   const role = localStorage.getItem("role");
@@ -110,7 +110,8 @@ const App = () => {
           <Route path="surgery-details" element={<Subjective />} />
           <Route path="staff-attendance" element={<StaffAttendance />} />
           <Route path="newdoctor" element={<NewDoctor />} />
-          <Route path="admin-profile" element={<AdminProfile />} />
+          <Route path="editdoctor/:id" element={<NewDoctor />} />
+          <Route path="admin-profile" element={<ProfileAdmin />} />
           <Route path="admin-setting" element={<AdminSetting />} />
         </Route>
         <Route

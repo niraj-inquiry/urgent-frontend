@@ -16,7 +16,7 @@ import CommonModal from "../../../components/common/modal";
 import moment from "moment";
 const Overview = () => {
   const [param] = useSearchParams();
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const patientId = param.get("patientId");
   const [visitModal, setVisitModal] = useState(null);
   const [note, setNote] = useState(null);
@@ -40,7 +40,7 @@ const Overview = () => {
       `[data-bs-toggle="pill"][href="#${tabId}"]`
     );
     if (tabTrigger) {
-      tabTrigger.click(); // triggers Bootstrap's tab behavior
+      tabTrigger.click(); 
     }
   };
 
@@ -319,51 +319,46 @@ const Overview = () => {
                       </div>
                     </div>
 
-                    <div class="accordion-item mt-3">
-                      <h2 class="accordion-header" id="headingTwo">
-                        <button
-                          class="accordion-button collapsed"
-                          type="button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#collapseTwo"
-                          aria-expanded="false"
-                          aria-controls="collapseTwo"
-                        >
-                          Secondary Veterinarian Information
-                        </button>
-                      </h2>
-                      <div
-                        id="collapseTwo"
-                        class="accordion-collapse collapse"
-                        aria-labelledby="headingTwo"
-                        data-bs-parent="#accordionExample"
-                      >
-                        <div className="accordion-body">
-                          <p className="d-flex justify-content-between">
-                            <span className="text-muted">Office name:</span>
-                            <strong>Dr. Emily Smith</strong>
-                          </p>
-                          <p className="d-flex justify-content-between">
-                            <span className="text-muted">
-                              Veterinarian name:
-                            </span>
-                            <strong>Dr. Emily Smith</strong>
-                          </p>
-                          <p className="d-flex justify-content-between">
-                            <span className="text-muted">
-                              Office email address:
-                            </span>
-                            <strong>emily@gmail.com</strong>
-                          </p>
-                          <p className="d-flex justify-content-between">
-                            <span className="text-muted">
-                              Office mailing address:
-                            </span>
-                            <strong>17829 Murdock Cir, Port Charlotte, FL 33948</strong>
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                    <div className="accordion-item mt-3">
+  <h2 className="accordion-header" id="headingTwo">
+    <button
+      className="accordion-button collapsed"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#collapseTwo"
+      aria-expanded="false"
+      aria-controls="collapseTwo"
+    >
+      Secondary Veterinarian Information
+    </button>
+  </h2>
+  <div
+    id="collapseTwo"
+    className="accordion-collapse collapse"
+    aria-labelledby="headingTwo"
+    data-bs-parent="#accordionExample"
+  >
+    <div className="accordion-body">
+      <p className="d-flex justify-content-between">
+        <span className="text-muted">Office name:</span>
+        <strong>Dr. Emily Smith</strong>
+      </p>
+      <p className="d-flex justify-content-between">
+        <span className="text-muted">Veterinarian name:</span>
+        <strong>Dr. Emily Smith</strong>
+      </p>
+      <p className="d-flex justify-content-between">
+        <span className="text-muted">Office email address:</span>
+        <strong>emily@gmail.com</strong>
+      </p>
+      <p className="d-flex justify-content-between">
+        <span className="text-muted">Office mailing address:</span>
+        <strong>17829 Murdock Cir, Port Charlotte, FL 33948</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
                   </div>
                 </div>
               </div>
@@ -445,16 +440,16 @@ const Overview = () => {
                         </div>
                         <div>Share Records</div>
                       </a>
-                       <a
-      className="pet-details-action-card pet-details-action-cyan"
-      style={{ cursor: "pointer" }}
-      onClick={() => navigate(`/admin/print-history/${patientId}`)}
-    >
-      <div className="pet-details-action-icon">
-        <i className="fa-solid fa-print" />
-      </div>
-      <div>Print Report</div>
-    </a>
+                      <a
+                        className="pet-details-action-card pet-details-action-cyan"
+                        style={{ cursor: "pointer" }}
+                        onClick={() => navigate(`/admin/print-history/${patientId}`)}
+                      >
+                        <div className="pet-details-action-icon">
+                          <i className="fa-solid fa-print" />
+                        </div>
+                        <div>Print Report</div>
+                      </a>
                       <a
                         className="pet-details-action-card pet-details-action-cyan"
                         style={{ cursor: "pointer" }}
