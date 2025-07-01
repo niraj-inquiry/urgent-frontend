@@ -681,14 +681,6 @@ const AdminStaffManagement = () => {
                         />
                       </div>
                       <div className="col mb-3">
-
-
-
-
-
-
-
-                        
                         <label
                           htmlFor="edit-staff-email"
                           className="form-label"
