@@ -232,75 +232,37 @@ const AdminAppointment = () => {
           </button>
         </form>
       </CommonModal>
-      {/* <div
-        className="modal fade"
-        id="addSlotModal"
-        tabIndex={-1}
-        aria-labelledby="addSlotModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content">
-            <div className="modal-header">
-              <h5 className="modal-title" id="addSlotModalLabel">
-                Add Slot
-              </h5>
-              <button
-                type="button"
-                className="btn-close"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-              ></button>
-            </div>
-            <div className="modal-body">
-              <form onSubmit={handleSubmit}>
-                <div className="mb-3">
-                  <label className="form-label">Duration</label>
-                  <select
-                    className="form-select"
-                    value={duration}
-                    onChange={(e) => setDuration(e.target.value)}
-                  >
-                    <option>Select Duration</option>
-                    <option>15 min</option>
-                    <option>30 min</option>
-                    <option>45 min</option>
-                  </select>
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">Status</label>
-                  <select
-                    className="form-select"
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                  >
-                    <option>Select Status</option>
-                    <option>Open</option>
-                    <option>Close</option>
-                  </select>
-                </div>
-                <div className="modal-footer">
-                  <button
-                    className="btn btn-secondary"
-                    data-bs-dismiss="modal"
-                    type="button"
-                  >
-                    Close
-                  </button>
-                  <button
-                    type="submit"
-                    className="btn"
-                    style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                    disabled={isLoading}
-                  >
-                    {isLoading ? "Adding..." : "Add Slot"}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
+      <div className="card p-3 my-3">
+        <h4 className="mb-3">Appointment</h4>
+        <div className="table-responsive">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Appointment Id</th>
+                <th>Patient Name</th>
+                <th>Doctor Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Duration</th>
+                <th>Appointment Type</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>Tommy</td>
+                <td>John Deo</td>
+                <td>1/08/2025</td>
+                <td>10:30 AM</td>
+                <td>30 min</td>
+                <td>Regular Checkup</td>
+                <td><i class="fa-solid fa-trash text-danger"></i></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div> */}
+      </div>
       {/* Add Appointment Modal */}
       <div className="modal fade" id="appointmentModal" tabIndex={-1}>
         <div className="modal-dialog modal-lg modal-dialog-centered">

@@ -93,6 +93,7 @@ const Sidebar = () => {
       sx={{
         width: common.menu ? drawerWidth : 80,
         transition: "width 0.3s ease",
+        cursor: "pointer",
         boxShadow: 2,
         flexShrink: 0,
         "& .MuiDrawer-paper": {

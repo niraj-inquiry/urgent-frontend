@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Objective from "./Objective";
 import Assessment from "./Assessment";
@@ -14,30 +14,18 @@ const Subjective = () => {
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
     skip: !patientId,
   });
-  const [textValue, setTextValue] = useState("");
+  console.log({ getPatient: getPatient?.data });
 
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
-    if (saved?.reason_for_visit) {
-      setTextValue(saved.reason_for_visit);
+  const goToTab = (tabId) => {
+    const tabTrigger = document.querySelector(
+      `[data-bs-toggle="pill"][href="#${tabId}"]`
+    );
+    if (tabTrigger) {
+      tabTrigger.click(); // triggers Bootstrap's tab behavior
     }
-  }, []);
-
-  const handleChange = (e) => {
-    setTextValue(e.target.value);
-  };
-
-  const handleNext = () => {
-    const existing = JSON.parse(localStorage.getItem("PatientVisitForm")) || {};
-    const updated = {
-      ...existing,
-      reason_for_visit: textValue,
-    };
-    localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
   };
 
 
-  console.log(textValue, ":textValue console ")
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -313,15 +301,13 @@ const Subjective = () => {
                   <label className="form-label fw-semibold">
                     Reason for Visit
                   </label>
-                  <textarea className="form-control" value={textValue}
-                    onChange={handleChange} />
+                  <textarea className="form-control" />
                 </div>
                 <div className="d-flex justify-content-end">
                   <button
                     className="btn fw-semibold"
                     style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                    onClick={handleNext}
-
+                     onClick={() => goToTab("objective")}
                   >
                     Next <i className="fa-solid fa-arrow-right ms-1" />
                   </button>

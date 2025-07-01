@@ -102,6 +102,26 @@ export const authApi = createApi({
       }),
       invalidatesTags: ["Auth"],
     }),
+    resetPassword: builder.mutation({
+      query: (data) => ({
+        url: "/auth/reset_password",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+    getProfile: builder.query({
+      query: () => '/auth/me',
+      providesTags: ['Profile']
+    }),
+    profileUpdate: builder.mutation({
+      query:(data) => ({
+        url: '/auth/update-details',
+        method: 'POST',
+        body: data,
+      }),
+      invalidatesTags: ["Auth"],
+    })
   }),
 });
 
@@ -117,4 +137,7 @@ export const {
   useEditStaffMutation,
   useUpdatePatientMutation,
   useUserLoginMutation,
+  useResetPasswordMutation,
+  useGetProfileQuery,
+  useProfileUpdateMutation,
 } = authApi;
