@@ -6,7 +6,12 @@ import CommonModal from "../../components/common/modal";
 import { useGetDashboardDataQuery } from "../../store/services/dashboardApi";
 import { useGetAllAppointmentsQuery } from "../../store/services/appointmentApi"
 const AdminDashboard = () => {
-  const [open, setOpen] = useState(false);
+	const [open, setOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const { data: analyticsData, isLoading: isAnalyticsLoading } =
+    useGetDashboardDataQuery();
+  const { data: appointmentsList, isLoading: isAppointmentsLoading } =
+    useGetAllAppointmentsQuery();
   return (
     <>
       {/* Main Dashboard Template (cleaned: no functions or dynamic data) */}
