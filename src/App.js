@@ -110,6 +110,7 @@ const App = () => {
           <Route path="surgery-details" element={<Subjective />} />
           <Route path="staff-attendance" element={<StaffAttendance />} />
           <Route path="newdoctor" element={<NewDoctor />} />
+          <Route path="editdoctor/:id" element={<NewDoctor />} />
           <Route path="admin-profile" element={<ProfileAdmin />} />
           <Route path="admin-setting" element={<AdminSetting />} />
         </Route>

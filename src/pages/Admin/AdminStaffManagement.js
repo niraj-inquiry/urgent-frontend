@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useGetAllStaffQuery } from "../../store/services/stffApi";
 import {
@@ -6,7 +6,6 @@ import {
   useDeleteStaffMutation,
   useEditStaffMutation,
 } from "../../store/services/authApi";
-import Modal from "@mui/material/Modal";
 import CommonModal from "../../components/common/modal";
 const AdminStaffManagement = () => {
   const {
@@ -41,7 +40,7 @@ const AdminStaffManagement = () => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData();
-    const photoFile = form.querySelector("#staff-photo")?.files[0];
+    const photoFile = form.querySelector("#pet-photo")?.files[0];
     const documentFile = form.querySelector('input[name="document"]')?.files[0];
     formData.append("name", form.name.value);
     formData.append("email", form.email.value);
@@ -49,6 +48,10 @@ const AdminStaffManagement = () => {
     formData.append("gender", form.gender.value);
     formData.append("dob", form.dob.value);
     formData.append("password", form.password.value);
+    formData.append("city", form.city.value);
+    formData.append("address", form.address.value);
+    formData.append("state", form.state.value);
+    formData.append("zip_code", form.zip_code.value);
     formData.append("staff_image", photoFile);
     formData.append("documents", documentFile);
 
@@ -63,19 +66,45 @@ const AdminStaffManagement = () => {
     }
   };
 
+  // const handleEditSubmit = async (e) => {
+  //   e.preventDefault();
+
+  //   const data = {
+  //     name: document.getElementById("edit-staff-name").value,
+  //     email: document.getElementById("edit-staff-email").value,
+  //     phone_Number: document.getElementById("edit-staff-phone").value,
+  //     gender: document.getElementById("edit-staff-gender").value,
+  //   };
+
+  //   try {
+  //     const res = await editStaff({
+  //       data,
+  //       staffId: selectedStaff?.id,
+  //     }).unwrap();
+  //     console.log("Staff updated:", res);
+  //     seteditModal(false);
+  //     staffRefetch();
+  //   } catch (error) {
+  //     console.error("Update failed:", error);
+  //   }
+  // };
+
   const handleEditSubmit = async (e) => {
     e.preventDefault();
+    const formData = new FormData();
 
-    const data = {
-      name: document.getElementById("edit-staff-name").value,
-      email: document.getElementById("edit-staff-email").value,
-      phone_Number: document.getElementById("edit-staff-phone").value,
-      gender: document.getElementById("edit-staff-gender").value,
-    };
-
+    // Add text fields
+    formData.append("name", selectedStaff?.name || "");
+    formData.append("email", selectedStaff?.email || "");
+    formData.append("phone_Number", selectedStaff?.phone_number || "");
+    formData.append("gender", selectedStaff?.gender || "");
+    formData.append("city", selectedStaff?.city || "");
+    formData.append("address", selectedStaff?.address || "");
+    formData.append("state", selectedStaff?.state || "");
+    formData.append("zip_code", selectedStaff?.zip_code || "");
     try {
       const res = await editStaff({
-        data,
+        data: formData,
         staffId: selectedStaff?.id,
       }).unwrap();
       console.log("Staff updated:", res);
@@ -86,7 +115,7 @@ const AdminStaffManagement = () => {
     }
   };
 
-    const [preview, setPreview] = useState(null);
+  const [preview, setPreview] = useState(null);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -94,7 +123,7 @@ const AdminStaffManagement = () => {
       setPreview(URL.createObjectURL(file));
     }
   };
-  
+
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -115,8 +144,8 @@ const AdminStaffManagement = () => {
                     fontWeight: "semibold",
                   }}
                   onClick={() => setOpenStafModal(true)}
-                // data-bs-toggle="modal"
-                // data-bs-target="#addStaffModal"
+                  // data-bs-toggle="modal"
+                  // data-bs-target="#addStaffModal"
                 >
                   <i className="fa-solid fa-plus me-2" />
                   Add New Staff
@@ -244,13 +273,21 @@ const AdminStaffManagement = () => {
                     <form onSubmit={handleSubmit}>
                       <div className="text-center">
                         <div className="pet-upload-photo position-relative">
-                          <label htmlFor="pet-photo" id="photo-label" className="d-inline-block">
+                          <label
+                            htmlFor="pet-photo"
+                            id="photo-label"
+                            className="d-inline-block"
+                          >
                             {preview ? (
                               <img
                                 src={preview}
                                 alt="Staff"
                                 className="rounded-circle"
-                                style={{ width: 100, height: 100, objectFit: "cover" }}
+                                style={{
+                                  width: 100,
+                                  height: 100,
+                                  objectFit: "cover",
+                                }}
                               />
                             ) : (
                               <div
@@ -334,6 +371,51 @@ const AdminStaffManagement = () => {
                           />
                         </div>
                       </div>
+                      <div className="row">
+                        <div className="col">
+                          <label htmlFor="city" className="form-label">
+                            City
+                          </label>
+                          <input
+                            type="text"
+                            name="city"
+                            className="form-control"
+                          />
+                        </div>
+                        <div className="col">
+                          <label htmlFor="address" className="form-label">
+                            Address
+                          </label>
+                          <input
+                            type="text"
+                            name="address"
+                            className="form-control"
+                          />
+                        </div>
+                      </div>
+                      <div className="row">
+                        <div className="col">
+                          <label htmlFor="state" className="form-label">
+                            State
+                          </label>
+                          <input
+                            type="text"
+                            name="state"
+                            className="form-control"
+                          />
+                        </div>
+                        <div className="col">
+                          <label htmlFor="zip_code" className="form-label">
+                            Zip Code
+                          </label>
+                          <input
+                            type="text"
+                            name="zip_code"
+                            className="form-control"
+                          />
+                        </div>
+                      </div>
+
                       <div className="mb-3">
                         <label className="form-label">Upload Document</label>
                         <input
@@ -569,76 +651,15 @@ const AdminStaffManagement = () => {
         </div>
         {/* Edit Staff Modal */}
         <CommonModal open={editModal} setOpen={seteditModal} width={550}>
-          <div
-          // className="modal fade"
-          // id="editStaffModal"
-          // tabIndex={-1}
-          // aria-labelledby="editStaffModalLabel"
-          // aria-hidden="true"
-          >
+          <div>
             <div>
               <div className="modal-contenst">
                 <div className="modal-header">
                   <h5 className="modal-title" id="editStaffModalLabel">
                     Edit Details
                   </h5>
-                  {/* <button
-									type="button"
-									className="btn-close"
-									data-bs-dismiss="modal"
-									aria-label="Close"
-								/> */}
                 </div>
                 <div className="modal-body">
-                  {/* <form onSubmit={handleEditSubmit}>
-									<div className="row">
-										<div className="col mb-3">
-											<label htmlFor="edit-staff-name" className="form-label">
-												Staff Name
-											</label>
-											<input
-												type="text"
-												className="form-control"
-												id="edit-staff-name"
-												placeholder="Enter Staff Name"
-											/>
-										</div>
-										<div className="col mb-3">
-											<label htmlFor="edit-staff-email" className="form-label">
-												Email
-											</label>
-											<input
-												type="email"
-												className="form-control"
-												id="edit-staff-email"
-												placeholder="Enter Email"
-											/>
-										</div>
-									</div>
-									<div className="row">
-										<div className="col mb-3">
-											<label htmlFor="edit-staff-phone" className="form-label">
-												Phone Number
-											</label>
-											<input
-												type="tel"
-												className="form-control"
-												id="edit-staff-phone"
-												placeholder="Enter Phone Number"
-											/>
-										</div>
-										<div className="col mb-3">
-											<label htmlFor="edit-staff-gender" className="form-label">
-												Gender
-											</label>
-											<select className="form-select" id="edit-staff-gender">
-												<option value="">Select Gender</option>
-												<option value="Male">Male</option>
-												<option value="Female">Female</option>
-											</select>
-										</div>
-									</div>
-								</form> */}
                   <form>
                     <div className="row">
                       <div className="col mb-3">
@@ -660,6 +681,14 @@ const AdminStaffManagement = () => {
                         />
                       </div>
                       <div className="col mb-3">
+
+
+
+
+
+
+
+                        
                         <label
                           htmlFor="edit-staff-email"
                           className="form-label"
@@ -727,6 +756,77 @@ const AdminStaffManagement = () => {
                           <option value="Male">Male</option>
                           <option value="Female">Female</option>
                         </select>
+                      </div>
+
+                      <div className="row">
+                        <div className="col mb-3">
+                          <label htmlFor="address" className="form-label">
+                            Address
+                          </label>
+                          <input
+                            type="text"
+                            id="edit-staff-gender"
+                            className="form-control"
+                            value={selectedStaff?.address || ""}
+                            onChange={(e) =>
+                              setSelectedStaff({
+                                ...selectedStaff,
+                                address: e.target.value,
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="col mb-3">
+                          <label htmlFor="city" className="form-label">
+                            City
+                          </label>
+                          <input
+                            type="text"
+                            id="edit-staff-gender"
+                            className="form-control"
+                            value={selectedStaff?.city || ""}
+                            onChange={(e) =>
+                              setSelectedStaff({
+                                ...selectedStaff,
+                                city: e.target.value,
+                              })
+                            }
+                          />
+                        </div>
+                      </div>
+                      <div className="col mb-3">
+                        <label htmlFor="state" className="form-label">
+                          State
+                        </label>
+                        <input
+                          type="text"
+                          id="edit-staff-gender"
+                          className="form-control"
+                          value={selectedStaff?.state || ""}
+                          onChange={(e) =>
+                            setSelectedStaff({
+                              ...selectedStaff,
+                              state: e.target.value,
+                            })
+                          }
+                        />
+                      </div>
+                      <div className="col mb-3">
+                        <label htmlFor="zip_code" className="form-label">
+                          Zip Code
+                        </label>
+                        <input
+                          type="text"
+                          id="edit-staff-gender"
+                          className="form-control"
+                          value={selectedStaff?.zip_code || ""}
+                          onChange={(e) =>
+                            setSelectedStaff({
+                              ...selectedStaff,
+                              zip_code: e.target.value,
+                            })
+                          }
+                        />
                       </div>
                     </div>
                   </form>

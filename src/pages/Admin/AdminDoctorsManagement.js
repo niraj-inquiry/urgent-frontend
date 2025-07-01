@@ -1,15 +1,37 @@
-import React from "react";
+import React, {useState} from "react";
 import { Link } from "react-router-dom";
 import { useGetDoctorDashboardQuery } from "../../store/services/doctordashboardApi";
 import { useGetAllDoctorsQuery } from "../../store/services/doctorApi";
+import { useDeleteDoctorMutation} from "../../store/services/authApi";
 import imgpath from "../../api/imagepath";
+import { useNavigate } from "react-router-dom";
+import CommonModal from "../../components/common/modal";
 
 const AdminDoctorsManagement = () => {
-  const { data: doctordashboard, isLoading: dashboardLoading } =
-    useGetDoctorDashboardQuery();
-  const { data: doctor, isLoading: doctorLoading } = useGetAllDoctorsQuery();
-  console.log({ data: doctor?.data?.data });
+  const { data: doctordashboard, isLoading: dashboardLoading } = useGetDoctorDashboardQuery();
+  const [deleteDoctor, { isLoading: isDeleting }] = useDeleteDoctorMutation();
 
+  const { data: doctor,refetch: doctorRefetch, isLoading: doctorLoading } = useGetAllDoctorsQuery();
+  const navigate = useNavigate();
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [doctorId, setDoctorId] = useState(null);
+
+  const handleEdit = (doctor) => {
+    navigate(`/admin/editdoctor/${doctor.id}`);
+  };
+   
+  const handleDelete = async () => {
+    if (doctorId != null) {
+      try {
+        await deleteDoctor(doctorId).unwrap();
+        console.log("doctor deleted successfully");
+        doctorRefetch();
+        setDeleteModal(false);
+      } catch (err) {
+        console.error("Failed to delete doctor:", err);
+      }
+    }
+  };
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -123,6 +145,7 @@ const AdminDoctorsManagement = () => {
                       <th>Department</th>
                       <th>Experience</th>
                       <th>Status</th>
+                      <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -174,6 +197,24 @@ const AdminDoctorsManagement = () => {
                                 Available
                               </span>
                             </td>
+                             <td className="text-center">
+                              
+                                <button
+                                  className="pet-mgmt-action-btn"
+                                  onClick={() => handleEdit(item)}
+                                >
+                                  <i
+                                    className="fa-solid fa-pen-to-square mx-2"
+                                    style={{ color: "#d9a440" }}
+                                  />
+                                </button>
+                                <button
+                                  onClick={() => (setDeleteModal(true), setDoctorId(item?.id))}
+                                  className="pet-mgmt-action-btn"
+                                >
+                                  <i className="fa-solid fa-trash text-danger" />
+                                </button>
+                              </td>
                           </tr>
                         ))}
                   </tbody>
@@ -183,6 +224,41 @@ const AdminDoctorsManagement = () => {
           </div>
         </div>
       </div>
+       {/* Delete Confirmation Modal (Hidden by default) */}
+      <CommonModal open={deleteModal} setOpen={setDeleteModal}>
+          <div>
+            <div className="modalered">
+              <div className="modal-contesnt">
+                <div className="modal-header">
+                  <h5 className="modal-title">Confirm Delete</h5>
+                  {/* <button type="button" className="btn-close" data-bs-dismiss="modal" /> */}
+                </div>
+                <div className="modal-body">
+                  <p>
+                    Are you sure you want to delete the doctor record for{" "}
+                    <strong>Doctor Name</strong>?
+                  </p>
+                </div>
+                <div className="modal-footer">
+                  <button
+                    type="button"
+                    className="btn btn-outline-dark"
+                    onClick={() => setDeleteModal(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDelete}
+                    className="btn btn-danger"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+      </CommonModal>
     </>
   );
 };

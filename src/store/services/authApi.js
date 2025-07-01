@@ -65,6 +65,14 @@ export const authApi = createApi({
 
       invalidatesTags: ["Auth"],
     }),
+    editDoctor: builder.mutation({
+      query: ({id,body}) => ({
+        url: `/auth/doctor/${id}`,
+        method: "PUT",
+        body: body,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
     deletePatient: builder.mutation({
       query: (id) => ({
         url: `/auth/patients/${id}`,
@@ -121,6 +129,7 @@ export const {
   usePatientAuthMutation,
   useCreateAdminMutation,
   useCreateDoctorMutation,
+  useEditDoctorMutation,
   useCreateStaffMutation,
   useDeleteDoctorMutation,
   useDeletePatientMutation,
