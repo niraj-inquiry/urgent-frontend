@@ -17,7 +17,7 @@ const AdminDashboard = () => {
       {/* Main Dashboard Template (cleaned: no functions or dynamic data) */}
       <div className="mt-5 py-4" id="mainContent">
         {/* Alert */}
-        <div
+        {/* <div
           className="alert alert-danger d-flex align-items-center d-none"
           role="alert"
           id="clockOutAlert"
@@ -25,13 +25,13 @@ const AdminDashboard = () => {
           <i className="bi bi-exclamation-triangle-fill me-2" />
           <div>You are clocked-out</div>
         </div>
-        {/* Header */}
+        Header
         <div
           className="d-flex justify-content-between align-items-center mb-4"
           onClick={() => setOpen(true)}
         >
-          <h3 className="mb-0">Dashboard</h3>
-        </div>
+        </div> */}
+        <h3 className="mb-4">Dashboard</h3>
         {/* Stats Cards */}
         <div className="row g-3 mb-4">
           <div className="col-12 col-sm-6 col-lg-3">
@@ -77,7 +77,7 @@ const AdminDashboard = () => {
           <div className="col-12 col-sm-6 col-lg-3">
             <div className="card h-100 dashboard-stats-card">
               <Link
-                to="/admin/diagonosis-management"
+                to="/admin/doctor-management"
                 className="text-decoration-none text-dark"
               >
                 <div className="card-body border">

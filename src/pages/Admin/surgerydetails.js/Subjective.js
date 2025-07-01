@@ -13,8 +13,6 @@ import { useCreateSurgeryVisitMutation } from "../../../store/services/sergeryRe
 import { toast, ToastContainer } from "react-toastify";
 import { current } from "@reduxjs/toolkit";
 
-
-
 const SubjectiveTab = () => {
   const [param] = useSearchParams()
   const [textValue, setTextValue] = useState("");
@@ -30,12 +28,6 @@ const SubjectiveTab = () => {
     };
     localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
   };
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
-    if (saved?.reason_for_visit) {
-      setTextValue(saved.reason_for_visit);
-    }
-  }, []);
   const patientId = param.get("patientId");
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
     skip: !patientId,
@@ -441,41 +433,7 @@ const Subjective = () => {
             </ul>
           </div>
         </div>
-        <div class="tab-content">
-          {/* Subjective Tab Content */}
-
           {tabMap[currentTab]}
-
-          {/* Objective Tab Content */}
-          <div class="tab-pane fade" id="objective">
-            {/* {currentTab == 0 && <Objective />} */}
-          </div>
-
-          {/* Assessment Tab Content */}
-          {/* <div class="tab-pane fade" id="assessment">
-            <Assessment />
-          </div> */}
-
-          {/* Plan Tab Content */}
-          {/* <div class="tab-pane fade" id="plan">
-            <Plan />
-          </div> */}
-
-          {/* Surgeryreport Tab Content */}
-          {/* <div class="tab-pane fade" id="surgeryreport">
-            <SurgeryReport />
-          </div> */}
-
-          {/* Dischargesummary Tab Content */}
-          {/* <div class="tab-pane fade" id="dischargesummary">
-            <DischargeSummary />
-          </div> */}
-
-          {/* Surgeryvisit1 Tab Content */}
-          {/* <div className="tab-pane fade" id="surgeryvisit1">
-            <SurgeryVisit />
-          </div> */}
-        </div>
       </div>
     </>
   );

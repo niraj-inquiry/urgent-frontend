@@ -143,6 +143,11 @@ const AdminPatientManagement = () => {
       form.append("primarly_doctor_id", formData.primarly_doctor_id || "");
       form.append("vaccine_status", formData.vaccine_status || "");
       form.append("status", "active");
+      
+      form.append("address", formData.address);
+      form.append("city", formData.city);
+      form.append("state", formData.state);
+      form.append("zip_code", formData.zip_code);
 
       // Append photo only if available
       if (formData.pet_photo) {
@@ -170,6 +175,10 @@ const AdminPatientManagement = () => {
       email: item.email,
       pet_weight: item.pet_weight,
       status: item.status,
+      city:item.city,
+      address:item.address,
+      state:item.state,
+      zip_code:item.zip_code
     });
   };
   const handleEditChange = (e) => {
@@ -522,6 +531,59 @@ const AdminPatientManagement = () => {
               </select>
             </div>
           </div>
+          <div className="row mb-3">
+            <div className="col">
+              <label htmlFor="city" className="form-label">
+                City
+              </label>
+              <input
+                type="text"
+                name="city"
+                value={editData.city || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+            <div className="col">
+              <label htmlFor="address" className="form-label">
+                Address
+              </label>
+              <input
+                type="text"
+                name="address"
+                value={editData.address || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+          </div>
+          <div className="row mb-3">
+            <div className="col">
+              <label htmlFor="state" className="form-label">
+                State
+              </label>
+              <input
+                type="text"
+                name="state"
+                value={editData.state || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+            <div className="col">
+              <label htmlFor="zip_code" className="form-label">
+                Zip Code
+              </label>
+              <input
+                type="text"
+                name="zip_code"
+                value={editData.zip_code || ""}
+                className="form-control"
+                onChange={handleEditChange}
+              />
+            </div>
+          </div>
+
         </div>
 
         <div className="modal-footer">
@@ -811,6 +873,9 @@ const AdminPatientManagement = () => {
                             type="text"
                             className="form-control"
                             placeholder="Enter address"
+                            name="address"
+                            value={formData.address || ""}
+                            onChange={handleChange}
                             required
                           />
                         </div>
@@ -820,6 +885,9 @@ const AdminPatientManagement = () => {
                             type="text"
                             className="form-control"
                             placeholder="Enter city"
+                            name="city"
+                            value={formData.city || ""}
+                            onChange={handleChange}
                             required
                           />
                         </div>
@@ -832,6 +900,9 @@ const AdminPatientManagement = () => {
                             type="text"
                             className="form-control"
                             placeholder="Enter state"
+                            name="state"
+                            value={formData.state || ""}
+                            onChange={handleChange}
                             required
                           />
                         </div>
@@ -841,6 +912,9 @@ const AdminPatientManagement = () => {
                             type="number"
                             className="form-control"
                             placeholder="Enter zip code"
+                            name="zip_code"
+                            value={formData.zip_code || ""}
+                            onChange={handleChange}
                             required
                           />
                         </div>
