@@ -19,6 +19,8 @@ const Medications = () => {
       skip: !patientId,
     }
   );
+    console.log(medication);
+
   const [createPetMedication, { isLoading: isCreating }] =
     useCreatePetMedicationMutation();
   const { data: medicine } = useGetAllLaboratoryInventoryQuery();
@@ -31,7 +33,6 @@ const Medications = () => {
     prescription_date: new Date().toISOString().slice(0, 10), // YYYY-MM-DD
     user_id: "",
   });
-  console.log({ form });
 
   const totalAmount = Number(form.unitPrice || 0) * Number(form.quantity || 0);
   console.log({ medication: medication?.data });
@@ -287,117 +288,156 @@ const Medications = () => {
         {/* Active Medications */}
         <div className="card bg-white p-3 mb-4">
           <h5 className="my-2">Active Medications</h5>
+
           {isLoading ? (
             <div className="text-center">Loading...</div>
           ) : medication?.data?.length > 0 ? (
-            medication?.data?.map((med, index) => (
-              <div className="row mb-4" key={index}>
-                <div className="col-md-4">
-                  <div className="card mb-3 shadow-sm">
-                    <div className="card-body">
-                      <div className="d-flex justify-content-between">
-                        <div>
-                          <input
-                            type="checkbox"
-                            className="form-check-input me-2"
-                          />
-                          <strong>
-                            {med?.medication_name || "No Medication Name Found"}
-                          </strong>
-                          <p className="mb-1 small text-muted">
-                            {med?.special_instructions ||
-                              "No special instructions"}
-                          </p>
+            <div className="row">
+              {medication.data.map((med, index) => (
+                <div className="col-12 col-sm-6 col-md-4 mb-4" key={index}>
+                  <div className="card shadow-sm h-100">
+                    <div className="card-body d-flex flex-column justify-content-between">
+                      <div>
+                        <div className="d-flex justify-content-between">
+                          <div>
+                            <input
+                              type="checkbox"
+                              className="form-check-input me-2"
+                            />
+                            <strong>
+                              {med?.medication_name || "No Medication Name Found"}
+                            </strong>
+                            <p className="mb-1 small text-muted">
+                              {med?.special_instructions || "No special instructions"}
+                            </p>
+                          </div>
+                          <div>
+                            <span className="badge bg-secondary ms-2">
+                              {med?.status || "Active"}
+                            </span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="badge active-badge ms-2">
-                            {med?.status || "Active"}
-                          </span>
+
+                        <hr />
+
+                        <div className="d-flex justify-content-between">
+                          <div>
+                            Prescribed: <br />
+                            <strong>{med?.prescription_date}</strong>
+                          </div>
+                          <div>
+                            Price: <br />
+                            <strong>{med?.total_price || "$12.00"}</strong>
+                          </div>
                         </div>
                       </div>
-                      <hr />
-                      <div className="d-flex justify-content-between">
-                        <div>
-                          Prescribed: <br />
-                          <strong>{med?.prescription_date}</strong>
-                        </div>
-                        <div>
-                          Price: <br />
-                          <strong>{med?.total_price || "$12.00"}</strong>
-                        </div>
-                      </div>
-                      <div className="d-flex justify-content-between my-3">
-                        <span className="badge paid mt-1">Paid</span>
+
+                      <div className="d-flex justify-content-between align-items-center mt-3">
+                        <span
+                          className="badge mt-1"
+                          style={{
+                            backgroundColor: "#198754",
+                            color: "#fff",
+                          }}
+                        >
+                          Paid
+                        </span>
                         <div className="icons" style={{ cursor: "pointer" }}>
-                          <i className="fa-solid fa-print text-success" />
-                          <i class="fa-solid fa-pen-to-square mx-3" data-bs-toggle="modal" data-bs-target="#editModal" style={{ color: "#d9a440" }}></i>
-                          <i class="fa-solid fa-trash text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"></i>
+                          <i className="fa-solid fa-print text-success me-3" />
+                          <i
+                            className="fa-solid fa-pen-to-square me-3"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editModal"
+                            style={{ color: "#d9a440" }}
+                          ></i>
+                          <i
+                            className="fa-solid fa-trash text-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteModal"
+                          ></i>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))
+              ))}
+            </div>
           ) : (
-            "No	active medications found."
+            <p>No active medications found.</p>
           )}
 
           {/* Completed Medications */}
-          <h5 className="mb-3">Completed Medications</h5>
+          <h5 className="mt-5 mb-3">Completed Medications</h5>
+
           {isLoading ? (
             <div className="text-center">Loading...</div>
           ) : medication?.data?.length > 0 ? (
-            medication?.data?.map((med, index) => (
-              <div className="row mb-4" key={index}>
-                <div className="col-md-4">
-                  <div className="card mb-3 shadow-sm">
-                    <div className="card-body">
-                      <div className="d-flex justify-content-between">
-                        <div>
-                          <input
-                            type="checkbox"
-                            className="form-check-input me-2"
-                          />
-                          <strong>
-                            {med?.medication_name || "No Medication Name Found"}
-                          </strong>
-                          <p className="mb-1 small text-muted">
-                            {med?.special_instructions ||
-                              "No special instructions"}
-                          </p>
+            <div className="row">
+              {medication.data.map((med, index) => (
+                <div className="col-12 col-sm-6 col-md-4 mb-4" key={index}>
+                  <div className="card shadow-sm h-100">
+                    <div className="card-body d-flex flex-column justify-content-between">
+                      <div>
+                        <div className="d-flex justify-content-between">
+                          <div>
+                            <input
+                              type="checkbox"
+                              className="form-check-input me-2"
+                            />
+                            <strong>
+                              {med?.medication_name || "No Medication Name Found"}
+                            </strong>
+                            <p className="mb-1 small text-muted">
+                              {med?.special_instructions || "No special instructions"}
+                            </p>
+                          </div>
+                          <div>
+                            <span className="badge bg-secondary ms-2">
+                              {med?.status || "Completed"}
+                            </span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="badge active-badge ms-2">
-                            {med?.status || "Active"}
-                          </span>
+
+                        <hr />
+
+                        <div className="d-flex justify-content-between">
+                          <div>
+                            Prescribed: <br />
+                            <strong>{med?.prescription_date}</strong>
+                          </div>
+                          <div>
+                            Price: <br />
+                            <strong>{med?.total_price || "$12.00"}</strong>
+                          </div>
                         </div>
                       </div>
-                      <hr />
-                      <div className="d-flex justify-content-between">
-                        <div>
-                          Prescribed: <br />
-                          <strong>{med?.prescription_date}</strong>
-                        </div>
-                        <div>
-                          Price: <br />
-                          <strong>{med?.total_price || "$12.00"}</strong>
-                        </div>
-                      </div>
-                      <div className="d-flex justify-content-between my-3">
-                        <span className="badge bg-success mt-1">Paid</span>
+
+                      <div className="d-flex justify-content-between align-items-center mt-3">
+                        <span
+                          className="badge mt-1"
+                          style={{
+                            backgroundColor: "#198754",
+                            color: "#fff",
+                          }}
+                        >
+                          Paid
+                        </span>
                         <div className="icons" style={{ cursor: "pointer" }}>
                           <i className="fa-solid fa-print text-success me-3" />
-                         <i class="fa-solid fa-trash text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"></i>
+                          <i
+                            className="fa-solid fa-trash text-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteModal"
+                          ></i>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))
+              ))}
+            </div>
           ) : (
-            "No	complete medications found."
+            <p>No completed medications found.</p>
           )}
         </div>
 
@@ -423,8 +463,8 @@ const Medications = () => {
                     <label for="medication" class="form-label">Note</label>
                     <input type="text" class="form-control" id="medication" aria-describedby="medication" />
                   </div>
-                  <button type="button" class="btn text-white" data-bs-dismiss="modal"  style={{ backgroundColor: "#b8b9b9" }}>Close</button>
-                  <button type="submit" class="btn text-white ms-3"  style={{ backgroundColor: "#4a90a4" }}>Submit</button>
+                  <button type="button" class="btn text-white" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
+                  <button type="submit" class="btn text-white ms-3" style={{ backgroundColor: "#4a90a4" }}>Submit</button>
                 </form>
               </div>
             </div>

@@ -18,7 +18,7 @@ const Diagnosis = () => {
     isError,
     refetch
   } = useGetAllDiagnosisQuery();
-
+  
   const [createDiagnosis] = useCreateDiagnosisMutation();
 
   // Form state
@@ -26,6 +26,17 @@ const Diagnosis = () => {
   const [diagnosisName, setDiagnosisName] = useState("");
   const [diagnosisNames, setDiagnosisNames] = useState([]);
   const [notes, setNotes] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const diagnosis = diagnoses?.data || [];
+  const filteredDiagnosis = diagnosis.filter((item) => {
+    const term = searchTerm.toLowerCase();
+    return (
+      item?.diagnosis_body_part?.toLowerCase().includes(term) ||
+      item?.diagnosis_name?.some(d =>
+        d?.toLowerCase().includes(term)
+      )
+    );
+  });
 
   // Add diagnosis name to the list
   const addDiagnosisName = (e) => {
@@ -176,7 +187,7 @@ const Diagnosis = () => {
           <div className="tab-pane fade show active" id="diagnosis">
             <div className="container py-4">
               <div className="row g-3 mb-4">
-                <div className="col-md-4">
+                {/* <div className="col-md-4">
                   <label className="fw-semibold mb-2">Date Range</label>
                   <input type="date" className="form-control" />
                 </div>
@@ -188,15 +199,8 @@ const Diagnosis = () => {
                     <option value="emergency">Emergency Visit</option>
                     <option value="followup">Follow-up</option>
                   </select>
-                </div>
-                <div className="col-md-4">
-                  <label className="fw-semibold mb-2">Search Diagnosis</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Search by diagnosis name..."
-                  />
-                </div>
+                </div> */}
+               
               </div>
               <div className="row">
                 <div className="col-lg-8">
@@ -275,18 +279,28 @@ const Diagnosis = () => {
                   </div>
 
                   {/* Current Diagnoses Card */}
-                  <div className="card p-4 mb-4">
+                   <div className="col-md-4 mb-3">
+                        <label className="fw-semibold mb-2">Search Diagnosis</label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          placeholder="Search by diagnosis name..."
+                          value={searchTerm}
+                          onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                    </div>
+                  {/* <div className="card p-4 mb-4">
+                    
                     <h5 className="section-title">Current Diagnoses</h5>
                     {isLoading ? (
                       <p>Loading diagnosis...</p>
                     ) : isError ? (
                       <p>Error loading diagnoses</p>
-                    ) : !diagnoses ||
-                      !diagnoses.data ||
-                      diagnoses.data.length === 0 ? (
+                    ) : !filteredDiagnosis ||
+                    filteredDiagnosis.length === 0 ? (
                       <p>No diagnoses found</p>
                     ) : (
-                      diagnoses.data.map((diagnosis) => (
+                      filteredDiagnosis.map((diagnosis) => (
                         <div
                           key={diagnosis.id}
                           className="bg-light p-2 rounded border mt-3"
@@ -308,6 +322,48 @@ const Diagnosis = () => {
                               Note - {diagnosis.notes}
                             </p>
                           )}
+                          <p className="text-muted mt-1 mb-0">
+                            <small>
+                              Created:{" "}
+                              {new Date(diagnosis.created_at).toLocaleString()}
+                            </small>
+                          </p>
+                        </div>
+                      ))
+                    )}
+                  </div> */}
+                  <div className="card p-4 mb-4">
+                    <h5 className="section-title">Current Diagnoses</h5>
+
+                    {isLoading ? (
+                      <p>Loading diagnosis...</p>
+                    ) : isError ? (
+                      <p className="text-danger">Error loading diagnoses</p>
+                    ) : filteredDiagnosis?.length === 0 ? (
+                      <p>No diagnoses found</p>
+                    ) : (
+                      filteredDiagnosis.map((diagnosis) => (
+                        <div
+                          key={diagnosis.id}
+                          className="bg-light p-2 rounded border mt-3"
+                        >
+                          <h6 className="fw-bold mb-2">{diagnosis.diagnosis_body_part}</h6>
+
+                          {Array.isArray(diagnosis.diagnosis_name) &&
+                            diagnosis.diagnosis_name.map((name, index) => (
+                              <span
+                                key={index}
+                                className="badge rounded-pill text-bg-secondary m-1"
+                                style={{ color: "#000" }}
+                              >
+                                {name}
+                              </span>
+                            ))}
+
+                          {diagnosis.notes && (
+                            <p className="fw-lighter mt-2">Note - {diagnosis.notes}</p>
+                          )}
+
                           <p className="text-muted mt-1 mb-0">
                             <small>
                               Created:{" "}
