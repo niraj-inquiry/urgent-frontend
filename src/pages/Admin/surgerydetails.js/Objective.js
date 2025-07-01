@@ -54,29 +54,39 @@ const Objective = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const goToTab = (tabId) => {
-    const tabTrigger = document.querySelector(
-      `[data-bs-toggle="pill"][href="#${tabId}"]`
-    );
-    if (tabTrigger) {
-      tabTrigger.click(); // triggers Bootstrap's tab behavior
+  const handleNextTab = () => {
+    const tabTriggers = document.querySelectorAll('[data-bs-toggle="pill"]');
+    const current = document.querySelector('[data-bs-toggle="pill"].active');
+
+    if (!current) return;
+
+    const tabs = Array.from(tabTriggers);
+    const currentIndex = tabs.indexOf(current);
+
+    if (currentIndex < tabs.length - 1) {
+      tabs[currentIndex + 1].click(); // go to next tab
     }
   };
 
-  const goToPreviousTab = () => {
-  const tabTriggers = document.querySelectorAll('[data-bs-toggle="pill"]');
-  const current = document.querySelector('[data-bs-toggle="pill"].active');
+  const handlePrevious = () => {
+    const tabTriggers = document.querySelectorAll('[data-bs-toggle="pill"]');
+    const current = document.querySelector('[data-bs-toggle="pill"].active');
 
-  if (!current) return;
+    if (!current) return;
 
-  const tabs = Array.from(tabTriggers);
-  const currentIndex = tabs.indexOf(current);
+    const tabs = Array.from(tabTriggers);
+    const currentIndex = tabs.indexOf(current);
 
-  if (currentIndex > 0) {
-    tabs[currentIndex - 1].click(); // 👈 click previous tab
+    if (currentIndex > 0) {
+      tabs[currentIndex - 1].click(); // go to previous tab
+    }
+  };
+
+
+  const handleBoth = () => {
+    handleNext();
+    handleNextTab();
   }
-};
-
 
   return (
     <div className="container my-4">
@@ -246,15 +256,14 @@ const Objective = () => {
           <button
             className="btn fw-semibold"
             style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-              onClick={goToPreviousTab}
+            onClick={handlePrevious}
           >
             <i className="fa-solid fa-arrow-left me-1" /> Previous
           </button>
           <button
             className="btn fw-semibold"
             style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-            // onClick={handleNext}
-            onClick={() => goToTab("assessment")}
+            onClick={handleBoth}
           >
             Next <i className="fa-solid fa-arrow-right ms-1" />
           </button>

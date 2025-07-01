@@ -1,8 +1,13 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
-
+import CommonModal from "../../../components/common/modal";
+import { useGetAllLaboratoryInventoryQuery } from "../../../store/services/laboratoryinventoryApi"
+import { useGetLastSurgeryVisitQuery } from "../../../store/services/sergeryReportApi";
 const DischargeSummary = () => {
+    const [openAddInstructionModel, seopenAddInstructionModel] = useState(false)
+    const [openAddMedicineModel, setopenopenAddMedicineModel] = useState(false)
+
     const [instructions, setInstructions] = useState([
         "Feed small, frequent meals of prescribed gastrointestinal diet",
         "Ensure fresh water is always available",
@@ -23,7 +28,7 @@ const DischargeSummary = () => {
         if (newInstruction.trim() === "") return;
         setInstructions([...instructions, newInstruction.trim()]);
         setNewInstruction("");
-        document.getElementById("closeInstructionModal").click();
+        seopenAddInstructionModel(false)
     };
 
     const handleDeleteInstruction = (indexToDelete) => {
@@ -59,6 +64,50 @@ const DischargeSummary = () => {
         setTreatments(updatedList);
     };
 
+    const [medicationName, setmedicationName] = useState("");
+    const [dosage, setDosage] = useState("");
+    const [frequency, setFrequency] = useState("");
+    const [medicationData, setMedicationData] = useState(
+        [
+            {
+                medicationName: "Ondansetron",
+                dosage: "4mg",
+                frequency: "Once a day"
+            },
+            {
+                medicationName: "Sucralfate",
+                dosage: "500mg",
+                frequency: "Before meals"
+            }
+        ]
+
+    )
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const formData = {
+            medicationName: medicationName,
+            dosage,
+            frequency,
+        };
+        setMedicationData((prev) => [...prev, formData]);
+        setopenopenAddMedicineModel(false)
+
+    };
+    const { data: getallMedicines } = useGetAllLaboratoryInventoryQuery()
+    const handleDeletemedication = (indexToDelete)=>{
+         const updatedList = medicationData.filter(
+            (_, index) => index !== indexToDelete
+        );
+        setMedicationData(updatedList);
+    }
+
+    const { data:lastVisitData, isLoading, error } = useGetLastSurgeryVisitQuery(patientId); 
+    console.log(lastVisitData?.data)
+    console.log(lastVisitData?.data?.surgeon_name, ":surgeon_name")
+
+console.log(lastVisitData?.data?.surgeon_license_number, ":surgeon_license_number")
+
+
     return (
         <div className="container my-5">
             <h5 className="fw-semibold mb-4">Discharge Summary</h5>
@@ -73,7 +122,7 @@ const DischargeSummary = () => {
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Species/Breed</label>
-                        <input className="form-control" readOnly  placeholder={`${breed}/${species}`}/>
+                        <input className="form-control" readOnly placeholder={`${breed}/${species}`} />
                     </div>
                     <div className="col-md-4">
                         <label className="form-label text-muted">Age</label>
@@ -216,7 +265,10 @@ const DischargeSummary = () => {
 
             {/* Medication Details */}
             <div className="card border p-4 mb-4">
-                <h6 className="fw-bold mb-3">Medication Details</h6>
+                <div className="d-flex justify-content-between mb-2">
+                    <h6 className="fw-bold mb-3">Medication Details</h6>
+                    <button onClick={() => setopenopenAddMedicineModel(true)} className="btn btn-primary" style={{ backgroundColor: "#4a90a4" }}> <i className="fa-solid fa-plus"></i> Add</button>
+                </div>
                 <div className="table-responsive">
                     <table className="table table-bordered mb-0">
                         <thead className="table-light">
@@ -224,49 +276,99 @@ const DischargeSummary = () => {
                                 <th>Medication</th>
                                 <th>Dosage</th>
                                 <th>Frequency</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>
-                                    <input
-                                        className="form-control"
-                                        defaultValue="Metronidazole"
-                                    />
-                                </td>
-                                <td>
-                                    <input className="form-control" defaultValue="250mg" />
-                                </td>
-                                <td>
-                                    <input className="form-control" defaultValue="Twice a day" />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <input className="form-control" defaultValue="Ondansetron" />
-                                </td>
-                                <td>
-                                    <input className="form-control" defaultValue="4mg" />
-                                </td>
-                                <td>
-                                    <input className="form-control" defaultValue="Once a day" />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <input className="form-control" defaultValue="Sucralfate" />
-                                </td>
-                                <td>
-                                    <input className="form-control" defaultValue="500mg" />
-                                </td>
-                                <td>
-                                    <input className="form-control" defaultValue="Before meals" />
-                                </td>
-                            </tr>
+
+                            {medicationData.map((item, index) => {
+                                return (
+                                    <tr>
+                                        <td>
+                                            <input
+                                                className="form-control"
+                                                readOnly
+                                                defaultValue={item.medicationName}
+                                            />
+                                        </td>
+                                        <td>
+                                            <input className="form-control" readOnly defaultValue={item.dosage} />
+                                        </td>
+                                        <td>
+                                            <input className="form-control" readOnly defaultValue={item.frequency} />
+                                        </td>
+                                        <td>
+                                            <button
+                                                className="btn btn-sm text-danger"
+                                                onClick={() => handleDeletemedication(index)}
+                                                title="Delete"
+                                            >
+                                                <i className="fa-solid fa-trash"></i>
+                                            </button>
+
+                                        </td>
+                                    </tr>
+                                )
+                            })}
                         </tbody>
                     </table>
                 </div>
             </div>
+
+            <CommonModal open={openAddMedicineModel} setOpen={setopenopenAddMedicineModel}>
+                <div>
+                    <h4>Add Medication</h4>
+                    <hr />
+                    <form onSubmit={handleSubmit}>
+                        <div className="form-group">
+                            <label>Medication</label>
+                            <select
+                                className="form-control"
+                                value={medicationName}
+                                onChange={(e) => setmedicationName(e.target.value)}
+                            >
+                                <option value="">Select a medication</option>
+                                {getallMedicines?.data?.map((med) => (
+                                    <option key={med.id} value={med.item_name}>
+                                        {med.item_name}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label>Dosage</label>
+                            <input
+                                type="text"
+                                className="form-control"
+                                value={dosage}
+                                onChange={(e) => setDosage(e.target.value)}
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Frequency</label>
+                            <input
+                                type="text"
+                                className="form-control"
+                                value={frequency}
+                                onChange={(e) => setFrequency(e.target.value)}
+                            />
+                        </div>
+
+                        <hr />
+                        <div className="form-group">
+                            <button type="button" className="btn btn-dark btn-sm me-2">
+                                Close
+                            </button>
+                            <button type="submit" className="btn btn-success btn-sm">
+                                Add
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </CommonModal>
 
             {/* Care Instructions */}
             <div className="card border p-4 mb-4">
@@ -274,8 +376,10 @@ const DischargeSummary = () => {
                     <h6 className="fw-bold">Care Instructions</h6>
                     <button
                         className="btn text-white"
-                        data-bs-toggle="modal"
-                        data-bs-target="#addInstruction"
+                        // data-bs-toggle="modal"
+                        // data-bs-target="#addInstruction"
+                        onClick={() => seopenAddInstructionModel(true)}
+
                         style={{ backgroundColor: "#4a90a4" }}
                     >
                         <i className="fa-solid fa-plus"></i> Add
@@ -305,60 +409,63 @@ const DischargeSummary = () => {
             </div>
 
             {/* Modal */}
-            <div
-                className="modal fade"
-                id="addInstruction"
-                tabIndex="-1"
-                aria-labelledby="exampleModalLabel"
-                aria-hidden="true"
-            >
-                <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title" id="exampleModalLabel">
-                                Add Instructions
-                            </h5>
-                            <button
-                                type="button"
-                                className="btn-close"
-                                data-bs-dismiss="modal"
-                                aria-label="Close"
-                                id="closeInstructionModal"
-                            ></button>
-                        </div>
-                        <div className="modal-body">
-                            <label htmlFor="instructionInput" className="form-label">
-                                Enter Instruction
-                            </label>
-                            <input
-                                type="text"
-                                className="form-control"
-                                id="instructionInput"
-                                value={newInstruction}
-                                onChange={(e) => setNewInstruction(e.target.value)}
-                            />
-                        </div>
-                        <div className="modal-footer">
-                            <button
-                                type="button"
-                                className="btn text-white"
-                                data-bs-dismiss="modal"
-                                style={{ backgroundColor: "#b8b9b9" }}
-                            >
-                                Close
-                            </button>
-                            <button
-                                type="button"
-                                className="btn text-white"
-                                style={{ backgroundColor: "#4a90a4" }}
-                                onClick={handleAddInstruction}
-                            >
-                                Add
-                            </button>
+
+            <CommonModal open={openAddInstructionModel} setOpen={seopenAddInstructionModel} width={500}>
+                <div
+                // className="modal fade"
+                // id="addInstruction"
+                // tabIndex="-1"
+                // aria-labelledby="exampleModalLabel"
+                // aria-hidden="true"
+                >
+                    <div>
+                        <div>
+                            <div className="modal-header">
+                                <h5 className="modal-title" id="exampleModalLabel">
+                                    Add Instructions
+                                </h5>
+                                <button
+                                    type="button"
+                                    className="btn-close"
+                                    onClick={() => seopenAddInstructionModel(false)}
+                                    aria-label="Close"
+
+                                ></button>
+                            </div>
+                            <div className="modal-body">
+                                <label htmlFor="instructionInput" className="form-label">
+                                    Enter Instruction
+                                </label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    id="instructionInput"
+                                    value={newInstruction}
+                                    onChange={(e) => setNewInstruction(e.target.value)}
+                                />
+                            </div>
+                            <div className="modal-footer">
+                                <button
+                                    type="button"
+                                    className="btn text-white"
+                                    onClick={() => seopenAddInstructionModel(false)}
+                                    style={{ backgroundColor: "#b8b9b9" }}
+                                >
+                                    Close
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn text-white"
+                                    style={{ backgroundColor: "#4a90a4" }}
+                                    onClick={handleAddInstruction}
+                                >
+                                    Add
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </CommonModal>
 
             {/* Follow-up Details */}
             <div className="card border p-4 mb-4">
@@ -393,11 +500,13 @@ const DischargeSummary = () => {
                         </label>
                         <input
                             className="form-control mb-2"
-                            defaultValue="Dr. Sarah Johnson"
+                            placeholder={lastVisitData?.data?.surgeon_name}
+                            readOnly
                         />
                         <input
                             className="form-control"
-                            defaultValue="License No: VET2024-8756"
+                            readOnly
+                            placeholder={`License No: ${lastVisitData?.data?.surgeon_license_number}`}
                         />
                     </div>
                 </div>
