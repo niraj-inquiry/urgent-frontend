@@ -330,8 +330,8 @@ const Subjective = () => {
                   <button
                     className="btn fw-semibold"
                     style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                    // onClick={handleNext}
-                    onClick={() => goToTab("medications")}
+                    onClick={handleNext}
+                    // onClick={() => goToTab("medications")}
                   >
                     Next <i className="fa-solid fa-arrow-right ms-1" />
                   </button>
