@@ -26,7 +26,7 @@ import { ocularExamApi } from "./services/ocularExamApi";
 import { historyApi } from "./services/historyApi";
 
 import { sergeryReportApi } from "./services/sergeryReportApi";
-import { historyApi } from "./services/historyApi";
+// import { historyApi } from "./services/historyApi";
 export const store = configureStore({
   reducer: {
     admin: adminReducer,
