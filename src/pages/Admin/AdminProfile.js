@@ -1,122 +1,128 @@
-import React from 'react'
+import React from "react";
+import "../style/profile.css"
 
 const AdminProfile = () => {
-    return (
-        <>
-            <div className="container" style={{marginTop: "100px"}}>
-                <div className="pet-form-container">
-                    <form>
-                        <div className="row">
-                            <h5 className="mb-3">Profile</h5>
-                            <div className="col-12 mb-3">
-                                <label className="form-label">Name</label>
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    defaultValue="John Doe"
-                                    required=""
-                                />
-                            </div>
-                            <div className="col-12 mb-3">
-                                <label className="form-label">Email</label>
-                                <input
-                                    type="email"
-                                    className="form-control"
-                                    defaultValue="john.doe@example.com"
-                                    readOnly=""
-                                />
-                            </div>
-                            <div className="col-12 mb-3">
-                                <label className="form-label">Phone Number</label>
-                                <input
-                                    type="tel"
-                                    className="form-control"
-                                    defaultValue="+91-9876543210"
-                                    required=""
-                                />
-                            </div>
-                        </div>
-                        {/* Modal Trigger Button */}
-                        <button
-                            type="button"
-                            className="btn text-white"
-                            style={{ backgroundColor: "#4a90a4" }}
-                            data-bs-toggle="modal"
-                            data-bs-target="#exampleModal"
-                        >
-                            <i className="fa-solid fa-user-pen me-2" /> Edit Profile
-                        </button>
-                    </form>
-                </div>
-                {/* Modal */}
-                <div
-                    className="modal fade"
-                    id="exampleModal"
-                    tabIndex={-1}
-                    aria-labelledby="exampleModalLabel"
-                    aria-hidden="true"
-                >
-                    <div className="modal-dialog modal-dialog-centered">
-                        <div className="modal-content">
-                            <div className="modal-header">
-                                <h5 className="modal-title" id="exampleModalLabel">
-                                    Edit Profile
-                                </h5>
-                                <button
-                                    type="button"
-                                    className="btn-close"
-                                    data-bs-dismiss="modal"
-                                    aria-label="Close"
-                                />
-                            </div>
-                            <div className="modal-body">
-                                <div className="row">
-                                    <div className="col-12 mb-3">
-                                        <label className="form-label">Name</label>
-                                        <input
-                                            type="text"
-                                            className="form-control"
-                                            name="admin_email"
-                                            defaultValue="John Doe"
-                                            required=""
-                                        />
-                                    </div>
-                                    <div className="col-12 mb-3">
-                                        <label className="form-label">Phone Number</label>
-                                        <input
-                                            type="tel"
-                                            className="form-control"
-                                            name="pet_tel"
-                                            defaultValue="+91-9876543210"
-                                            required=""
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="modal-footer">
-                                <button
-                                    type="button"
-                                    className="btn text-white"
-                                    data-bs-dismiss="modal"
-                                    style={{ backgroundColor: "#b8b9b9" }}
-                                >
-                                    Close
-                                </button>
-                                <button
-                                    type="button"
-                                    className="btn text-white"
-                                    style={{ backgroundColor: "#4a90a4" }}
-                                >
-                                    Save changes
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  return (
+    <>
+      <div style={{ marginTop: "70px" }}>
+        <div className="row g-4">
+          {/* Profile Card Section */}
+          <div className="col-md-5">
+            <div className="profile-card-box shadow-sm p-4">
+              <div className="profile-avatar text-center mb-4">
+                <img
+                  src="https://i.ibb.co/QjKQwhzy/images.jpg"
+                  className="rounded-circle shadow-sm"
+                  alt="Profile"
+                />
+                <h5 className="mt-3 mb-0">John Deo</h5>
+                <small className="text-muted">john.doe@example.com</small>
+              </div>
+              <hr />
+              <div className="profile-info mb-2 d-flex justify-content-between">
+                <span className="text-muted">Phone</span>
+                <span className="fw-semibold">333-333-3333</span>
+              </div>
+              <div className="profile-info mb-2 d-flex justify-content-between">
+                <span className="text-muted">Address</span>
+                <span className="fw-semibold text-end">
+                  17829 Murdock Cir,
+                  <br />
+                  Port Charlotte, FL
+                </span>
+              </div>
+              <div className="profile-info mb-2 d-flex justify-content-between">
+                <span className="text-muted">Zip Code</span>
+                <span className="fw-semibold">33948</span>
+              </div>
             </div>
-        </>
+          </div>
 
-    )
-}
+          {/* Edit Profile Form Section */}
+          <div className="col-md-7">
+            <div className="edit-profile-box shadow-sm p-4">
+              <form>
+                <h5 className="mb-4">Edit Profile</h5>
+                <div className="row">
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">Name</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="John Deo"
+                      required
+                    />
+                  </div>
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">Email</label>
+                    <input
+                      type="email"
+                      className="form-control"
+                      value="john.doe@example.com"
+                      readOnly
+                    />
+                  </div>
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">Phone</label>
+                    <input
+                      type="tel"
+                      className="form-control"
+                      placeholder="333-333-3333"
+                      required
+                    />
+                  </div>
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">City</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Port Charlotte"
+                      required
+                    />
+                  </div>
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">State</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="FL"
+                      required
+                    />
+                  </div>
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">Zip Code</label>
+                    <input
+                      type="number"
+                      className="form-control"
+                      placeholder="33948"
+                      required
+                    />
+                  </div>
+                  <div className="col-12 mb-3">
+                    <label className="form-label">Full Address</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="17829 Murdock Cir, Port Charlotte, FL 33948"
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="text-end">
+                  <button
+                    type="submit"
+                    className="btn custom-save-btn px-4 shadow"
+                  >
+                    <i className="fa-solid fa-floppy-disk me-2"></i>Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
 
-export default AdminProfile
+export default AdminProfile;
