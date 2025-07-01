@@ -510,7 +510,7 @@ console.log(lastVisitData?.data?.surgeon_license_number, ":surgeon_license_numbe
                         />
                     </div>
                 </div>
-                <div className="text-center">
+                {/* <div className="text-center">
                     <img
                         src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Signature_Paul_Signature.svg/2560px-Signature_Paul_Signature.svg.png"
                         alt="Digital Signature"
@@ -519,7 +519,7 @@ console.log(lastVisitData?.data?.surgeon_license_number, ":surgeon_license_numbe
                     <p className="small text-muted mt-1 mb-0">
                         Digital Signature &amp; Stamp
                     </p>
-                </div>
+                </div> */}
             </div>
 
             {/* Print Button */}

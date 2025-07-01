@@ -8,15 +8,15 @@ import DischargeSummary from "./DischargeSummary";
 import SurgeryVisit from "./SurgerVisit";
 import { useGetPatientByIdQuery } from "../../../store/services/patientApi";
 import CommonModal from "../../../components/common/modal";
-import { useGetAllDoctorsQuery } from "../../../store/services/doctorApi"
+import { useGetAllDoctorsQuery } from "../../../store/services/doctorApi";
 import { useCreateSurgeryVisitMutation } from "../../../store/services/sergeryReportApi";
 import { toast, ToastContainer } from "react-toastify";
 import { current } from "@reduxjs/toolkit";
 
 const SubjectiveTab = () => {
-  const [param] = useSearchParams()
+  const [param] = useSearchParams();
   const [textValue, setTextValue] = useState("");
-    const handleChange = (e) => {
+  const handleChange = (e) => {
     setTextValue(e.target.value);
   };
 
@@ -32,6 +32,26 @@ const SubjectiveTab = () => {
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
     skip: !patientId,
   });
+
+  const handleNextTab = () => {
+    const tabTriggers = document.querySelectorAll('[data-bs-toggle="pill"]');
+    const current = document.querySelector('[data-bs-toggle="pill"].active');
+
+    if (!current) return;
+
+    const tabs = Array.from(tabTriggers);
+    const currentIndex = tabs.indexOf(current);
+
+    if (currentIndex < tabs.length - 1) {
+      tabs[currentIndex + 1].click(); // go to next tab
+    }
+  };
+
+  const handelBoth = () => {
+    handleNextTab();
+    handleNext();
+  };
+
   return (
     <div className="tab-pane fade show active" id="subjective">
       <div className="container my-4">
@@ -78,18 +98,18 @@ const SubjectiveTab = () => {
             </div>
           </div>
           <div className="mb-4">
-            <label className="form-label fw-semibold">
-              Reason for Visit
-            </label>
-            <textarea className="form-control" value={textValue}
-              onChange={handleChange} />
+            <label className="form-label fw-semibold">Reason for Visit</label>
+            <textarea
+              className="form-control"
+              value={textValue}
+              onChange={handleChange}
+            />
           </div>
           <div className="d-flex justify-content-end">
             <button
               className="btn fw-semibold"
               style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-              onClick={handleNext}
-
+              onClick={handelBoth}
             >
               Next <i className="fa-solid fa-arrow-right ms-1" />
             </button>
@@ -97,24 +117,23 @@ const SubjectiveTab = () => {
         </div>
       </div>
     </div>
-  )
-}
-
+  );
+};
 
 const tabMap = {
   0: <SubjectiveTab />,
   1: <Objective />,
   2: <Assessment />,
   3: <Plan />,
-  4: <SurgeryReport/>,
-  5:<DischargeSummary/>,
-  6:<SurgeryVisit/>
-}
+  4: <SurgeryReport />,
+  5: <DischargeSummary />,
+  6: <SurgeryVisit />,
+};
 
 const Subjective = () => {
-  const [addVisitModal, setaddVisitModal] = useState(false)
-  const [currentTab, setCurrentTab] = useState(0)
-  const { data: doctorsList } = useGetAllDoctorsQuery()
+  const [addVisitModal, setaddVisitModal] = useState(false);
+  const [currentTab, setCurrentTab] = useState(0);
+  const { data: doctorsList } = useGetAllDoctorsQuery();
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
   const { data: getPatient } = useGetPatientByIdQuery(patientId, {
@@ -136,14 +155,14 @@ const Subjective = () => {
     }
   }, []);
 
-
-
   // console.log(doctorsList, "dostors list ")
   const [surgeons, setSurgeons] = useState([]);
 
   useEffect(() => {
     if (doctorsList?.data) {
-      const filtered = doctorsList?.data?.data?.filter((item) => item.specialization === "Surgeon");
+      const filtered = doctorsList?.data?.data?.filter(
+        (item) => item.specialization === "Surgeon"
+      );
       setSurgeons(filtered);
     }
   }, [doctorsList]);
@@ -159,21 +178,19 @@ const Subjective = () => {
     form.append("document", formData.document);
     const res = await createSurgeryVisit(formData);
     if (res.data.statusCode == 201) {
-      toast.success(res.data.message)
-      setaddVisitModal(false)
+      toast.success(res.data.message);
+      setaddVisitModal(false);
+    } else {
+      toast.error(res.data.message || "something went Wrong!");
     }
-    else {
-      toast.error(res.data.message || "something went Wrong!")
-    }
-
   };
 
-  console.log(currentTab, "currenttab")
+  console.log(currentTab, "currenttab");
   return (
     <>
       <div style={{ marginTop: "70px" }}>
         <div className="d-flex justify-content-between">
-          <ToastContainer />
+          {/* <ToastContainer /> */}
           <h4>Surgery Management</h4>
           <Link to="/admin/surgery-management">
             <button
@@ -231,9 +248,12 @@ const Subjective = () => {
         </div>
 
         {/* <!-- Surgery Visit Modal --> */}
-        <CommonModal open={addVisitModal} setOpen={setaddVisitModal} width={600}>
-          <div
-          >
+        <CommonModal
+          open={addVisitModal}
+          setOpen={setaddVisitModal}
+          width={600}
+        >
+          <div>
             <div>
               <div>
                 <div class="modal-header">
@@ -269,7 +289,10 @@ const Subjective = () => {
                         className="form-control"
                         value={formData.surgeon_id}
                         onChange={(e) =>
-                          setFormData({ ...formData, surgeon_id: e.target.value })
+                          setFormData({
+                            ...formData,
+                            surgeon_id: e.target.value,
+                          })
                         }
                       >
                         <option value="">Select Surgeon</option>
@@ -279,7 +302,6 @@ const Subjective = () => {
                           </option>
                         ))}
                       </select>
-
                     </div>
                     <div class="mb-3">
                       <label for="date" class="form-label">
@@ -294,7 +316,6 @@ const Subjective = () => {
                           setFormData({ ...formData, date: e.target.value })
                         }
                       />
-
                     </div>
                     <div class="mb-3">
                       <label for="file" class="form-label">
@@ -304,10 +325,12 @@ const Subjective = () => {
                         type="file"
                         className="form-control"
                         onChange={(e) =>
-                          setFormData({ ...formData, document: e.target.files[0] })
+                          setFormData({
+                            ...formData,
+                            document: e.target.files[0],
+                          })
                         }
                       />
-
                     </div>
                     <div class="mb-3">
                       <label for="date" class="form-label">
@@ -321,7 +344,6 @@ const Subjective = () => {
                           setFormData({ ...formData, note: e.target.value })
                         }
                       />
-
                     </div>
                   </form>
                 </div>
@@ -342,12 +364,10 @@ const Subjective = () => {
                   >
                     Add
                   </button>
-
                 </div>
               </div>
             </div>
           </div>
-
         </CommonModal>
 
         <div className="pet-details-nav mb-4">
@@ -392,7 +412,7 @@ const Subjective = () => {
                   id="notes-tab"
                   data-bs-toggle="pill"
                   // href="#plan"
-                   onClick={() => setCurrentTab(3)}
+                  onClick={() => setCurrentTab(3)}
                 >
                   Plan
                 </a>
@@ -403,7 +423,7 @@ const Subjective = () => {
                   // id="information-tab"
                   data-bs-toggle="pill"
                   // href="#surgeryreport"
-                   onClick={() => setCurrentTab(4)}
+                  onClick={() => setCurrentTab(4)}
                 >
                   Surgery Report
                 </a>
@@ -414,7 +434,7 @@ const Subjective = () => {
                   // id="recommendations-tab"
                   data-bs-toggle="pill"
                   // href="#dischargesummary"
-                    onClick={() => setCurrentTab(5)}
+                  onClick={() => setCurrentTab(5)}
                 >
                   Discharge Summary
                 </a>
@@ -425,7 +445,7 @@ const Subjective = () => {
                   // id="surgeryvisit1-tab"
                   data-bs-toggle="pill"
                   // href="#surgeryvisit1"
-                    onClick={() => setCurrentTab(6)}
+                  onClick={() => setCurrentTab(6)}
                 >
                   Surgery History
                 </a>
@@ -433,7 +453,7 @@ const Subjective = () => {
             </ul>
           </div>
         </div>
-          {tabMap[currentTab]}
+        {tabMap[currentTab]}
       </div>
     </>
   );
