@@ -37,7 +37,6 @@ export const petmedicationApi = createApi({
     // ✅ POST: Add a single pet medication (legacy or optional)
     createPetMedication: builder.mutation({
       query: (data) => ({
-        url: `/petMedication`,
         method: "POST",
         body: data,
       }),
@@ -59,25 +58,18 @@ export const petmedicationApi = createApi({
       query: () => `/petMedication`,
       providesTags: ["PetMedication"],
     }),
-<<<<<<< HEAD
-    getPetMedicationById: builder.query({        //by parent id
-=======
 
     // ✅ GET: Fetch pet medication by ID
     getPetMedicationById: builder.query({
->>>>>>> 0addf1dad9cd326d12061606bb2f1a8cf3966403
       query: (id) => `/petMedication/${id}`,
       providesTags: ["PetMedication"],
     }),
-<<<<<<< HEAD
     getPetMedicationByActualId: builder.query({
       query: (id) => `/petMedication/byid/${id}`,
       providesTags: ["Auth"],
     }),
-=======
 
     // ✅ DELETE: Delete pet medication by ID
->>>>>>> 0addf1dad9cd326d12061606bb2f1a8cf3966403
     deletePetMedication: builder.mutation({
       query: (id) => ({
         url: `/petMedication/${id}`,
