@@ -36,8 +36,15 @@ const Subjective = () => {
     localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
   };
 
+  const goToTab = (tabId) => {
+    const tabTrigger = document.querySelector(
+      `[data-bs-toggle="pill"][href="#${tabId}"]`
+    );
+    if (tabTrigger) {
+      tabTrigger.click(); // triggers Bootstrap's tab behavior
+    }
+  };
 
-  console.log(textValue, ":textValue console ")
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -313,15 +320,18 @@ const Subjective = () => {
                   <label className="form-label fw-semibold">
                     Reason for Visit
                   </label>
-                  <textarea className="form-control" value={textValue}
-                    onChange={handleChange} />
+                  <textarea
+                    className="form-control"
+                    value={textValue}
+                    onChange={handleChange}
+                  />
                 </div>
                 <div className="d-flex justify-content-end">
                   <button
                     className="btn fw-semibold"
                     style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-                    onClick={handleNext}
-
+                    // onClick={handleNext}
+                    onClick={() => goToTab("medications")}
                   >
                     Next <i className="fa-solid fa-arrow-right ms-1" />
                   </button>
