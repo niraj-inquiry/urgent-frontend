@@ -161,8 +161,17 @@ const Medication = () => {
                       <span className="badge paid mt-1">Paid</span>
                       <div className="icons" style={{ cursor: "pointer" }}>
                         <i className="fa-solid fa-print text-success" />
-                        <i class="fa-solid fa-pen-to-square mx-3" data-bs-toggle="modal" data-bs-target="#editModal" style={{ color: "#d9a440" }}></i>
-                        <i class="fa-solid fa-trash text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"></i>
+                        <i
+                          class="fa-solid fa-pen-to-square mx-3"
+                          data-bs-toggle="modal"
+                          data-bs-target="#editModal"
+                          style={{ color: "#d9a440" }}
+                        ></i>
+                        <i
+                          class="fa-solid fa-trash text-danger"
+                          data-bs-toggle="modal"
+                          data-bs-target="#deleteModal"
+                        ></i>
                       </div>
                     </div>
                   </div>
@@ -188,33 +197,37 @@ const Medication = () => {
                   {isLoading
                     ? "Loading .."
                     : medication?.data?.map((item, index) => (
-                      <tr key={index}>
-                        <td>{item?.medication_name}</td>
-                        <td>{item?.dosage}</td>
-                        <td>{item?.frequency}</td>
-                        <td>{item?.prescription_date
-                          ? new Date(item.prescription_date).toLocaleDateString("en-US")
-                          : ""}</td>
-                        <td>
-                          <button
-                            className="btn btn-sm text-white"
-                            style={{ backgroundColor: "#4a90a4" }}
-                            onClick={() => {
-                              setRefillData(item);
-                              setOpen(true);            // Open modal
-                            }}
-                          >
-                            Refill
-                          </button>
-                          <button
-                            className="btn btn-sm text-white ms-3"
-                            style={{ backgroundColor: "#b8b9b9" }}
-                          >
-                            Re-Print
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
+                        <tr key={index}>
+                          <td>{item?.medication_name}</td>
+                          <td>{item?.dosage}</td>
+                          <td>{item?.frequency}</td>
+                          <td>
+                            {item?.prescription_date
+                              ? new Date(
+                                  item.prescription_date
+                                ).toLocaleDateString("en-US")
+                              : ""}
+                          </td>
+                          <td>
+                            <button
+                              className="btn btn-sm text-white"
+                              style={{ backgroundColor: "#4a90a4" }}
+                              onClick={() => {
+                                setRefillData(item);
+                                setOpen(true); // Open modal
+                              }}
+                            >
+                              Refill
+                            </button>
+                            <button
+                              className="btn btn-sm text-white ms-3"
+                              style={{ backgroundColor: "#b8b9b9" }}
+                            >
+                              Re-Print
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
                 </tbody>
               </table>
             </div>
@@ -296,6 +309,32 @@ const Medication = () => {
                   />
                 </div>
               </div>
+              <div className="row g-3 mb-3">
+                <div className="col-md-6">
+                  <label className="form-label">Unit Price</label>
+                  <input
+                    type="number"
+                    className="form-control"
+                    name="unitPrice"
+                    placeholder={0.0}
+                    value={form.unitPrice}
+                    onChange={handleChange}
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label">Quantity</label>
+                  <input
+                    type="number"
+                    className="form-control"
+                    name="quantity"
+                    value={form.quantity}
+                    onChange={handleChange}
+                    min="0"
+                  />
+                </div>
+              </div>
               <div className="my-3 text-end">
                 <button
                   className="btn btn-sm text-white"
@@ -328,33 +367,6 @@ const Medication = () => {
                     <option value="Injection">Injection</option>
                     <option value="Topical">Topical</option>
                   </select>
-                </div>
-              </div>
-              <h6 className="mt-3 mb-2 fw-bold">Billing Information</h6>
-              <div className="row g-3 mb-3">
-                <div className="col-md-6">
-                  <label className="form-label">Unit Price</label>
-                  <input
-                    type="number"
-                    className="form-control"
-                    name="unitPrice"
-                    placeholder={0.0}
-                    value={form.unitPrice}
-                    onChange={handleChange}
-                    min="0"
-                    step="0.01"
-                  />
-                </div>
-                <div className="col-md-6">
-                  <label className="form-label">Quantity</label>
-                  <input
-                    type="number"
-                    className="form-control"
-                    name="quantity"
-                    value={form.quantity}
-                    onChange={handleChange}
-                    min="0"
-                  />
                 </div>
               </div>
               <h5>Total Amount: ${totalAmount.toFixed(2)}</h5>
@@ -514,29 +526,76 @@ const Medication = () => {
       </CommonModal>
 
       {/* <!-- Edit Modal --> */}
-      <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div
+        class="modal fade"
+        id="editModal"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Edit Medications</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              <h5 class="modal-title" id="exampleModalLabel">
+                Edit Medications
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
             </div>
             <div class="modal-body">
               <form>
                 <div class="mb-3">
-                  <label for="medication" class="form-label">Medication Name</label>
-                  <input type="text" class="form-control" id="medication" aria-describedby="medication" />
+                  <label for="medication" class="form-label">
+                    Medication Name
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="medication"
+                    aria-describedby="medication"
+                  />
                 </div>
                 <div class="mb-3">
-                  <label for="medication" class="form-label">Date</label>
-                  <input type="date" class="form-control" id="medication" aria-describedby="medication" />
+                  <label for="medication" class="form-label">
+                    Date
+                  </label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="medication"
+                    aria-describedby="medication"
+                  />
                 </div>
                 <div class="mb-3">
-                  <label for="medication" class="form-label">Note</label>
-                  <input type="text" class="form-control" id="medication" aria-describedby="medication" />
+                  <label for="medication" class="form-label">
+                    Note
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="medication"
+                    aria-describedby="medication"
+                  />
                 </div>
-                <button type="button" class="btn text-white" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
-                <button type="submit" class="btn text-white ms-3" style={{ backgroundColor: "#4a90a4" }}>Submit</button>
+                <button
+                  type="button"
+                  class="btn text-white"
+                  data-bs-dismiss="modal"
+                  style={{ backgroundColor: "#b8b9b9" }}
+                >
+                  Close
+                </button>
+                <button
+                  type="submit"
+                  class="btn text-white ms-3"
+                  style={{ backgroundColor: "#4a90a4" }}
+                >
+                  Submit
+                </button>
               </form>
             </div>
           </div>
@@ -544,19 +603,41 @@ const Medication = () => {
       </div>
 
       {/* <!-- Delete Modal --> */}
-      <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div
+        class="modal fade"
+        id="deleteModal"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Confirm Delete</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              <h5 class="modal-title" id="exampleModalLabel">
+                Confirm Delete
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
             </div>
             <div class="modal-body">
               Are you sure you want to delete this medication?
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn text-white" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
-              <button type="button" class="btn btn-danger">Delete</button>
+              <button
+                type="button"
+                class="btn text-white"
+                data-bs-dismiss="modal"
+                style={{ backgroundColor: "#b8b9b9" }}
+              >
+                Close
+              </button>
+              <button type="button" class="btn btn-danger">
+                Delete
+              </button>
             </div>
           </div>
         </div>
