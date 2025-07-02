@@ -6,12 +6,12 @@ import CommonModal from "../../components/common/modal";
 import { useGetDashboardDataQuery } from "../../store/services/dashboardApi";
 import { useGetAllAppointmentsQuery } from "../../store/services/appointmentApi"
 const AdminDashboard = () => {
-  const [open, setOpen] = useState(false);
-  const { data: staffList, error, isLoading: isLoadingStaff } = useGetAllStaffQuery();
-  const { data: analyticsData } = useGetDashboardDataQuery()
-  const { data: appointmentsList, isLoading: isAppointmentsLoading } = useGetAllAppointmentsQuery()
+	const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-
+  const { data: analyticsData, isLoading: isAnalyticsLoading } =
+    useGetDashboardDataQuery();
+  const { data: appointmentsList, isLoading: isAppointmentsLoading } =
+    useGetAllAppointmentsQuery();
   return (
     <>
       {/* Main Dashboard Template (cleaned: no functions or dynamic data) */}
@@ -184,26 +184,19 @@ const AdminDashboard = () => {
               <div className="card-body">
                 <h5 className="card-title mb-4">Staff Availability</h5>
                 <div className="dashboard-staff-list">
-
-
-                  {isLoadingStaff ? <>Loading ....</> : <> {staffList?.data?.data?.map((item) => {
-                    return (
-                      <div className="dashboard-staff-item d-flex justify-content-between align-items-center mb-3 p-2 border-bottom">
-                        <div className="d-flex align-items-center">
-                          {/* <div
-                                        className="rounded-circle border border-dark bg-secondary"
-                                        style={{ width: 40, height: 40 }}
-                                    /> */}
-                          <img src={item.staff_image} className='rounded-circle' style={{ width: 40, height: 40 }} />
-                          <div className="staff-info ms-3">
-                            <h6 className="mb-0">{item.name}</h6>
-                            <span className="text-muted small">{item?.staff_id}</span>
-                          </div>
-                        </div>
-                        <span className="badge bg-success">Available</span>
+                  <div className="dashboard-staff-item d-flex justify-content-between align-items-center mb-3 p-2 border-bottom">
+                    <div className="d-flex align-items-center">
+                      <div
+                        className="rounded-circle border border-dark bg-secondary"
+                        style={{ width: 40, height: 40 }}
+                      />
+                      <div className="staff-info ms-3">
+                        <h6 className="mb-0">Staff Name</h6>
+                        <span className="text-muted small">ST-000</span>
                       </div>
-                    )
-                  })}</>}
+                    </div>
+                    <span className="badge bg-success">Available</span>
+                  </div>
                 </div>
               </div>
             </div>
