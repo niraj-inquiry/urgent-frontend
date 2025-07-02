@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
-  useGetPatientMedicationByPatientIdQuery,
+  useGetPetMedicationByIdQuery,
 } from "../../../store/services/petmedicationApi";
 import AddMedicationModal from "./AddMedicationModal";
 
@@ -33,7 +33,7 @@ const Medication = () => {
     data: medicationData,
     isLoading,
     refetch,
-  } = useGetPatientMedicationByPatientIdQuery(patientId, {
+  } = useGetPetMedicationByIdQuery(patientId, {
     skip: !patientId,
   });
 

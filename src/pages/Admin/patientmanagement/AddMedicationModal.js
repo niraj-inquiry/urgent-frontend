@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import CommonModal from "../../../components/common/modal";
-import { useAddPatientMedicationMutation } from "../../../store/services/petmedicationApi";
+import { useCreatePetMedicationMutation } from "../../../store/services/petmedicationApi";
 import { useGetAllLaboratoryInventoryQuery } from "../../../store/services/laboratoryinventoryApi";
 import { useEffect } from "react";
 const AddMedicationModal = ({ open, setOpen, patientId, refillData = null, onSuccess }) => {
 
-  const [addPatientMedication, { isLoading }] = useAddPatientMedicationMutation();
+  const [addPatientMedication, { isLoading }] = useCreatePetMedicationMutation();
 
   const { data: medicine } = useGetAllLaboratoryInventoryQuery();
   const [medications, setMedications] = useState([]);
