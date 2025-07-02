@@ -128,6 +128,7 @@ const tabMap = {
   4: <SurgeryReport />,
   5: <DischargeSummary />,
   6: <SurgeryVisit />,
+  
 };
 
 const Subjective = () => {
