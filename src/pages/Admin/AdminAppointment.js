@@ -74,8 +74,10 @@ const [createAppointment] = useCreateAppointmentMutation();
       await refetch();
 
       console.log("Appointment created:", res);
+
+
       // Optionally close modal or show success
-      // document.getElementById("appointmentModal").classList.remove("show"); // optional manual close
+      document.getElementById("appointmentModal").classList.remove("show"); // optional manual close
       window.location.reload(); // reload to see the new appointment
     } catch (err) {
       console.error("Error creating appointment:", err);
