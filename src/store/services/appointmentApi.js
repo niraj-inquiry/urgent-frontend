@@ -50,6 +50,7 @@ export const appointmentApi = createApi({
       }),
       invalidatesTags: ["Auth"],
     }),
+    
   }),
 });
 

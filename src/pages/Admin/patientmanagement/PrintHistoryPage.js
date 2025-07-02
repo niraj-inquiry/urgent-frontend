@@ -7,6 +7,8 @@ const PrintHistoryPage = () => {
   const { id } = useParams();
   const { data, isLoading } = useGetAllMedicalRecordQuery(id);
 
+  
+
   const handlePrint = () => {
     window.print();
   };

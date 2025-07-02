@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "../style/surgerymanagement.css";
 import { Link } from "react-router-dom";
 import { useGetAllPatientsQuery } from "../../store/services/patientApi";
@@ -6,6 +6,18 @@ import imgpath from "../../api/imagepath";
 
 const AdminSurgeryManagement = () => {
   const { data: getPatientList } = useGetAllPatientsQuery();
+  const [searchTerm, setSearchTerm] = useState("");
+  
+  // Filter patients based on search term
+  const filteredPatients = getPatientList?.data?.data?.filter(patient => {
+    const searchLower = searchTerm.toLowerCase();
+    return (
+      patient.pet_name?.toLowerCase().includes(searchLower) ||
+      patient.name?.toLowerCase().includes(searchLower) ||
+      patient.phone_number?.toLowerCase().includes(searchLower)
+    );
+  });
+
   return (
     <div style={{ marginTop: "70px" }}>
       <h4 className="mb-4">Surgery Management</h4>
@@ -21,6 +33,8 @@ const AdminSurgeryManagement = () => {
                 type="text"
                 className="form-control mb-3 w-50"
                 placeholder="Search pet, owner, phone..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             <div className="card p-3">
@@ -36,7 +50,7 @@ const AdminSurgeryManagement = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {getPatientList?.data?.data?.map((item, index) => (
+                    {filteredPatients?.map((item, index) => (
                       <tr key={index}>
                         <td>
                           {item?.pet_image ? (

@@ -1,11 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import api from "../../api/api";
+import api from "../../api/api"; // Base URL e.g. http://localhost:8000/api
 
 export const petmedicationApi = createApi({
   reducerPath: "petmedicationApi",
+
   baseQuery: fetchBaseQuery({
     baseUrl: api,
-    prepareHeaders: (headers, { getState }) => {
+    prepareHeaders: (headers) => {
       const token = localStorage.getItem("accessToken");
       if (token) {
         headers.set("authorization", `Bearer ${token}`);
@@ -13,47 +14,78 @@ export const petmedicationApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["Patient"],
+
+  tagTypes: ["Patient", "PetMedication"],
+
   endpoints: (builder) => ({
-    createPetMedication: builder.mutation({
+    // ✅ POST: Add multiple medications for a patient
+    addPatientMedication: builder.mutation({
       query: (data) => ({
-        url: `/petMedication`,
+        url: `/patient_medication`,
         method: "POST",
         body: data,
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ["Patient"],
     }),
+
+    // ✅ GET: Fetch all medications for a single patient
+    getPatientMedicationByPatientId: builder.query({
+      query: (patientId) => `/patient_medication/${patientId}`,
+      providesTags: ["Patient"],
+    }),
+
+    // ✅ POST: Add a single pet medication (legacy or optional)
+    createPetMedication: builder.mutation({
+      query: (data) => ({
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["PetMedication"],
+    }),
+
+    // ✅ PUT: Update pet medication by ID
     updatePetMedication: builder.mutation({
       query: ({ id, ...data }) => ({
         url: `/petMedication/${id}`,
         method: "PUT",
         body: data,
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ["PetMedication"],
     }),
+
+    // ✅ GET: Fetch all pet medications
     getAllPetMedications: builder.query({
       query: () => `/petMedication`,
-      providesTags: ["Auth"],
+      providesTags: ["PetMedication"],
     }),
+
+    // ✅ GET: Fetch pet medication by ID
     getPetMedicationById: builder.query({
       query: (id) => `/petMedication/${id}`,
+      providesTags: ["PetMedication"],
+    }),
+    getPetMedicationByActualId: builder.query({
+      query: (id) => `/petMedication/byid/${id}`,
       providesTags: ["Auth"],
     }),
+
+    // ✅ DELETE: Delete pet medication by ID
     deletePetMedication: builder.mutation({
       query: (id) => ({
         url: `/petMedication/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ["PetMedication"],
     }),
   }),
 });
-
 export const {
 	useCreatePetMedicationMutation,
 	useDeletePetMedicationMutation,
 	useGetAllPetMedicationsQuery,
 	useGetPetMedicationByIdQuery,
+  useGetPetMedicationByActualIdQuery,
 	useUpdatePetMedicationMutation,
 	
 } = petmedicationApi;
+

@@ -89,34 +89,33 @@ const AdminStaffManagement = () => {
   //   }
   // };
 
-
   const handleEditSubmit = async (e) => {
-  e.preventDefault();
-  const formData = new FormData();
+    e.preventDefault();
+    const formData = new FormData();
 
-  // Add text fields
-  formData.append("name", selectedStaff?.name || "");
-  formData.append("email", selectedStaff?.email || "");
-  formData.append("phone_Number", selectedStaff?.phone_number || "");
-  formData.append("gender", selectedStaff?.gender || "");
-  formData.append("city", selectedStaff?.city || "");
-  formData.append("address", selectedStaff?.address || "");
-  formData.append("state", selectedStaff?.state || "");
-  formData.append("zip_code", selectedStaff?.zip_code || "");
-  try {
-    const res = await editStaff({
-      data: formData,
-      staffId: selectedStaff?.id,
-    }).unwrap();
-    console.log("Staff updated:", res);
-    seteditModal(false);
-    staffRefetch();
-  } catch (error) {
-    console.error("Update failed:", error);
-  }
-};
+    // Add text fields
+    formData.append("name", selectedStaff?.name || "");
+    formData.append("email", selectedStaff?.email || "");
+    formData.append("phone_Number", selectedStaff?.phone_number || "");
+    formData.append("gender", selectedStaff?.gender || "");
+    formData.append("city", selectedStaff?.city || "");
+    formData.append("address", selectedStaff?.address || "");
+    formData.append("state", selectedStaff?.state || "");
+    formData.append("zip_code", selectedStaff?.zip_code || "");
+    try {
+      const res = await editStaff({
+        data: formData,
+        staffId: selectedStaff?.id,
+      }).unwrap();
+      console.log("Staff updated:", res);
+      seteditModal(false);
+      staffRefetch();
+    } catch (error) {
+      console.error("Update failed:", error);
+    }
+  };
 
-    const [preview, setPreview] = useState(null);
+  const [preview, setPreview] = useState(null);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -124,7 +123,7 @@ const AdminStaffManagement = () => {
       setPreview(URL.createObjectURL(file));
     }
   };
-  
+
   return (
     <>
       <div style={{ marginTop: "70px" }}>
@@ -145,8 +144,8 @@ const AdminStaffManagement = () => {
                     fontWeight: "semibold",
                   }}
                   onClick={() => setOpenStafModal(true)}
-                // data-bs-toggle="modal"
-                // data-bs-target="#addStaffModal"
+                  // data-bs-toggle="modal"
+                  // data-bs-target="#addStaffModal"
                 >
                   <i className="fa-solid fa-plus me-2" />
                   Add New Staff
@@ -190,8 +189,7 @@ const AdminStaffManagement = () => {
                                 style={{
                                   width: 40,
                                   height: 40,
-                                  borderRadius: "50%"
-                               
+                                  borderRadius: "50%",
                                 }}
                               />
                               <span
@@ -275,13 +273,21 @@ const AdminStaffManagement = () => {
                     <form onSubmit={handleSubmit}>
                       <div className="text-center">
                         <div className="pet-upload-photo position-relative">
-                          <label htmlFor="pet-photo" id="photo-label" className="d-inline-block">
+                          <label
+                            htmlFor="pet-photo"
+                            id="photo-label"
+                            className="d-inline-block"
+                          >
                             {preview ? (
                               <img
                                 src={preview}
                                 alt="Staff"
                                 className="rounded-circle"
-                                style={{ width: 100, height: 100, objectFit: "cover" }}
+                                style={{
+                                  width: 100,
+                                  height: 100,
+                                  objectFit: "cover",
+                                }}
                               />
                             ) : (
                               <div
@@ -743,24 +749,9 @@ const AdminStaffManagement = () => {
                           <option value="Female">Female</option>
                         </select>
                       </div>
-                      <div className="col">
-                          <label htmlFor="city" className="form-label">
-                            City
-                          </label>
-                          <input
-                            type="text"
-                            id="edit-staff-gender"
-                            className="form-control"
-                            value={selectedStaff?.city || ""}
-                            onChange={(e) =>
-                             setSelectedStaff({
-                              ...selectedStaff,
-                              city: e.target.value,
-                             })
-                            }
-                          />
-                      </div>
-                      <div className="col">
+
+                      <div className="row">
+                        <div className="col mb-3">
                           <label htmlFor="address" className="form-label">
                             Address
                           </label>
@@ -770,48 +761,65 @@ const AdminStaffManagement = () => {
                             className="form-control"
                             value={selectedStaff?.address || ""}
                             onChange={(e) =>
-                             setSelectedStaff({
-                              ...selectedStaff,
-                              address: e.target.value,
-                             })
+                              setSelectedStaff({
+                                ...selectedStaff,
+                                address: e.target.value,
+                              })
                             }
                           />
-                      </div>
-                      <div className="col">
-                          <label htmlFor="state" className="form-label">
-                            State
+                        </div>
+                        <div className="col mb-3">
+                          <label htmlFor="city" className="form-label">
+                            City
                           </label>
                           <input
                             type="text"
                             id="edit-staff-gender"
                             className="form-control"
-                            value={selectedStaff?.state || ""}
+                            value={selectedStaff?.city || ""}
                             onChange={(e) =>
-                             setSelectedStaff({
+                              setSelectedStaff({
+                                ...selectedStaff,
+                                city: e.target.value,
+                              })
+                            }
+                          />
+                        </div>
+                      </div>
+                      <div className="col mb-3">
+                        <label htmlFor="state" className="form-label">
+                          State
+                        </label>
+                        <input
+                          type="text"
+                          id="edit-staff-gender"
+                          className="form-control"
+                          value={selectedStaff?.state || ""}
+                          onChange={(e) =>
+                            setSelectedStaff({
                               ...selectedStaff,
                               state: e.target.value,
-                             })
-                            }
-                          />
+                            })
+                          }
+                        />
                       </div>
-                      <div className="col">
-                          <label htmlFor="zip_code" className="form-label">
-                            Zip Code
-                          </label>
-                          <input
-                            type="text"
-                            id="edit-staff-gender"
-                            className="form-control"
-                            value={selectedStaff?.zip_code || ""}
-                            onChange={(e) =>
-                             setSelectedStaff({
+                      <div className="col mb-3">
+                        <label htmlFor="zip_code" className="form-label">
+                          Zip Code
+                        </label>
+                        <input
+                          type="text"
+                          id="edit-staff-gender"
+                          className="form-control"
+                          value={selectedStaff?.zip_code || ""}
+                          onChange={(e) =>
+                            setSelectedStaff({
                               ...selectedStaff,
                               zip_code: e.target.value,
-                             })
-                            }
-                          />
+                            })
+                          }
+                        />
                       </div>
-
                     </div>
                   </form>
                 </div>

@@ -7,12 +7,126 @@ import {
 import CommonModal from "../../components/common/modal";
 import { Box, Button } from "@mui/material";
 import { goBack } from "../../components/common/backbtn";
+
+import {
+  useGetAllAppointmentsQuery,
+  useDeleteAppointmentMutation,
+  useCreateAppointmentMutation,
+} from "../../store/services/appointmentApi";
+import { useGetAllDoctorsQuery } from "../../store/services/doctorApi";
+import { useGetAllPatientsQuery } from "../../store/services/patientApi";
+// import {useGetAllSlotsQuery} from "../../store/services/slotApi.js";
+
 const AdminAppointment = () => {
+
+
+  const { data: appointments, refetch } = useGetAllAppointmentsQuery();
+  const { data: doctors } = useGetAllDoctorsQuery();
+const [createAppointment] = useCreateAppointmentMutation();
+  const { data: patients } = useGetAllPatientsQuery();
+  const { data: slot } = useGetAllSlotsQuery();
+
+  const [createSlot, { isLoading }] = useCreateSlotMutation();
+  const [deleteAppointment] = useDeleteAppointmentMutation();
+
   const [duration, setDuration] = useState("");
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState(false);
-  const [createSlot, { isLoading }] = useCreateSlotMutation();
-  const { data: slot } = useGetAllSlotsQuery();
+
+  const [filters, setFilters] = useState({
+    emergency: false,
+    checkup: false,
+    newPatient: false,
+  });
+
+  const [form, setForm] = useState({
+    patient_id: "", 
+    phone_number: "",
+    email: "",
+    doctor_id: "", 
+    duration: "",
+    date: "",
+    time: "",
+    notes: "",
+    appointment_type: "",
+  });
+
+  const handleFilterChange = (e) => {
+    const { id, checked } = e.target;
+    setFilters((prev) => ({
+      ...prev,
+      emergency: id === "emergencyVisit" ? checked : prev.emergency,
+      checkup: id === "regularCheckup" ? checked : prev.checkup,
+      newPatient: id === "newPatient" ? checked : prev.newPatient,
+    }));
+  };
+
+
+  const handleChangeAppointment = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+
+  const handleCreateAppointment = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await createAppointment(form).unwrap();
+      await refetch();
+
+      console.log("Appointment created:", res);
+
+
+      // Optionally close modal or show success
+      document.getElementById("appointmentModal").classList.remove("show"); // optional manual close
+      window.location.reload(); // reload to see the new appointment
+    } catch (err) {
+      console.error("Error creating appointment:", err);
+    }
+  };
+
+  const patientList = patients?.data?.data || [];
+
+  const handlePatientChange = (e) => {
+    const selectedId = e.target.value;
+    const selectedPatient = patientList.find(
+      (p) => p.id.toString() === selectedId
+    );
+
+    setForm((prev) => ({
+      ...prev,
+      patient_id: selectedId,
+      phone_number: selectedPatient?.phone_number || "",
+      email: selectedPatient?.email || "",
+    }));
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await deleteAppointment(id).unwrap();
+      alert("Appointment deleted successfully");
+    } catch (error) {
+      console.error("Failed to delete appointment:", error);
+      alert("Failed to delete appointment");
+    }
+  };
+
+  const formatTime = (timeStr) => {
+    if (!timeStr) return "";
+
+    const [hours, minutes] = timeStr.split(":");
+    const date = new Date();
+    date.setHours(parseInt(hours));
+    date.setMinutes(parseInt(minutes));
+
+    const formatted = date.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+
+    return formatted;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -40,7 +154,31 @@ const AdminAppointment = () => {
       alert("Failed to add slot");
     }
   };
-  console.log({ slot: slot?.data?.data });
+
+  const selectedTypes = [];
+  if (filters.emergency) selectedTypes.push("emergency");
+  if (filters.checkup) selectedTypes.push("checkup");
+
+  const recentAppointments = appointments?.data
+    ?.slice()
+    ?.reverse()
+    ?.filter((appointment) => {
+      const type = appointment.appointment_type?.toLowerCase();
+      const note = appointment.notes?.toLowerCase() || "";
+
+      // No filters? Show all
+      if (selectedTypes.length === 0) return true;
+
+      const matchesType =
+        (filters.emergency && type.includes("emergency")) ||
+        (filters.checkup && type.includes("checkup")) ||
+        (filters.newPatient && note.includes("new"));
+
+      return matchesType;
+    })
+    ?.slice(0, 3);
+
+  console.log({ slot: slot });
 
   return (
     <>
@@ -73,6 +211,8 @@ const AdminAppointment = () => {
                   type="checkbox"
                   className="form-check-input"
                   id="emergencyVisit"
+                  checked={filters.emergency}
+                  onChange={handleFilterChange}
                 />
                 <label className="form-check-label" htmlFor="emergencyVisit">
                   Emergency Visit
@@ -83,6 +223,7 @@ const AdminAppointment = () => {
                   type="checkbox"
                   className="form-check-input"
                   id="regularCheckup"
+                  onChange={handleFilterChange}
                 />
                 <label className="form-check-label" htmlFor="regularCheckup">
                   Regular Checkup
@@ -93,6 +234,7 @@ const AdminAppointment = () => {
                   type="checkbox"
                   className="form-check-input"
                   id="newPatient"
+                  onChange={handleFilterChange}
                 />
                 <label className="form-check-label" htmlFor="newPatient">
                   New Patient
@@ -173,20 +315,25 @@ const AdminAppointment = () => {
           {/* Right Column */}
           <div className="col-md-3">
             <h5 className="section-title">Recent Appointments</h5>
-            <div className="content-panel mb-3 p-2 border rounded">
-              <div className="appointment-summary">
-                <div className="appointment-name">Regular Checkup - Max</div>
-                <div className="appointment-details">06/26/2025, 10:30 AM</div>
-                <div className="appointment-doctor">Dr. Emily White</div>
+            {recentAppointments?.map((appointment) => (
+              <div
+                className="content-panel mb-3 p-2 border rounded"
+                key={appointment.id}
+              >
+                <div className="appointment-summary">
+                  <div className="appointment-name">
+                    {appointment.appointment_type} - {appointment.patient_name}
+                  </div>
+                  <div className="appointment-details">
+                    {new Date(appointment.date).toLocaleDateString("en-GB")}{" "}
+                    {appointment.time}
+                  </div>
+                  <div className="appointment-doctor">
+                    {appointment.doctor_name}
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="content-panel p-2 border rounded">
-              <div className="appointment-summary">
-                <div className="appointment-name">Emergency Visit - Bella</div>
-                <div className="appointment-details">06/26/2025, 01:00 PM</div>
-                <div className="appointment-doctor">Dr. John Doe</div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -232,7 +379,7 @@ const AdminAppointment = () => {
           </button>
         </form>
       </CommonModal>
-      <div className="card p-3 my-3">
+      <div className="card p-3 my-3 mt-0">
         <h4 className="mb-3">Appointment</h4>
         <div className="table-responsive">
           <table className="table">
@@ -249,24 +396,44 @@ const AdminAppointment = () => {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>01</td>
-                <td>Tommy</td>
-                <td>John Deo</td>
-                <td>1/08/2025</td>
-                <td>10:30 AM</td>
-                <td>30 min</td>
-                <td>Regular Checkup</td>
-                <td><i class="fa-solid fa-trash text-danger"></i></td>
-              </tr>
+              {appointments &&
+                appointments?.data?.map((appointment) => (
+                  <tr key={appointment.id}>
+                    <td>{appointment.id}</td>
+                    <td>{appointment.patient_name}</td>
+                    <td>{appointment.doctor_name}</td>
+                    <td>
+                      {appointment.date
+                        ? new Date(appointment.date).toLocaleDateString(
+                            "en-GB",
+                            {
+                              day: "2-digit",
+                              month: "2-digit",
+                              year: "numeric",
+                            }
+                          )
+                        : "N/A"}
+                    </td>
+                    <td>{formatTime(appointment.time)}</td>
+                    <td>{appointment.duration}</td>
+                    <td>{appointment.appointment_type}</td>
+                    <td>
+                      <i
+                        className="fa-solid fa-trash text-danger"
+                        onClick={() => handleDelete(appointment.id)}
+                        style={{ cursor: "pointer" }}
+                      ></i>
+                    </td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>
       </div>
       {/* Add Appointment Modal */}
-      <div className="modal fade" id="appointmentModal" tabIndex={-1}>
-        <div className="modal-dialog modal-lg modal-dialog-centered">
-          <div className="modal-content mt-5">
+      <div className="modal fade " id="appointmentModal" tabIndex={-1}>
+        <div className="modal-dialog modal-lg modal-dialog-centered ">
+          <div className="modal-content mt-5  ">
             <div className="modal-header">
               <h5 className="modal-title">Add Appointment</h5>
               <button
@@ -276,14 +443,22 @@ const AdminAppointment = () => {
               />
             </div>
             <div className="modal-body">
-              <form>
+              <form onSubmit={handleCreateAppointment}>
                 <div className="row">
                   <div className="col-6 mb-3">
                     <label>Patient</label>
-                    <select className="form-select">
-                      <option>Select patient</option>
-                      <option>Max</option>
-                      <option>Bella</option>
+                    <select
+                      className="form-select"
+                      name="patient_id"
+                      value={form.patient_id}
+                      onChange={(e) => handlePatientChange(e)}
+                    >
+                      <option value="">Select patient</option>
+                      {patientList.map((patient) => (
+                        <option key={patient.id} value={patient.id}>
+                          {patient.name}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div className="col-6 mb-3">
@@ -291,8 +466,9 @@ const AdminAppointment = () => {
                     <input
                       type="text"
                       className="form-control"
-                      defaultValue={9876543210}
-                      readOnly=""
+                      name="phone_number"
+                      value={form.phone_number}
+                      readOnly
                     />
                   </div>
                   <div className="col-6 mb-3">
@@ -300,20 +476,35 @@ const AdminAppointment = () => {
                     <input
                       type="email"
                       className="form-control"
-                      defaultValue="max@example.com"
-                      readOnly=""
+                      name="email"
+                      value={form.email}
+                      readOnly
                     />
                   </div>
                   <div className="col-6 mb-3">
                     <label>Date</label>
-                    <input type="date" className="form-control" />
+                    <input
+                      type="date"
+                      className="form-control"
+                      name="date"
+                      value={form.date}
+                      onChange={handleChangeAppointment}
+                    />
                   </div>
                   <div className="col-6 mb-3">
                     <label>Doctor</label>
-                    <select className="form-select">
-                      <option>Select doctor</option>
-                      <option>Dr. Emily White</option>
-                      <option>Dr. John Doe</option>
+                    <select
+                      className="form-select"
+                      name="doctor_id"
+                      value={form.doctor_id}
+                      onChange={handleChangeAppointment}
+                    >
+                      <option value="">Select doctor</option>
+                      {doctors?.data?.data?.map((doctor) => (
+                        <option key={doctor.id} value={doctor.id}>
+                          {doctor.name}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div className="col-6 mb-3">
@@ -321,24 +512,42 @@ const AdminAppointment = () => {
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="30 min"
+                      name="duration"
+                      value={form.duration}
+                      onChange={handleChangeAppointment}
                     />
                   </div>
                   <div className="col-6 mb-3">
                     <label>Time</label>
-                    <input type="time" className="form-control" />
+                    <input
+                      type="time"
+                      className="form-control"
+                      name="time"
+                      value={form.time}
+                      onChange={handleChangeAppointment}
+                    />
                   </div>
                   <div className="col-6 mb-3">
                     <label>Appointment Type</label>
-                    <select className="form-select">
-                      <option>Select type</option>
-                      <option>Regular Checkup</option>
-                      <option>Emergency Visit</option>
+                    <select
+                      className="form-select"
+                      name="appointment_type"
+                      value={form.appointment_type}
+                      onChange={handleChangeAppointment}
+                    >
+                      <option value="">Select type</option>
+                      <option value="Checkup">Checkup</option>
+                      <option value="Emergency">Emergency</option>
                     </select>
                   </div>
                   <div className="col-12 mb-3">
                     <label>Note</label>
-                    <textarea className="form-control" defaultValue={""} />
+                    <textarea
+                      className="form-control"
+                      name="notes"
+                      value={form.notes}
+                      onChange={handleChangeAppointment}
+                    />
                   </div>
                 </div>
                 <div className="modal-footer">

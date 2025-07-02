@@ -1,9 +1,9 @@
 import React from "react";
 import "./diagnosistabs.css";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams,useNavigate  } from "react-router-dom";
 import {
-  useCreatePetMedicationMutation,
-  useGetPetMedicationByIdQuery,
+  useCreatePetMedicationMutation,useDeletePetMedicationMutation,
+  useGetPetMedicationByIdQuery
 } from "../../../store/services/petmedicationApi";
 import { useGetAllLaboratoryInventoryQuery } from "../../../store/services/laboratoryinventoryApi";
 import CommonModal from "../../../components/common/modal";
@@ -12,6 +12,8 @@ const Medications = () => {
   const [param] = useSearchParams();
   const patientId = param.get("patientId");
   const [open, setOpen] = React.useState(false);
+  const navigate = useNavigate();
+
 
   const { data: medication, isLoading } = useGetPetMedicationByIdQuery(
     patientId,
@@ -21,8 +23,10 @@ const Medications = () => {
   );
     console.log(medication);
 
-  const [createPetMedication, { isLoading: isCreating }] =
-    useCreatePetMedicationMutation();
+  const [createPetMedication, { isLoading: isCreating }] = useCreatePetMedicationMutation();
+  const [deletePetMedication] = useDeletePetMedicationMutation();
+  const [selectedMedicationId, setSelectedMedicationId] = React.useState(null);
+
   const { data: medicine } = useGetAllLaboratoryInventoryQuery();
   const [form, setForm] = React.useState({
     medication_id: "",
@@ -51,7 +55,6 @@ const Medications = () => {
       [name]: type === "checkbox" ? checked : value,
     }));
   };
-
   // Handle Save
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -66,7 +69,6 @@ const Medications = () => {
         prescription_date: form.prescription_date,
         user_id: Number(patientId),
       };
-      console.log({ payload });
 
       await createPetMedication(payload).unwrap();
       setOpen(false);
@@ -91,6 +93,25 @@ const Medications = () => {
   };
   console.log({ id: medicine?.data });
 
+  
+const handleDeleteMedication = async () => {
+  if (selectedMedicationId) {
+    try {
+      await deletePetMedication(selectedMedicationId).unwrap();
+      setSelectedMedicationId(null);
+      document.getElementById('deleteModalCloseBtn')?.click();
+    
+      navigate(`/admin/diagnosis-details?patientId=${patientId}`);
+    } catch (err) {
+      console.error("Failed to delete medication:", err);
+      alert("Failed to delete medication");
+    }
+  }
+};
+
+
+
+
   return (
     <>
       {/* Medications Tab Content */}
@@ -113,7 +134,6 @@ const Medications = () => {
               + Add Medication
             </button>
             {/* Add New Medication Modal */}
-            {/* Add Medication Modal */}
             <CommonModal open={open} setOpen={setOpen} width={700}>
               <h4 className="modal-title" id="addMedicationModalLabel">
                 Add Medication
@@ -300,10 +320,6 @@ const Medications = () => {
                       <div>
                         <div className="d-flex justify-content-between">
                           <div>
-                            <input
-                              type="checkbox"
-                              className="form-check-input me-2"
-                            />
                             <strong>
                               {med?.medication_name || "No Medication Name Found"}
                             </strong>
@@ -343,17 +359,13 @@ const Medications = () => {
                           Paid
                         </span>
                         <div className="icons" style={{ cursor: "pointer" }}>
-                          <i className="fa-solid fa-print text-success me-3" />
-                          <i
-                            className="fa-solid fa-pen-to-square me-3"
-                            data-bs-toggle="modal"
-                            data-bs-target="#editModal"
-                            style={{ color: "#d9a440" }}
-                          ></i>
+                          <i className="fa-solid fa-print text-success me-3" 
+                           onClick={() => navigate(`/admin/print-medication-history/${med.id}`)} />
                           <i
                             className="fa-solid fa-trash text-danger"
                             data-bs-toggle="modal"
                             data-bs-target="#deleteModal"
+                            onClick={() => setSelectedMedicationId(med.id)}
                           ></i>
                         </div>
                       </div>
@@ -380,10 +392,6 @@ const Medications = () => {
                       <div>
                         <div className="d-flex justify-content-between">
                           <div>
-                            <input
-                              type="checkbox"
-                              className="form-check-input me-2"
-                            />
                             <strong>
                               {med?.medication_name || "No Medication Name Found"}
                             </strong>
@@ -428,6 +436,7 @@ const Medications = () => {
                             className="fa-solid fa-trash text-danger"
                             data-bs-toggle="modal"
                             data-bs-target="#deleteModal"
+                            onClick={() => setSelectedMedicationId(med.id)}
                           ></i>
                         </div>
                       </div>
@@ -441,36 +450,7 @@ const Medications = () => {
           )}
         </div>
 
-        {/* <!-- Edit Modal --> */}
-        <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Edit Medications</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div class="modal-body">
-                <form>
-                  <div class="mb-3">
-                    <label for="medication" class="form-label">Medication Name</label>
-                    <input type="text" class="form-control" id="medication" aria-describedby="medication" />
-                  </div>
-                  <div class="mb-3">
-                    <label for="medication" class="form-label">Date</label>
-                    <input type="date" class="form-control" id="medication" aria-describedby="medication" />
-                  </div>
-                  <div class="mb-3">
-                    <label for="medication" class="form-label">Note</label>
-                    <input type="text" class="form-control" id="medication" aria-describedby="medication" />
-                  </div>
-                  <button type="button" class="btn text-white" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
-                  <button type="submit" class="btn text-white ms-3" style={{ backgroundColor: "#4a90a4" }}>Submit</button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-
+  
         {/* <!-- Delete Modal --> */}
         <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
           <div class="modal-dialog modal-dialog-centered">
@@ -483,8 +463,8 @@ const Medications = () => {
                 Are you sure you want to delete this medication?
               </div>
               <div class="modal-footer">
-                <button type="button" class="btn text-white" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
-                <button type="button" class="btn btn-danger">Delete</button>
+                <button type="button" id="deleteModalCloseBtn" class="btn text-white" data-bs-dismiss="modal" style={{ backgroundColor: "#b8b9b9" }}>Close</button>
+                <button type="button"   onClick={handleDeleteMedication} class="btn btn-danger">Delete</button>
               </div>
             </div>
           </div>

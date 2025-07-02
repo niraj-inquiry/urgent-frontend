@@ -51,8 +51,8 @@ export const slotApi = createApi({
 
 export const {
 	useCreateSlotMutation,
-	useDeleteSlotMutation,
 	useGetAllSlotsQuery,
+	useDeleteSlotMutation,
 	useGetSlotByIdQuery,
 	useUpdateSlotMutation,
 } = slotApi;
