@@ -46,6 +46,8 @@ import NewDoctor from "./pages/Admin/doctormanagement/NewDoctor";
 import Unathorised from "./pages/Unathorised";
 import PrintHistoryPage from "./pages/Admin/patientmanagement/PrintHistoryPage";
 import ProfileAdmin from "./pages/Admin/ProfileAdmin";
+import PrintMedicationHistory from "./pages/Admin/diagnosismanagement/PrintMedicationHistory";
+
 // import { HashRouter as Router, Routes, Route } from "react-router-dom";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   const role = localStorage.getItem("role");
@@ -95,6 +97,7 @@ const App = () => {
             element={<AdminPatientManagement />}
           />
           <Route path="print-history/:id" element={<PrintHistoryPage />} />
+          <Route path="print-medication-history/:id" element={<PrintMedicationHistory />} />
 
           <Route
             path="report-analytics"
