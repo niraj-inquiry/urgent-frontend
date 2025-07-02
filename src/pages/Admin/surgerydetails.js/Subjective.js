@@ -109,7 +109,7 @@ const SubjectiveTab = () => {
             <button
               className="btn fw-semibold"
               style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-              onClick={handleNext}
+              onClick={handelBoth}
             >
               Next <i className="fa-solid fa-arrow-right ms-1" />
             </button>
@@ -373,7 +373,7 @@ const Subjective = () => {
 
         <div className="pet-details-nav mb-4">
           <div className="d-flex flex-wrap">
-            <ul className="nav nav-pills">
+            <ul className="nav nav-pills" style={{cursor: "pointer"}}>
               <li className="nav-item">
                 <a
                   className="nav-link text-secondary active"

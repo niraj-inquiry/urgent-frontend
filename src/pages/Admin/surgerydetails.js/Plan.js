@@ -426,7 +426,7 @@ const Plan = () => {
         <button
           className="btn fw-semibold"
           style={{ backgroundColor: "#4a90a4", color: "#fff" }}
-          onClick={handleNext}
+          onClick={handleBoth}
         >
           Next <i className="fa-solid fa-arrow-right ms-1" />
         </button>

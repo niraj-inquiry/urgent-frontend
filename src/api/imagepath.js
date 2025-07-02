@@ -1,4 +1,3 @@
-const imgpath = "http://54.83.166.118:8000";
-// const imgpath = "http://localhost:8000";
+const imgpath = "https://3zk2634z-8000.inc1.devtunnels.ms";
 
 export default imgpath;

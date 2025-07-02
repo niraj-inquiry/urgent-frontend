@@ -80,13 +80,12 @@ export const petmedicationApi = createApi({
   }),
 });
 export const {
-  useAddPatientMedicationMutation, // For submitting medications for a patient
-  useGetPatientMedicationByPatientIdQuery, // For fetching all medications of a specific patient
-  useCreatePetMedicationMutation, // Optional/legacy
-  useUpdatePetMedicationMutation,
-  useDeletePetMedicationMutation,
-  useGetAllPetMedicationsQuery,
-  useGetPetMedicationByIdQuery,
+	useCreatePetMedicationMutation,
+	useDeletePetMedicationMutation,
+	useGetAllPetMedicationsQuery,
+	useGetPetMedicationByIdQuery,
   useGetPetMedicationByActualIdQuery,
+	useUpdatePetMedicationMutation,
+	
 } = petmedicationApi;
 
