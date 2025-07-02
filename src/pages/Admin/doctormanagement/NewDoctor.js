@@ -49,7 +49,6 @@ useEffect(() => {
   if (isEditMode && doctorData && formRef.current) {
     const form = formRef.current;
     const doctor = doctorData.data.data[0]; // ✅ Actual doctor object
-  console.log(doctor);
     if (!doctor) return;
 
     // Prefill standard fields

@@ -4,7 +4,6 @@ import { useGetLaboratoryDashboardQuery } from "../../../store/services/dashboar
 
 const Dashboard = () => {
   const { data: dashboard } = useGetLaboratoryDashboardQuery();
-  console.log({ data: dashboard?.data });
 
   return (
     <div className="container py-4">

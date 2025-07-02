@@ -9,7 +9,6 @@ const PrintMedicationHistory = () => {
   // Optional chaining prevents crash
   const med = responseData?.data;
 
-  console.log("Fetched Medication:", med);
 
   const handlePrint = () => {
     window.print();

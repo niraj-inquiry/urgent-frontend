@@ -88,7 +88,6 @@ const AdminPatientManagement = () => {
     if (did != null) {
       try {
         await deletePatient(did).unwrap();
-        console.log("patient deleted successfully");
         patientRefetch();
         setDeleteModal(false);
       } catch (err) {
@@ -155,7 +154,6 @@ const AdminPatientManagement = () => {
       }
 
       const result = await registerPatient(form).unwrap();
-      console.log("✅ Registration successful:", result);
       setaddPatientModal(false); // close modal
     } catch (err) {
       console.error("❌ Registration failed:", err);
@@ -163,7 +161,6 @@ const AdminPatientManagement = () => {
   };
 
   const handleEdit = (item) => {
-    console.log({ item });
     setPatientId(item.id);
     setEditModal(true);
     setEditData({
@@ -192,7 +189,6 @@ const AdminPatientManagement = () => {
   const handleUpdatePatient = async () => {
     try {
       const res = await updatePatient({ patientId, ...editData });
-      console.log("Patient updated successfully", { res });
       setEditModal(false);
       patientRefetch();
       setEditData({});
@@ -201,7 +197,6 @@ const AdminPatientManagement = () => {
     }
   };
 
-  console.log({ doctor: doctor?.data?.data });
 
   return (
     <>

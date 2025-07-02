@@ -148,7 +148,6 @@ const OcularExamFinding = () => {
           status,
         };
 
-        console.log("Sending payload:", payload); // Optional debug
         await createOcularassesment(payload).unwrap();
       }
 
@@ -226,7 +225,6 @@ const OcularExamFinding = () => {
     }
   };
 
-  console.log({ ocularDia: ocularDia?.data });
 
   return (
     <div className="container-fluid p-4">

@@ -24,7 +24,6 @@ const SurgeryReport = () => {
 
     try {
       const res = await createSurgeryReport(payload).unwrap();
-      console.log("Surgery Report Saved", res);
       toast.success("Surgery report successfully submitted!");
       localStorage.removeItem("PatientVisitForm");
     } catch (err) {

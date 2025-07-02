@@ -13,7 +13,6 @@ const StaffAttendance = () => {
       skip: !staffId,
     }
   );
-  console.log({ data: getAttendance?.data?.data });
 
   return (
     <>

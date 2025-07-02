@@ -102,8 +102,7 @@ const DischargeSummary = () => {
     }
 
     const { data:lastVisitData, isLoading, error } = useGetLastSurgeryVisitQuery(patientId); 
-    console.log(lastVisitData?.data)
-    console.log(lastVisitData?.data?.surgeon_name, ":surgeon_name")
+   
 
 console.log(lastVisitData?.data?.surgeon_license_number, ":surgeon_license_number")
 

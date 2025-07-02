@@ -16,7 +16,6 @@ const Login = () => {
     };
 
     const res = await Login(data);
-    console.log({ res: res?.data?.success });
 
     if (res?.data?.success) {
       const role = res?.data?.data?.user?.role;

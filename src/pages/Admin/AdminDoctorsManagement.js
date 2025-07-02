@@ -24,7 +24,6 @@ const AdminDoctorsManagement = () => {
     if (doctorId != null) {
       try {
         await deleteDoctor(doctorId).unwrap();
-        console.log("doctor deleted successfully");
         doctorRefetch();
         setDeleteModal(false);
       } catch (err) {

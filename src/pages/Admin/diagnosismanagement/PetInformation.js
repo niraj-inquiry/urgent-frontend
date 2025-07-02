@@ -25,7 +25,6 @@ const PetInformation = () => {
     useGetAppointmentsByPatientIdQuery(patientId, {
       skip: !patientId,
     });
-  console.log({ appointment: appointment?.data });
 
   return (
     <>

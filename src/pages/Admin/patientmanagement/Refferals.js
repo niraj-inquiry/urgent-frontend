@@ -68,7 +68,6 @@ const Refferals = () => {
 
     try {
       const res = await createReferral(data).unwrap();
-      console.log("Referral created:", res);
       setOpen(false);
     } catch (err) {
       console.error("Referral creation failed:", err);
@@ -87,7 +86,6 @@ const Refferals = () => {
     });
   };
 
-  console.log("today visit", todayVisit);
 
   return (
     <>

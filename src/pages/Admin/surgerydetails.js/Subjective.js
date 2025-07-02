@@ -156,7 +156,6 @@ const Subjective = () => {
     }
   }, []);
 
-  // console.log(doctorsList, "dostors list ")
   const [surgeons, setSurgeons] = useState([]);
 
   useEffect(() => {
@@ -186,7 +185,6 @@ const Subjective = () => {
     }
   };
 
-  console.log(currentTab, "currenttab");
   return (
     <>
       <div style={{ marginTop: "70px" }}>

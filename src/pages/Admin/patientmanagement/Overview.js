@@ -59,7 +59,6 @@ const Overview = () => {
   const { data: history } = useGetAllMedicalRecordQuery(patientId, {
     skip: !patientId,
   });
-  console.log({ datasssss: medication?.data });
 
   const goToTab = (tabId) => {
     const tabTrigger = document.querySelector(
@@ -87,7 +86,6 @@ const Overview = () => {
       console.error("Failed to update weight", error);
     }
   };
-  console.log({ getPatient: getPatient?.data });
 
   // Phone Number Formate
   const formatPhoneNumber = (number) => {

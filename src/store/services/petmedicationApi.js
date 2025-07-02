@@ -34,15 +34,6 @@ export const petmedicationApi = createApi({
       providesTags: ["Patient"],
     }),
 
-    // ✅ POST: Add a single pet medication (legacy or optional)
-    createPetMedication: builder.mutation({
-      query: (data) => ({
-        method: "POST",
-        body: data,
-      }),
-      invalidatesTags: ["PetMedication"],
-    }),
-
     // ✅ PUT: Update pet medication by ID
     updatePetMedication: builder.mutation({
       query: ({ id, ...data }) => ({
@@ -80,7 +71,7 @@ export const petmedicationApi = createApi({
   }),
 });
 export const {
-	useCreatePetMedicationMutation,
+  useAddPatientMedicationMutation,
 	useDeletePetMedicationMutation,
 	useGetAllPetMedicationsQuery,
 	useGetPetMedicationByIdQuery,

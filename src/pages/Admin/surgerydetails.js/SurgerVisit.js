@@ -6,7 +6,6 @@ const SurgeryVisit = () => {
     const [param] = useSearchParams()
     const patientId = param.get("patientId")
     const { data: sergeryVisitList, isLoading: sergeryVisitLoading } = useGetAllSurgeryVisitsByPatientQuery(patientId);
-    console.log(sergeryVisitList?.data, ":sergeryVisitList")
     const formatDate = (isoDate) => {
         const date = new Date(isoDate);
         const day = String(date.getDate()).padStart(2, '0');

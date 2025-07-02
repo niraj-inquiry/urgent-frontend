@@ -1,0 +1,18 @@
+@media print {
+  /* body * {
+    visibility: hidden !important;
+  } */
+
+  .print-label, .print-label * {
+    visibility: visible !important;
+  }
+
+  .print-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    z-index: 9999;
+  }
+}

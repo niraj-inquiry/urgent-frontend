@@ -16,7 +16,6 @@ const Diagnosis = () => {
   );
   const [createDiagnosis, { isLoading: isCreating }] =
     useCreateDiagnosisMutation();
-  // console.log({ getDiagonosis: getDiagonosis?.data });
 
   // State for diagnosis form
   const [bodyPart, setBodyPart] = React.useState("");

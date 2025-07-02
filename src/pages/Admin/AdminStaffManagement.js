@@ -27,7 +27,6 @@ const AdminStaffManagement = () => {
     if (did != null) {
       try {
         await deleteStaff(did).unwrap();
-        console.log("Staff deleted successfully");
         staffRefetch();
         setDeleteModal(false);
       } catch (err) {
@@ -59,35 +58,12 @@ const AdminStaffManagement = () => {
       const res = await createStaff(formData).unwrap();
       setOpenStafModal(false);
       staffRefetch();
-      console.log("Success:", res);
       form.reset();
     } catch (error) {
       console.error("Error:", error);
     }
   };
 
-  // const handleEditSubmit = async (e) => {
-  //   e.preventDefault();
-
-  //   const data = {
-  //     name: document.getElementById("edit-staff-name").value,
-  //     email: document.getElementById("edit-staff-email").value,
-  //     phone_Number: document.getElementById("edit-staff-phone").value,
-  //     gender: document.getElementById("edit-staff-gender").value,
-  //   };
-
-  //   try {
-  //     const res = await editStaff({
-  //       data,
-  //       staffId: selectedStaff?.id,
-  //     }).unwrap();
-  //     console.log("Staff updated:", res);
-  //     seteditModal(false);
-  //     staffRefetch();
-  //   } catch (error) {
-  //     console.error("Update failed:", error);
-  //   }
-  // };
 
   const handleEditSubmit = async (e) => {
     e.preventDefault();
@@ -107,7 +83,6 @@ const AdminStaffManagement = () => {
         data: formData,
         staffId: selectedStaff?.id,
       }).unwrap();
-      console.log("Staff updated:", res);
       seteditModal(false);
       staffRefetch();
     } catch (error) {

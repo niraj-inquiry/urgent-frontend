@@ -36,7 +36,6 @@ const Medication = () => {
   } = useGetPetMedicationByIdQuery(patientId, {
     skip: !patientId,
   });
-
   const handleRefill = (item) => {
     setRefillData(item);
     setOpen(true);

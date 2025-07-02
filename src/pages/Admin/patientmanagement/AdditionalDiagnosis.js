@@ -26,7 +26,6 @@ const AdditionalDiagnosis = () => {
     }
   );
   const [createMedicalReport, isLoading] = useCreateMedicalReportMutation();
-  console.log({ getMedicalReport: getMedicalReport?.data });
   const [formData, setFormData] = useState({
     report_type: "",
     date_of_examination: "",
@@ -58,7 +57,6 @@ const AdditionalDiagnosis = () => {
 
     try {
       await createMedicalReport(data).unwrap();
-      console.log("Report submitted successfully");
       setOpen(false);
       // Optionally reset form here
     } catch (err) {

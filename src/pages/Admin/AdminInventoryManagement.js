@@ -12,7 +12,6 @@ import CommonModal from "../../components/common/modal";
 const AdminInventoryManagement = () => {
   const { data: inventory } = useGetInventoryDashboardQuery();
   const { data: getInventory, isLoading } = useGetAllInventoryQuery();
-  console.log({ inventory: getInventory?.data });
   const [updateInventory] = useUpdateInventoryMutation();
   const [deleteInv] = useDeleteInventoryMutation();
   const [createInventory] = useCreateInventoryMutation();

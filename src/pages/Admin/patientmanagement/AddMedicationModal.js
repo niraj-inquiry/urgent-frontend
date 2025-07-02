@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import CommonModal from "../../../components/common/modal";
-import { useCreatePetMedicationMutation } from "../../../store/services/petmedicationApi";
+import { useAddPatientMedicationMutation } from "../../../store/services/petmedicationApi";
 import { useGetAllLaboratoryInventoryQuery } from "../../../store/services/laboratoryinventoryApi";
 import { useEffect } from "react";
+import "../../../pages/style/printerlabel.css"
+
 const AddMedicationModal = ({ open, setOpen, patientId, refillData = null, onSuccess }) => {
 
-  const [addPatientMedication, { isLoading }] = useCreatePetMedicationMutation();
+  const [addPatientMedication, { isLoading }] = useAddPatientMedicationMutation();
 
   const { data: medicine } = useGetAllLaboratoryInventoryQuery();
   const [medications, setMedications] = useState([]);
@@ -19,18 +21,17 @@ const AddMedicationModal = ({ open, setOpen, patientId, refillData = null, onSuc
     special_instructions: "",
   });
 
-
-// inside component...
-useEffect(() => {
-  if (refillData) {
-    setMedications(refillData.medicatins || []);
-    setMainInfo({
-      route: refillData.route || "Oral",
-      special_instructions: refillData.special_instructions || "",
-      prescription_date: new Date().toISOString().slice(0, 10),
-    });
-  }
-}, [refillData]);
+  // inside component...
+  useEffect(() => {
+    if (refillData) {
+      setMedications(refillData.medicatins || []);
+      setMainInfo({
+        route: refillData.route || "Oral",
+        special_instructions: refillData.special_instructions || "",
+        prescription_date: new Date().toISOString().slice(0, 10),
+      });
+    }
+  }, [refillData]);
 
   const [mainInfo, setMainInfo] = useState({
     route: "Oral",
@@ -63,44 +64,129 @@ useEffect(() => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const isFormFilled =
-      form.medication_id && form.dosage && form.quantity && form.unit_price;
-
-    let finalMedications = [...medications];
-
-    // If current form is filled but not added manually, push it before submit
-    if (isFormFilled) {
-      finalMedications.push({ ...form });
+  // Update unit_price when medication_id changes
+  useEffect(() => {
+    if (form.medication_id && medicine?.data?.length) {
+      const selected = medicine.data.find(
+        (item) => item.id === Number(form.medication_id)
+      );
+      if (selected) {
+        setForm((prev) => ({
+          ...prev,
+          unit_price: selected.unit_price || "",
+        }));
+      }
     }
+  }, [form.medication_id, medicine]);
 
-    if (finalMedications.length === 0) {
-      alert("Please add at least one medication.");
-      return;
-    }
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
 
-    const total_amount = finalMedications.reduce(
-      (sum, med) => sum + Number(med.unit_price || 0) * Number(med.quantity || 0),
-      0
+  //   let finalMedications = [...medications];
+
+  //   // Check if form is filled
+  //   const isFormFilled = form.medication_id && form.dosage && form.quantity;
+
+  //   // If current form is filled but not added, add it
+  //   if (isFormFilled) {
+  //     let unit_price = form.unit_price;
+
+  //     // Ensure unit_price is correct by finding it from medicine list
+  //     if (!unit_price && medicine?.data?.length) {
+  //       const selectedMed = medicine.data.find(
+  //         (m) => m.id === Number(form.medication_id)
+  //       );
+  //       unit_price = selectedMed?.unit_price || 0;
+  //     }
+
+  //     finalMedications.push({ ...form, unit_price });
+  //   }
+
+  //   if (finalMedications.length === 0) {
+  //     alert("Please add at least one medication.");
+  //     return;
+  //   }
+
+  //   // Calculate total amount
+  //   const total_amount = finalMedications.reduce((sum, med) => {
+  //     return (
+  //       sum + Number(med.unit_price || 0) * Number(med.quantity || 0)
+  //     );
+  //   }, 0);
+
+  //   const payload = {
+  //     patient_id: Number(patientId),
+  //     route: mainInfo.route,
+  //     special_instructions: mainInfo.special_instructions,
+  //     total_amount,
+  //     prescription_date: mainInfo.prescription_date,
+  //     medications: finalMedications,
+  //   };
+
+  //   try {
+  //     const res = await addPatientMedication(payload).unwrap();
+  //     setTimeout(() => {
+  //         window.print();
+  //     }, 500); 
+  //     setOpen(false);
+  //     setMedications([]);
+  //     onSuccess?.();
+  //     setForm({
+  //       medication_id: "",
+  //       dosage: "",
+  //       frequency: "Once a day",
+  //       route: "Oral",
+  //       quantity: "",
+  //       unit_price: "",
+  //       special_instructions: "",
+  //     });
+  //   } catch (error) {
+  //     console.error("Submit failed", error);
+  //     alert("Failed to submit medication data.");
+  //   }
+  // };
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  let finalMeds = [...medications];
+  const isFormFilled = form.medication_id && form.dosage && form.quantity;
+
+  if (isFormFilled) {
+    const selectedMed = medicine?.data?.find(
+      (m) => m.id === Number(form.medication_id)
     );
+    finalMeds.push({
+      ...form,
+      unit_price: form.unit_price || selectedMed?.unit_price || 0,
+    });
+    setMedications(finalMeds);
+  }
 
-    const payload = {
-      patient_id: Number(patientId),
-      route: mainInfo.route,
-      special_instructions: mainInfo.special_instructions,
-      total_amount,
-      prescription_date: mainInfo.prescription_date,
-      medications: finalMedications,
-    };
+  if (finalMeds.length === 0) {
+    return alert("Please add at least one medication.");
+  }
 
-    try {
-      const res = await addPatientMedication(payload).unwrap();
-      console.log("Submitted successfully", res);
-     setOpen(false);
-setMedications([]);
-onSuccess?.()
+  const total_amount = finalMeds.reduce(
+    (sum, med) => sum + Number(med.unit_price) * Number(med.quantity),
+    0
+  );
+
+  const payload = {
+    patient_id: Number(patientId),
+    route: mainInfo.route,
+    special_instructions: mainInfo.special_instructions,
+    total_amount,
+    prescription_date: mainInfo.prescription_date,
+    medications: finalMeds,
+  };
+
+  try {
+    await addPatientMedication(payload).unwrap();
+
+    // Keep the UI visible, then print.
+    window.onafterprint = () => {
+      setOpen(false);
+      setMedications([]);
       setForm({
         medication_id: "",
         dosage: "",
@@ -110,11 +196,17 @@ onSuccess?.()
         unit_price: "",
         special_instructions: "",
       });
-    } catch (error) {
-      console.error("Submit failed", error);
-      alert("Failed to submit medication data.");
-    }
-  };
+      onSuccess?.();
+      window.onafterprint = null;
+    };
+
+    window.print();
+  } catch (error) {
+    console.error("Submit failed", error);
+    alert("Failed to submit medication data.");
+  }
+};
+
 
   {
     form.medication_id && (
@@ -161,20 +253,21 @@ onSuccess?.()
           <div className="row g-3">
             <div className="col-md-6">
               <label className="form-label">Medication Name</label>
+
               <select
                 className="form-select"
                 name="medication_id"
                 value={form.medication_id}
                 onChange={handleChange}
-
               >
                 <option value="">Select Medicine</option>
                 {medicine?.data?.map((item) => (
-                  <option key={item.id} value={item.item_name}>
+                  <option key={item.id} value={item.id}>
                     {item.item_name}
                   </option>
                 ))}
               </select>
+
             </div>
             <div className="col-md-6">
               <label>Dosage</label>
@@ -293,6 +386,115 @@ onSuccess?.()
           </div>
         )}
 
+        {/* Label Preview */}
+        {medications.length > 0 && (
+          <div className="print-label mb-2"
+            style={{
+              display: "flex",
+              fontFamily: "Arial, sans-serif",
+              border: "2px solid #000",
+              width: '100%',
+              height: "auto"
+            }}
+          >
+            {/* Left Vertical Warning */}
+            <div
+              style={{
+                writingMode: "vertical-rl",
+                transform: "rotate(180deg)",
+                backgroundColor: "#e0e0e0",
+                padding: 10,
+                fontWeight: "bold",
+                fontSize: 12
+              }}
+            >
+              KEEP AWAY FROM CHILDREN
+              <br />
+              FOR VETERINARY USE ONLY!
+            </div>
+
+            {/* Main Label Content */}
+            <div style={{ flex: 1, padding: 10 }}>
+              {/* Header */}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  fontSize: 13,
+                  borderBottom: "1px solid #000",
+                  paddingBottom: 5
+                }}
+              >
+                <div>
+                  <strong>Visionary Vet Services</strong>
+                  <br />
+                  17829 Murdock Cir, Port Charlotte, FL 33948
+                  <br />
+                  Dr. Max Owidhertzt
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  (555) 555-5555
+                  <br />
+                  <strong>Date:</strong> {mainInfo.prescription_date}
+                </div>
+              </div>
+
+              {/* Medication Info */}
+              {medications.map((med, idx) => {
+                const matchedMedicine = medicine?.data?.find(
+                  (item) => item.id === Number(med.medication_id)
+                );
+                return (
+                  <div key={idx} style={{ marginTop: 10, position: "relative" }}>
+                    <strong>
+                      <i>{matchedMedicine?.item_name || "Unknown Medicine"}</i>
+                    </strong>{" "}
+                    &nbsp;&nbsp;&nbsp;&nbsp; <strong>QTY:</strong> {med.quantity}
+                    <br />
+                    <br />
+                    <div
+                      style={{
+                        position: "absolute",
+                        right: 10,
+                        top: 0,
+                        border: "1px solid #000",
+                        padding: 5,
+                        fontSize: 13,
+                        backgroundColor: "white",
+                      }}
+                    >
+                      <strong>Dosage:</strong> {med.dosage}
+                      <br />
+                      <strong>Route:</strong> {med.route}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Pet Info */}
+              <div style={{ marginTop: 40, fontSize: 13 }}>
+                <strong>Fido</strong>
+                <br />
+                James Lawnchair&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <strong>Sp:</strong> Canine
+              </div>
+
+              {/* Total Amount */}
+              <div style={{ marginTop: 20, fontSize: 13 }}>
+                <strong>Total Amount:</strong> $
+                {medications
+                  .reduce(
+                    (sum, med) =>
+                      sum + Number(med.unit_price || 0) * Number(med.quantity || 0),
+                    0
+                  )
+                  .toFixed(2)}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Submit Button */} 
         <div className="text-end">
           <button
             type="submit"

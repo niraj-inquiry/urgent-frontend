@@ -73,7 +73,6 @@ const [createAppointment] = useCreateAppointmentMutation();
       const res = await createAppointment(form).unwrap();
       await refetch();
 
-      console.log("Appointment created:", res);
 
 
       // Optionally close modal or show success
@@ -178,7 +177,6 @@ const [createAppointment] = useCreateAppointmentMutation();
     })
     ?.slice(0, 3);
 
-  console.log({ slot: slot });
 
   return (
     <>
