@@ -32,7 +32,7 @@ const SurgeryReport = () => {
       toast.error("Something went wrong.");
     }
   };
-
+console.log(data, ":data")
   const renderField = (field) =>
     Array.isArray(field) ? field.join(", ") : field || "-";
 

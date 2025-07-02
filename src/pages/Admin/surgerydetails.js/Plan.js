@@ -264,20 +264,31 @@ const Plan = () => {
         }
     }, []);
 
-    const handleNext = () => {
-        const updated = {
-            surgical_procedure: formData.surgicalProcedure,
-            intravenous_catheter: formData.ivCatheter,
-            premedication: formData.premedication,
-            induction_drug: formData.inductionDrug,
-            intra_op_drugs: formData.intraOpDrugs,
-            medications_take_home: formData.takeHomeMeds,
-            intravenous_fluids: formData.ivFluids,
-            post_operative_physical_exam: formData.postOpExam,
-            comments: formData.comments,
-        };
-        localStorage.setItem("PatientVisitForm", JSON.stringify(updated));
+   const handleNext = () => {
+    const existingData = localStorage.getItem("PatientVisitForm");
+
+    const newData = {
+        surgical_procedure: formData.surgicalProcedure,
+        intravenous_catheter: formData.ivCatheter,
+        premedication: formData.premedication,
+        induction_drug: formData.inductionDrug,
+        intra_op_drugs: formData.intraOpDrugs,
+        medications_take_home: formData.takeHomeMeds,
+        intravenous_fluids: formData.ivFluids,
+        post_operative_physical_exam: formData.postOpExam,
+        comments: formData.comments,
     };
+
+    if (existingData) {
+        // Existing data ko parse karke usme naye data ko merge kar do
+        const parsedData = JSON.parse(existingData);
+        const updatedData = { ...parsedData, ...newData };
+        localStorage.setItem("PatientVisitForm", JSON.stringify(updatedData));
+    } else {
+        // Agar data nahi mila toh naya data store kar do
+        localStorage.setItem("PatientVisitForm", JSON.stringify(newData));
+    }
+};
 
     const handleChange = (e) => {
         const { name, value } = e.target;
