@@ -26,12 +26,14 @@ const SurgeryReport = () => {
       const res = await createSurgeryReport(payload).unwrap();
       toast.success("Surgery report successfully submitted!");
       localStorage.removeItem("PatientVisitForm");
+      setData({});
+      
     } catch (err) {
       console.error("Failed to submit surgery report", err);
       toast.error("Something went wrong.");
     }
   };
-
+console.log(data, ":data")
   const renderField = (field) =>
     Array.isArray(field) ? field.join(", ") : field || "-";
 

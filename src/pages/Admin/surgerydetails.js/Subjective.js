@@ -46,6 +46,12 @@ const SubjectiveTab = () => {
       tabs[currentIndex + 1].click(); // go to next tab
     }
   };
+  useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
+    if (saved?.reason_for_visit) {
+      setTextValue(saved.reason_for_visit);
+    }
+  }, []);
 
   const handelBoth = () => {
     handleNext();
@@ -149,12 +155,7 @@ const Subjective = () => {
     document: null,
   });
 
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("PatientVisitForm"));
-    if (saved?.reason_for_visit) {
-      setTextValue(saved.reason_for_visit);
-    }
-  }, []);
+  
 
   const [surgeons, setSurgeons] = useState([]);
 
@@ -189,7 +190,7 @@ const Subjective = () => {
     <>
       <div style={{ marginTop: "70px" }}>
         <div className="d-flex justify-content-between">
-          {/* <ToastContainer /> */}
+          <ToastContainer />
           <h4>Surgery Management</h4>
           <Link to="/admin/surgery-management">
             <button
